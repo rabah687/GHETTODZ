@@ -4752,3 +4752,1299 @@ body {
         padding: 15px;
     }
 }
+
+/* ==========================================
+   GHETTODZ — FORMULAIRE DE COMMANDE PREMIUM
+========================================== */
+
+#formulaire-commande {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 45px auto;
+    padding: 35px;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at top right,
+        rgba(212, 175, 55, 0.10),
+        transparent 35%),
+        linear-gradient(145deg, #171717, #080808);
+
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    border-radius: 22px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.45),
+        0 0 25px rgba(212, 175, 55, 0.08);
+
+    animation: formulaireApparition 0.8s ease both;
+}
+
+#formulaire-commande::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d4af37,
+        #fff0a8,
+        #d4af37,
+        transparent
+    );
+
+    background-size: 200% 100%;
+    animation: ligneDoree 4s linear infinite;
+}
+
+#formulaire-commande h2,
+#formulaire-commande h3 {
+    color: #d4af37;
+    letter-spacing: 1.5px;
+}
+
+#formulaire-client {
+    display: grid;
+    gap: 22px;
+    width: 100%;
+}
+
+#formulaire-client .champ-commande {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+}
+
+#formulaire-client label {
+    color: #e7c65a;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+/* CHAMPS DE SAISIE */
+
+#formulaire-client input:not([type="checkbox"]):not([type="radio"]),
+#formulaire-client select,
+#formulaire-client textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 16px;
+    box-sizing: border-box;
+
+    color: #ffffff;
+    background: #202020;
+
+    border: 1px solid #49412b;
+    border-radius: 11px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* EFFET AU SURVOL */
+
+#formulaire-client input:hover,
+#formulaire-client select:hover,
+#formulaire-client textarea:hover {
+    border-color: #c7a33a;
+    background: #252319;
+}
+
+/* EFFET LUMINEUX AU CLIC */
+
+#formulaire-client input:focus,
+#formulaire-client select:focus,
+#formulaire-client textarea:focus {
+    border-color: #e3bd4f;
+
+    background: #191919;
+
+    box-shadow:
+        0 0 0 3px rgba(212, 175, 55, 0.13),
+        0 0 18px rgba(212, 175, 55, 0.14);
+
+    transform: translateY(-2px);
+}
+
+/* PLACEHOLDERS */
+
+#formulaire-client input::placeholder,
+#formulaire-client textarea::placeholder {
+    color: #99917d;
+}
+
+/* LISTES WILAYA, COMMUNE ET LIVRAISON */
+
+#formulaire-client select {
+    cursor: pointer;
+    color-scheme: dark;
+}
+
+#formulaire-client select option {
+    color: #ffffff;
+    background: #171717;
+    padding: 12px;
+}
+
+#formulaire-client select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ZONE ADRESSE */
+
+#formulaire-client textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* PARTENAIRE YALIDINE */
+
+#formulaire-client .societe-livraison {
+    padding: 17px;
+    margin-top: 5px;
+
+    background: linear-gradient(135deg, #252116, #151515);
+
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 12px;
+
+    transition: 0.35s ease;
+}
+
+#formulaire-client .societe-livraison:hover {
+    transform: translateY(-3px);
+
+    border-color: #e3bd4f;
+
+    box-shadow: 0 7px 22px rgba(212, 175, 55, 0.12);
+}
+
+#formulaire-client .societe-livraison strong {
+    color: #e6c45a;
+    font-size: 17px;
+}
+
+#formulaire-client .societe-livraison p {
+    color: #c4c4c4;
+    margin-bottom: 0;
+}
+
+/* INFORMATION LIVRAISON AU BUREAU */
+
+#information-bureau {
+    padding: 17px;
+    margin-top: 12px;
+
+    background: rgba(212, 175, 55, 0.07);
+
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 12px;
+
+    animation: champApparition 0.4s ease;
+}
+
+#information-bureau p {
+    color: #eeeeee;
+    line-height: 1.7;
+}
+
+#information-bureau strong {
+    color: #e3bd4f;
+}
+
+/* BOUTON CONFIRMER */
+
+#formulaire-client button[type="submit"] {
+    position: relative;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 12px;
+    padding: 15px 22px;
+
+    color: #111111;
+
+    background: linear-gradient(
+        110deg,
+        #a98222,
+        #f1d77a,
+        #c19b37
+    );
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.18);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.3s ease;
+}
+
+#formulaire-client button[type="submit"]:hover {
+    transform: translateY(-4px);
+
+    filter: brightness(1.12);
+
+    box-shadow:
+        0 10px 28px rgba(212, 175, 55, 0.3);
+}
+
+#formulaire-client button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+#formulaire-client button[type="submit"]:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+/* ANIMATIONS */
+
+@keyframes formulaireApparition {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes champApparition {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ligneDoree {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
+}
+
+/* VERSION MOBILE ET TABLETTE */
+
+@media (max-width: 768px) {
+
+    #formulaire-commande {
+        width: 94%;
+        margin: 25px auto;
+        padding: 23px 17px;
+        border-radius: 17px;
+    }
+
+    #formulaire-client {
+        gap: 18px;
+    }
+
+    #formulaire-client label {
+        font-size: 13px;
+    }
+
+    #formulaire-client input:not([type="checkbox"]):not([type="radio"]),
+    #formulaire-client select,
+    #formulaire-client textarea {
+        font-size: 14px;
+        min-height: 47px;
+    }
+
+    #formulaire-client button[type="submit"] {
+        font-size: 14px;
+        min-height: 52px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    #formulaire-commande {
+        padding: 19px 13px;
+    }
+
+}
+
+/* ==========================================
+   GHETTODZ — DESIGN PREMIUM DU PANIER
+========================================== */
+
+/* CARTES DES PRODUITS */
+
+.article-panier {
+    display: grid;
+    grid-template-columns: 150px 1fr auto;
+    align-items: center;
+    gap: 22px;
+
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    margin: 20px 0;
+
+    background: linear-gradient(145deg, #1d1d1d, #090909);
+
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 17px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+    transition: transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.article-panier:hover {
+    transform: translateY(-5px);
+
+    border-color: #d4af37;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.4),
+        0 0 18px rgba(212, 175, 55, 0.13);
+}
+
+/* PHOTOS DES PRODUITS */
+
+.article-panier > img {
+    width: 150px;
+    height: 155px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+
+    transition: transform 0.4s ease,
+                border-color 0.4s ease;
+}
+
+.article-panier:hover > img {
+    transform: scale(1.035);
+    border-color: #d4af37;
+}
+
+/* INFORMATIONS DES ARTICLES */
+
+.article-panier > div {
+    min-width: 0;
+}
+
+.article-panier h3 {
+    color: #e2bd55;
+    font-size: 19px;
+    margin: 0 0 13px;
+}
+
+.article-panier p {
+    color: #d0d0d0;
+    font-size: 14px;
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.article-panier p:last-child {
+    color: #e2bd55;
+    font-weight: 700;
+}
+
+/* QUANTITÉS */
+
+.article-panier .quantite-zone {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 13px;
+}
+
+.quantite-zone button {
+    width: 34px;
+    height: 34px;
+
+    color: #e4c45e;
+    background: #222;
+
+    border: 1px solid #b89635;
+    border-radius: 9px;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.quantite-zone button:hover {
+    color: #111;
+    background: #d4af37;
+    transform: scale(1.12);
+    box-shadow: 0 0 13px rgba(212, 175, 55, 0.3);
+}
+
+.quantite-zone span {
+    min-width: 22px;
+    text-align: center;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* BOUTON SUPPRIMER */
+
+.article-panier .supprimer-produit {
+    padding: 11px 15px;
+
+    color: #fff;
+    background: #2b1717;
+
+    border: 1px solid #8b3434;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.article-panier .supprimer-produit:hover {
+    color: white;
+    background: #a52b2b;
+    border-color: #e04b4b;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(180, 30, 30, 0.2);
+}
+
+/* SOUS-TOTAL GÉNÉRAL */
+
+#contenu-panier > h3 {
+    padding: 18px 20px;
+
+    color: #e2bd55;
+    background: #141414;
+
+    border-left: 3px solid #d4af37;
+    border-radius: 8px;
+
+    font-size: 19px;
+}
+
+/* RÉCAPITULATIF */
+
+.recap-commande {
+    position: relative;
+
+    padding: 25px;
+    margin: 25px 0;
+
+    background: linear-gradient(145deg, #191919, #080808);
+
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+
+    transition: 0.35s ease;
+}
+
+.recap-commande:hover {
+    border-color: #e4c45e;
+    box-shadow: 0 0 22px rgba(212, 175, 55, 0.12);
+}
+
+.recap-commande h3 {
+    color: #e2bd55;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 22px;
+    letter-spacing: 1px;
+}
+
+.recap-commande p {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    color: #ddd;
+    font-size: 15px;
+
+    padding-bottom: 12px;
+    border-bottom: 1px solid #353535;
+}
+
+.recap-commande p span {
+    color: white;
+    font-weight: 600;
+}
+
+/* TOTAL À PAYER */
+
+.recap-commande .recap-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 20px;
+    padding: 17px;
+
+    background: rgba(212, 175, 55, 0.09);
+
+    border: 1px solid #b89635;
+    border-radius: 10px;
+}
+
+.recap-total strong {
+    color: #e3bd4f;
+    font-size: 15px;
+}
+
+.recap-total span {
+    color: #f1d77a;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* BOUTON PASSER LA COMMANDE */
+
+#bouton-passer-commande {
+    display: block;
+    width: 100%;
+
+    padding: 18px;
+    margin: 25px 0;
+
+    color: #111;
+    background: linear-gradient(
+        110deg,
+        #a98222,
+        #f1d77a,
+        #c19b37
+    );
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: 0.35s ease;
+}
+
+#bouton-passer-commande:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 25px rgba(212, 175, 55, 0.28);
+
+    filter: brightness(1.12);
+}
+
+#bouton-passer-commande:active {
+    transform: scale(0.98);
+}
+
+/* VERSION TABLETTE ET MOBILE */
+
+@media (max-width: 700px) {
+
+    .article-panier {
+        grid-template-columns: 105px 1fr;
+        gap: 15px;
+        padding: 14px;
+    }
+
+    .article-panier > img {
+        width: 105px;
+        height: 125px;
+    }
+
+    .article-panier h3 {
+        font-size: 16px;
+    }
+
+    .article-panier p {
+        font-size: 12px;
+    }
+
+    .article-panier .supprimer-produit {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .recap-commande {
+        padding: 18px;
+    }
+
+    .recap-total span {
+        font-size: 17px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .article-panier {
+        grid-template-columns: 85px 1fr;
+        gap: 11px;
+        padding: 11px;
+    }
+
+    .article-panier > img {
+        width: 85px;
+        height: 105px;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =================================
+   GHETTODZ - CADRE MOBILE STANDARD
+================================= */
+
+@media screen and (max-width: 430px) {
+
+    #formulaire-commande {
+        width: calc(100% - 24px);
+        max-width: 366px;
+        margin: 20px auto;
+        padding: 18px 16px;
+
+        box-sizing: border-box;
+        height: auto;
+        border-radius: 16px;
+    }
+
+    #formulaire-client {
+        width: 100%;
+        gap: 16px;
+    }
+
+    #formulaire-client input,
+    #formulaire-client select,
+    #formulaire-client textarea {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .recap-commande {
+        padding: 16px;
+    }
+
+}
+
+
+
+
+
+/* ==========================================
+   GHETTODZ — COLLECTION HOMME MOBILE
+   CADRES PRODUITS ADAPTÉS AUX TÉLÉPHONES
+========================================== */
+
+@media screen and (max-width: 600px) {
+
+    /* GRILLE DES 15 PRODUITS */
+    .ensembles-grille {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+        width: calc(100% - 24px);
+        max-width: 430px;
+        margin: 20px auto;
+    }
+
+    /* CADRE DE CHAQUE PRODUIT */
+    .ensemble-carte {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 10px;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    /* PHOTOS */
+    .ensemble-carte img {
+        display: block;
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 10px;
+    }
+
+    /* TITRES */
+    .ensemble-carte h3 {
+        font-size: 14px;
+        line-height: 1.35;
+        margin: 10px 0 6px;
+        overflow-wrap: anywhere;
+    }
+
+    /* PRIX */
+    .ensemble-carte p {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    /* LISTES DE COULEURS ET TAILLES */
+    .ensemble-carte select {
+        width: 100%;
+        min-width: 0;
+        min-height: 36px;
+        margin-top: 7px;
+        padding: 7px;
+        box-sizing: border-box;
+        font-size: 12px;
+        border-radius: 8px;
+    }
+
+    /* BOUTONS */
+    .ensemble-carte button {
+        width: 100%;
+        min-height: 39px;
+        margin-top: 9px;
+        padding: 8px 5px;
+        box-sizing: border-box;
+        font-size: 11px;
+        border-radius: 8px;
+    }
+
+}
+
+/* PETITS TÉLÉPHONES */
+@media screen and (max-width: 360px) {
+
+    .ensembles-grille {
+        gap: 10px;
+        width: calc(100% - 20px);
+    }
+
+    .ensemble-carte {
+        padding: 8px;
+    }
+
+    .ensemble-carte img {
+        height: 140px;
+    }
+
+    .ensemble-carte h3 {
+        font-size: 13px;
+    }
+
+}
+
+
+
+
+
+/* ==========================================
+   GHETTODZ — PHOTOS PRODUITS HOMME
+   AJUSTEMENT PARFAIT DANS LES CADRES
+========================================== */
+
+@media screen and (max-width: 600px) {
+
+    .ensembles-grille .ensemble-carte {
+        overflow: hidden;
+        min-width: 0;
+    }
+
+    .ensembles-grille .ensemble-carte img {
+        display: block;
+
+        width: 100%;
+        max-width: 100%;
+        height: 130px;
+
+        padding: 0;
+        margin: 0;
+
+        box-sizing: border-box;
+
+        object-fit: cover;
+        object-position: center;
+
+        border-radius: 9px;
+    }
+
+}
+
+/* PETITS TÉLÉPHONES */
+
+@media screen and (max-width: 360px) {
+
+    .ensembles-grille .ensemble-carte img {
+        height: 120px;
+    }
+
+}
+
+
+
+
+/* ==========================================
+   GHETTODZ — PHOTOS PLUS PETITES
+   COLLECTION HOMME MOBILE
+========================================== */
+
+@media screen and (max-width: 600px) {
+
+    .ensembles-grille .ensemble-carte {
+        overflow: hidden;
+    }
+
+    .ensembles-grille .ensemble-carte img {
+        display: block;
+
+        width: 82%;
+        height: 112px;
+
+        margin: 5px auto 10px;
+        padding: 0;
+
+        box-sizing: border-box;
+
+        object-fit: contain;
+        object-position: center;
+
+        border-radius: 9px;
+        background: transparent;
+    }
+
+}
+
+/* PETITS TÉLÉPHONES */
+
+@media screen and (max-width: 360px) {
+
+    .ensembles-grille .ensemble-carte img {
+        width: 82%;
+        height: 100px;
+    }
+
+}
+
+
+
+/* ==========================================
+   GHETTODZ — POLICES COMPACTES
+   15 CARTES COLLECTION HOMME
+========================================== */
+
+@media screen and (max-width: 600px) {
+
+    /* TITRES DES PRODUITS */
+    .ensembles-grille .ensemble-carte h3 {
+        font-size: 13px !important;
+        line-height: 1.3;
+        margin-bottom: 7px;
+    }
+
+    /* PRIX ET DESCRIPTIONS */
+    .ensembles-grille .ensemble-carte p {
+        font-size: 11px !important;
+        line-height: 1.4;
+    }
+
+    /* PRIX MIS EN VALEUR */
+    .ensembles-grille .ensemble-carte .prix {
+        font-size: 12px !important;
+        font-weight: 800;
+    }
+
+    /* ÉTIQUETTES COULEUR, TAILLE ET POINTURE */
+    .ensembles-grille .ensemble-carte label {
+        font-size: 10px !important;
+        line-height: 1.3;
+    }
+
+    /* MENUS DÉROULANTS */
+    .ensembles-grille .ensemble-carte select {
+        width: 100%;
+        max-width: 100%;
+        min-height: 36px;
+
+        padding: 8px 7px;
+
+        box-sizing: border-box;
+
+        font-size: 11px !important;
+        line-height: 1.2;
+    }
+
+    /* BOUTONS AJOUTER AU PANIER */
+    .ensembles-grille .ensemble-carte button {
+        width: 100%;
+        min-height: 36px;
+
+        padding: 9px 5px;
+
+        box-sizing: border-box;
+
+        font-size: 10px !important;
+        font-weight: 800;
+        letter-spacing: 0;
+
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+}
+
+/* PETITS TÉLÉPHONES */
+
+@media screen and (max-width: 360px) {
+
+    .ensembles-grille .ensemble-carte h3 {
+        font-size: 12px !important;
+    }
+
+    .ensembles-grille .ensemble-carte select {
+        font-size: 10px !important;
+    }
+
+    .ensembles-grille .ensemble-carte button {
+        font-size: 9px !important;
+    }
+
+}
+
+
+
+/* ==========================================
+   GHETTODZ — MENUS POINTURE SNEAKERS
+========================================== */
+
+@media screen and (max-width: 600px) {
+
+    /* SNEAKERS URBAN ET PREMIUM */
+    .ensembles-grille .ensemble-carte:nth-child(14) select,
+    .ensembles-grille .ensemble-carte:nth-child(15) select {
+
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        min-height: 36px;
+
+        padding: 7px 17px 7px 6px;
+
+        box-sizing: border-box;
+
+        font-size: 9px !important;
+
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+}
+
+/* ==========================================
+   GHETTODZ — MENUS POINTURE SNEAKERS
+========================================== */
+
+@media screen and (max-width: 600px) {
+
+    /* SNEAKERS URBAN ET PREMIUM */
+    .ensembles-grille .ensemble-carte:nth-child(14) select,
+    .ensembles-grille .ensemble-carte:nth-child(15) select {
+
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        min-height: 36px;
+
+        padding: 7px 17px 7px 6px;
+
+        box-sizing: border-box;
+
+        font-size: 9px !important;
+
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+}
+
+
+
+/* SNEAKERS — TEXTE POINTURE ENCORE PLUS PETIT */
+
+@media screen and (max-width: 600px) {
+
+    .ensembles-grille .ensemble-carte:nth-child(14) select,
+    .ensembles-grille .ensemble-carte:nth-child(15) select {
+        font-size: 7px !important;
+        letter-spacing: -0.3px;
+        padding-left: 5px;
+        padding-right: 14px;
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    .ensembles-grille .ensemble-carte:nth-child(14) select,
+    .ensembles-grille .ensemble-carte:nth-child(15) select {
+        font-size: 8px !important;
+        padding-left: 5px;
+        padding-right: 12px;
+    }
+
+}
+
+/* SNEAKERS URBAN — MENU POINTURE PLUS GRAND */
+
+@media screen and (max-width: 600px) {
+
+    .ensembles-grille .ensemble-carte:nth-child(14) select {
+        width: 100%;
+        height: 43px;
+        min-height: 43px;
+
+        padding: 9px 18px 9px 8px;
+
+        font-size: 9px !important;
+        box-sizing: border-box;
+        border-radius: 9px;
+    }
+
+}
+
+/* GHETTODZ — MENU POINTURE SNEAKERS URBAN */
+
+@media screen and (max-width: 600px) {
+
+    #taille-sneakers-urban {
+        display: block;
+
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+
+        height: 42px !important;
+        min-height: 42px !important;
+
+        padding: 6px 20px 6px 8px !important;
+
+        box-sizing: border-box !important;
+
+        font-size: 10px !important;
+        font-weight: 500;
+
+        white-space: nowrap;
+
+        border-radius: 9px;
+    }
+
+}
+
+
+/* ==========================================
+   GHETTODZ — MENU POINTURES ANIMÉ
+========================================== */
+
+.menu-pointure {
+    position: relative;
+    width: 100%;
+    margin: 8px 0;
+}
+
+.menu-pointure-select-original {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* BOUTON PRINCIPAL */
+
+.menu-pointure-bouton {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100% !important;
+    min-height: 42px !important;
+
+    padding: 10px 12px !important;
+
+    color: #e4c45e !important;
+    background: linear-gradient(145deg, #222, #101010) !important;
+
+    border: 1px solid #b89635 !important;
+    border-radius: 9px !important;
+
+    font-size: 12px !important;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.menu-pointure-bouton:hover {
+    border-color: #f1d77a !important;
+    box-shadow: 0 0 13px rgba(212, 175, 55, 0.2);
+}
+
+.menu-pointure-fleche {
+    font-size: 17px;
+    transition: transform 0.3s ease;
+}
+
+.menu-pointure.ouvert .menu-pointure-fleche {
+    transform: rotate(180deg);
+}
+
+/* LISTE DES POINTURES */
+
+.menu-pointure-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-8px);
+
+    padding: 0 7px;
+    margin-top: 0;
+
+    background: #151515;
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    pointer-events: none;
+
+    transition:
+        max-height 0.4s ease,
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        padding 0.3s ease,
+        margin 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* OUVERTURE ANIMÉE */
+
+.menu-pointure.ouvert .menu-pointure-options {
+    max-height: 180px;
+    opacity: 1;
+    transform: translateY(0);
+
+    padding: 9px 7px;
+    margin-top: 8px;
+
+    border-color: #b89635;
+    pointer-events: auto;
+}
+
+/* CHAQUE POINTURE */
+
+.menu-pointure-option {
+    min-height: 34px;
+
+    color: #e4c45e !important;
+    background: #242424 !important;
+
+    border: 1px solid #514321 !important;
+    border-radius: 7px !important;
+
+    font-size: 12px !important;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.menu-pointure-option:hover {
+    color: #111 !important;
+    background: #d4af37 !important;
+
+    border-color: #f1d77a !important;
+
+    transform: scale(1.05);
+}
+
+.menu-pointure-option.selectionnee {
+    color: #111 !important;
+    background: #d4af37 !important;
+    border-color: #f1d77a !important;
+}
+
+/* PETITS TÉLÉPHONES */
+
+@media screen and (max-width: 360px) {
+
+    .menu-pointure-bouton {
+        font-size: 11px !important;
+    }
+
+    .menu-pointure-option {
+        font-size: 11px !important;
+    }
+
+}
