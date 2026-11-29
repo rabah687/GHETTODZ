@@ -6048,3 +6048,149 @@ body {
     }
 
 }
+
+
+/* ==========================================
+   GHETTODZ - MENUS EN CARRES HOMME ET FEMME
+========================================== */
+
+.menu-pointure {
+    position: relative;
+    width: 100%;
+    margin: 12px 0 20px;
+    z-index: 20;
+}
+
+.menu-pointure.ouvert {
+    z-index: 99999 !important;
+}
+
+/* BOUTON PRINCIPAL */
+
+.menu-pointure-trigger {
+    width: 100%;
+    min-height: 55px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #111 !important;
+    color: #d4af37 !important;
+    border: 1px solid #d4af37 !important;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.menu-pointure-texte,
+.menu-pointure-fleche {
+    color: #d4af37 !important;
+}
+
+/* PANNEAU DES CARRES */
+
+.menu-pointure-options {
+    display: none;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+
+    position: absolute !important;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    max-height: none !important;
+    overflow: visible !important;
+
+    padding: 12px;
+    box-sizing: border-box;
+
+    background: #111;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    z-index: 99999 !important;
+}
+
+/* OUVERTURE */
+
+.menu-pointure.ouvert .menu-pointure-options {
+    display: grid !important;
+    animation: apparitionCarres 0.2s ease;
+}
+
+/* CARRES */
+
+.menu-pointure-option {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px;
+    margin: 0;
+
+    background: #222 !important;
+    color: #d4af37 !important;
+    border: 1px solid #d4af37 !important;
+    border-radius: 9px;
+
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.menu-pointure-option:hover,
+.menu-pointure-option.selectionnee {
+    background: #d4af37 !important;
+    color: #111 !important;
+    transform: scale(1.04);
+}
+
+/* SELECT ORIGINAL CACHE */
+
+.menu-pointure-select-cache {
+    display: none !important;
+}
+
+/* CARTES ET GRILLE */
+
+.ensembles-grille {
+    overflow: visible !important;
+}
+
+.ensemble-carte {
+    position: relative;
+    overflow: visible !important;
+}
+
+/* ANIMATION */
+
+@keyframes apparitionCarres {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TELEPHONE */
+
+@media (max-width: 600px) {
+    .menu-pointure-options {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .menu-pointure-option {
+        font-size: 13px;
+    }
+}

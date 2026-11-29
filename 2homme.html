@@ -790,189 +790,141 @@
     // COULEUR, TAILLE ET POINTURE
     // =====================================
 
-    function creerMenuAnime(select) {
+function creerMenuAnime(select) {
 
-        if (!select || select.dataset.menuAnime === "oui") {
-            return null;
-        }
+    if (!select || select.dataset.menuAnime === "oui") {
+        return null;
+    }
 
-        const menu = document.createElement("div");
-        menu.className = "menu-pointure";
+    const menu = document.createElement("div");
+    menu.className = "menu-pointure";
 
-        const bouton = document.createElement("button");
-        bouton.type = "button";
-        bouton.className = "menu-pointure-trigger";
-        bouton.setAttribute("aria-expanded", "false");
+    // Bouton principal
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.className = "menu-pointure-trigger";
+    bouton.setAttribute("aria-expanded", "false");
 
-        const texte = document.createElement("span");
-        texte.className = "menu-pointure-texte";
+    const texte = document.createElement("span");
+    texte.className = "menu-pointure-texte";
 
-        const optionInitiale =
-            select.options[select.selectedIndex];
+    const optionInitiale = select.options[select.selectedIndex];
 
-        texte.textContent = optionInitiale
+    texte.textContent =
+        optionInitiale && optionInitiale.value !== ""
             ? optionInitiale.textContent.trim()
-            : "Choisir une option";
+            : "Choisir";
 
-        const fleche = document.createElement("span");
-        fleche.className = "menu-pointure-fleche";
-        fleche.textContent = "⌄";
-        fleche.setAttribute("aria-hidden", "true");
+    const fleche = document.createElement("span");
+    fleche.className = "menu-pointure-fleche";
+    fleche.textContent = "⌄";
 
-        bouton.append(texte, fleche);
+    bouton.append(texte, fleche);
 
-        const liste = document.createElement("div");
-        liste.className = "menu-pointure-options";
+    // Zone contenant les carrés
+    const liste = document.createElement("div");
+    liste.className = "menu-pointure-options";
 
+    // Fermer le menu
+    function fermerMenu() {
+        menu.classList.remove("ouvert");
+        bouton.setAttribute("aria-expanded", "false");
+    }
 
-        // FONCTION FERMETURE
+    // Ouvrir le menu
+    function ouvrirMenu() {
 
-        function fermerMenu() {
-            menu.classList.remove("ouvert");
-            bouton.setAttribute("aria-expanded", "false");
-        }
-
-
-        // FONCTION OUVERTURE
-
-        function ouvrirMenu() {
-
-            document.querySelectorAll(
-                ".menu-pointure.ouvert"
-            ).forEach(function (autreMenu) {
-
+        document.querySelectorAll(".menu-pointure.ouvert")
+            .forEach(function (autreMenu) {
                 autreMenu.classList.remove("ouvert");
 
-                const autreBouton =
-                    autreMenu.querySelector(
-                        ".menu-pointure-trigger"
-                    );
+                const autreBouton = autreMenu.querySelector(
+                    ".menu-pointure-trigger"
+                );
 
                 if (autreBouton) {
-                    autreBouton.setAttribute(
-                        "aria-expanded",
-                        "false"
-                    );
+                    autreBouton.setAttribute("aria-expanded", "false");
                 }
-
             });
 
-            menu.classList.add("ouvert");
+        menu.classList.add("ouvert");
+        bouton.setAttribute("aria-expanded", "true");
+    }
 
-            bouton.setAttribute("aria-expanded", "true");
+    // Créer un carré pour chaque choix
+    Array.from(select.options).forEach(function (option) {
+
+        if (option.value === "") return;
+
+        const choix = document.createElement("button");
+        choix.type = "button";
+        choix.className = "menu-pointure-option";
+        choix.textContent = option.textContent.trim();
+
+        if (option.value === select.value) {
+            choix.classList.add("selectionnee");
         }
 
+        choix.addEventListener("click", function () {
 
-        // CRÉER LES OPTIONS ANIMÉES
+            select.value = option.value;
+            texte.textContent = option.textContent.trim();
 
-        Array.from(select.options).forEach(function (option) {
-
-            if (option.value === "") return;
-
-            const choix = document.createElement("button");
-
-            choix.type = "button";
-            choix.className = "menu-pointure-option";
-            choix.textContent = option.textContent.trim();
-
-            if (option.selected) {
-                choix.classList.add("selectionnee");
-            }
-
-            choix.addEventListener("click", function () {
-
-                // CHOISIR LA VALEUR ORIGINALE
-
-                select.value = option.value;
-
-                // ACTUALISER LE TEXTE DU MENU
-
-                texte.textContent =
-                    option.textContent.trim();
-
-                // ACTUALISER LA SÉLECTION
-
-                liste.querySelectorAll(
-                    ".menu-pointure-option"
-                ).forEach(function (element) {
+            liste.querySelectorAll(".menu-pointure-option")
+                .forEach(function (element) {
                     element.classList.remove("selectionnee");
                 });
 
-                choix.classList.add("selectionnee");
+            choix.classList.add("selectionnee");
 
-                // DÉCLENCHER LE CHANGEMENT DE COULEUR
-                // OU DE TAILLE
+            // Prévenir les autres fonctions du changement
+            select.dispatchEvent(new Event("change", {
+                bubbles: true
+            }));
 
-                select.dispatchEvent(
-                    new Event("change", {
-                        bubbles: true
-                    })
-                );
-
-                // FERMER LE MENU
-
-                fermerMenu();
-            });
-
-            liste.appendChild(choix);
+            fermerMenu();
         });
 
+        liste.appendChild(choix);
+    });
 
-        // OUVRIR ET FERMER AU CLIC
+    // Ouvrir ou fermer au clic
+    bouton.addEventListener("click", function () {
 
-        bouton.addEventListener("click", function () {
-
-            if (menu.classList.contains("ouvert")) {
-                fermerMenu();
-            } else {
-                ouvrirMenu();
-            }
-
-        });
-
-
-        // INSÉRER LE MENU DANS LA CARTE
-
-        select.parentNode.insertBefore(menu, select);
-
-        menu.append(
-            bouton,
-            liste,
-            select
-        );
-
-        // CACHER LE SELECT ORIGINAL
-        // SANS PERDRE SA VALEUR
-
-        select.classList.add(
-            "menu-pointure-select-cache"
-        );
-
-        select.dataset.menuAnime = "oui";
-
-
-        // CLIQUER SUR LE LABEL OUVRE LE MENU
-
-        const label = Array.from(
-            document.querySelectorAll("label[for]")
-        ).find(function (element) {
-            return element.htmlFor === select.id;
-        });
-
-        if (label) {
-            label.addEventListener("click", function (e) {
-                e.preventDefault();
-                ouvrirMenu();
-            });
+        if (menu.classList.contains("ouvert")) {
+            fermerMenu();
+        } else {
+            ouvrirMenu();
         }
+    });
 
+    // Installer le menu autour du select original
+    select.parentNode.insertBefore(menu, select);
+    menu.append(bouton, liste, select);
 
-        return {
-            ouvrir: ouvrirMenu,
-            fermer: fermerMenu
-        };
+    // Cacher le select original
+    select.classList.add("menu-pointure-select-cache");
+    select.dataset.menuAnime = "oui";
 
+    // Le label ouvre aussi le menu
+    const label = Array.from(
+        document.querySelectorAll("label[for]")
+    ).find(function (element) {
+        return element.htmlFor === select.id;
+    });
+
+    if (label) {
+        label.addEventListener("click", function (e) {
+            e.preventDefault();
+            ouvrirMenu();
+        });
     }
+
+    return {
+        ouvrir: ouvrirMenu,
+        fermer: fermerMenu
+    };
+}
 
 
     // =====================================
