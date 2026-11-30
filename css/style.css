@@ -6194,3 +6194,721 @@ body {
         font-size: 13px;
     }
 }
+
+
+/* ARTICLES NOUVEAUTES : UN ARTICLE PAR LIGNE */
+
+.grille-nouveautes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.carte-nouveaute {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+
+
+/* ================================================= */
+/* GHETTODZ - PAGE NOUVEAUTES */
+/* DESIGN PREMIUM NOIR ET OR */
+/* ================================================= */
+
+
+/* ============================= */
+/* BANNIERE NOUVEAUTES */
+/* ============================= */
+
+.banniere-nouveautes {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #050505, #1b1b1b, #080808);
+    padding: 100px 20px;
+    text-align: center;
+    border-bottom: 2px solid #d4af37;
+}
+
+.banniere-contenu {
+    max-width: 900px;
+    margin: auto;
+    animation: apparitionNouveautes 1.2s ease;
+}
+
+.petit-titre {
+    color: #d4af37;
+    letter-spacing: 5px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.banniere-nouveautes h2 {
+    color: #d4af37;
+    font-size: 50px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin: 22px 0;
+    animation: lumiereNouveautes 2s infinite alternate;
+}
+
+.banniere-nouveautes p {
+    color: #eee;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.bouton-decouvrir {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 38px;
+    background: #d4af37;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: .4s;
+}
+
+.bouton-decouvrir:hover {
+    background: white;
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #d4af37;
+}
+
+
+/* ============================= */
+/* SECTION ARTICLES */
+/* ============================= */
+
+.articles-nouveautes {
+    padding: 75px 5%;
+    background: #101010;
+}
+
+.titre-nouveautes {
+    text-align: center;
+    margin-bottom: 50px;
+    animation: apparitionNouveautes 1s ease;
+}
+
+.titre-nouveautes span {
+    color: #d4af37;
+    letter-spacing: 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.titre-nouveautes h2 {
+    color: #d4af37;
+    font-size: 34px;
+    font-weight: 900;
+    margin: 15px 0;
+    animation: lumiereNouveautes 2s infinite alternate;
+}
+
+.titre-nouveautes p {
+    color: #ccc;
+    font-size: 16px;
+}
+
+
+/* ============================= */
+/* GRILLE DES PRODUITS */
+/* ============================= */
+
+.grille-nouveautes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+
+/* ============================= */
+/* CARTES PRODUITS */
+/* ============================= */
+
+.carte-nouveaute {
+    min-width: 0;
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 22px;
+    transition: .4s;
+    animation: apparitionNouveautes 1s ease;
+}
+
+.carte-nouveaute:hover {
+    transform: translateY(-10px);
+    border-color: #d4af37;
+    box-shadow: 0 0 25px rgba(212, 175, 55, .35);
+}
+
+
+/* PHOTOS */
+
+.carte-nouveaute img {
+    width: 100%;
+    height: 320px;
+    padding: 15px;
+    box-sizing: border-box;
+    object-fit: contain;
+    background: #1b1b1b;
+    display: block;
+    transition: .5s;
+}
+
+.carte-nouveaute:hover img {
+    transform: scale(1.04);
+}
+
+
+/* NOM PRODUIT */
+
+.carte-nouveaute h3 {
+    color: #d4af37;
+    font-size: 20px;
+    margin: 18px 10px 10px;
+    font-weight: bold;
+}
+
+
+/* PRIX */
+
+.prix-nouveaute {
+    color: #d4af37;
+    font-size: 23px;
+    font-weight: 900;
+    margin: 12px 0 20px;
+}
+
+
+/* ============================= */
+/* CHOIX DES TAILLES */
+/* ============================= */
+
+.carte-nouveaute label {
+    display: block;
+    color: white;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.carte-nouveaute select {
+    display: block;
+    width: 85%;
+    margin: 0 auto 18px;
+    padding: 13px;
+    background: #101010;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: .3s;
+}
+
+.carte-nouveaute select:hover,
+.carte-nouveaute select:focus {
+    box-shadow: 0 0 12px rgba(212, 175, 55, .4);
+}
+
+
+/* ============================= */
+/* BOUTON AJOUTER AU PANIER */
+/* ============================= */
+
+.carte-nouveaute button {
+    display: block;
+    width: 85%;
+    margin: 10px auto;
+    padding: 14px 8px;
+    background: linear-gradient(135deg, #d4af37, #f5d76e);
+    color: #080808;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.carte-nouveaute button:hover {
+    background: white;
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px #d4af37;
+}
+
+.carte-nouveaute button:active {
+    transform: scale(.97);
+}
+
+
+/* MESSAGE DE CONFIRMATION */
+
+.carte-nouveaute p[id^="message-"] {
+    min-height: 20px;
+    color: #d4af37;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 12px 5px 0;
+}
+
+
+/* ============================= */
+/* ANIMATIONS */
+/* ============================= */
+
+@keyframes apparitionNouveautes {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lumiereNouveautes {
+    from {
+        text-shadow: 0 0 5px #d4af37;
+    }
+
+    to {
+        text-shadow:
+            0 0 12px #d4af37,
+            0 0 25px #b8860b;
+    }
+}
+
+
+/* ============================= */
+/* FOOTER GHETTODZ */
+/* ============================= */
+
+.footer-ghettodz {
+    background: #080808;
+    color: white;
+    border-top: 2px solid #d4af37;
+    padding: 55px 6% 20px;
+}
+
+.footer-contenu {
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 35px;
+}
+
+.footer-colonne {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-colonne h2 {
+    color: #d4af37;
+    font-size: 30px;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.footer-colonne h3 {
+    color: #d4af37;
+    font-size: 16px;
+    margin: 0 0 10px;
+    letter-spacing: 1px;
+}
+
+.footer-slogan {
+    color: #d4af37;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.footer-colonne p {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.footer-colonne a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.footer-colonne a:hover {
+    color: #d4af37;
+    transform: translateX(5px);
+}
+
+.footer-bas {
+    max-width: 1400px;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    text-align: center;
+}
+
+.footer-bas p {
+    color: #999;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+
+/* ============================= */
+/* RESPONSIVE - TABLETTE */
+/* ============================= */
+
+@media (max-width: 1000px) {
+
+    .grille-nouveautes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .footer-contenu {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* ============================= */
+/* RESPONSIVE - TELEPHONE */
+/* ============================= */
+
+@media (max-width: 600px) {
+
+    .banniere-nouveautes {
+        padding: 65px 15px;
+    }
+
+    .banniere-nouveautes h2 {
+        font-size: 30px;
+    }
+
+    .banniere-nouveautes p {
+        font-size: 14px;
+    }
+
+    .petit-titre {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .articles-nouveautes {
+        padding: 50px 15px;
+    }
+
+    .titre-nouveautes h2 {
+        font-size: 23px;
+    }
+
+    .titre-nouveautes p {
+        font-size: 14px;
+    }
+
+    .grille-nouveautes {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .carte-nouveaute img {
+        height: 300px;
+    }
+
+    .carte-nouveaute h3 {
+        font-size: 19px;
+    }
+
+    .footer-contenu {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-colonne {
+        align-items: center;
+    }
+
+    .footer-colonne a:hover {
+        transform: translateY(-3px);
+    }
+
+}
+
+
+/* REDUCTION DES ANIMATIONS SI DEMANDEE PAR LE NAVIGATEUR */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .banniere-contenu,
+    .titre-nouveautes,
+    .carte-nouveaute,
+    .banniere-nouveautes h2,
+    .titre-nouveautes h2 {
+        animation: none;
+    }
+
+    .carte-nouveaute,
+    .carte-nouveaute img,
+    .carte-nouveaute button {
+        transition: none;
+    }
+
+}
+
+
+/* ==========================================
+   GHETTODZ — CARTES NOUVEAUTÉS
+   CONTINUITÉ HOMME ET FEMME
+========================================== */
+
+/* GRILLE DES ARTICLES */
+
+.grille-nouveautes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: calc(100% - 40px);
+    max-width: 1400px;
+    margin: 30px auto;
+    overflow: visible;
+}
+
+/* CADRE PRODUIT */
+
+.carte-nouveaute {
+    position: relative;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 15px;
+    background: #151515;
+    border: 1px solid #b89635;
+    border-radius: 14px;
+    text-align: center;
+    overflow: visible;
+    transition: .4s ease;
+    animation: apparitionNouveautes 1s ease;
+}
+
+.carte-nouveaute:hover {
+    transform: translateY(-8px);
+    border-color: #f1d77a;
+    box-shadow: 0 0 20px rgba(212, 175, 55, .3);
+}
+
+/* PHOTOS */
+
+.carte-nouveaute img {
+    display: block;
+    width: 82%;
+    height: 220px;
+    margin: 5px auto 12px;
+    padding: 0;
+    box-sizing: border-box;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 10px;
+    background: transparent;
+    transition: .4s ease;
+}
+
+.carte-nouveaute:hover img {
+    transform: scale(1.04);
+}
+
+/* TITRES */
+
+.carte-nouveaute h3 {
+    color: #d4af37;
+    font-size: 18px;
+    line-height: 1.3;
+    margin: 12px 0 8px;
+}
+
+/* PRIX */
+
+.carte-nouveaute .prix-nouveaute {
+    color: #d4af37;
+    font-size: 20px;
+    font-weight: 900;
+    margin: 10px 0 18px;
+}
+
+/* ÉTIQUETTES */
+
+.carte-nouveaute label {
+    display: block;
+    color: #e4c45e;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+/* MENUS DE TAILLES */
+
+.carte-nouveaute select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    background: #111;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 9px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* BOUTONS */
+
+.carte-nouveaute button {
+    width: 100%;
+    min-height: 45px;
+    margin-top: 12px;
+    padding: 10px;
+    box-sizing: border-box;
+    background: linear-gradient(145deg, #d4af37, #b89635);
+    color: #111;
+    border: 1px solid #d4af37;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.carte-nouveaute button:hover {
+    background: #f1d77a;
+    box-shadow: 0 0 15px rgba(212, 175, 55, .5);
+    transform: translateY(-3px);
+}
+
+/* MESSAGE */
+
+.carte-nouveaute p[id^="message-"] {
+    min-height: 20px;
+    color: #d4af37;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* ANIMATION */
+
+@keyframes apparitionNouveautes {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLETTE */
+
+@media screen and (max-width: 900px) {
+    .grille-nouveautes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 600px) {
+    .grille-nouveautes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+        width: calc(100% - 24px);
+        max-width: 430px;
+    }
+
+    .carte-nouveaute {
+        padding: 10px;
+        border-radius: 14px;
+    }
+
+    .carte-nouveaute img {
+        width: 82%;
+        height: 112px;
+        margin: 5px auto 10px;
+    }
+
+    .carte-nouveaute h3 {
+        font-size: 13px;
+        line-height: 1.3;
+        margin: 10px 0 6px;
+    }
+
+    .carte-nouveaute .prix-nouveaute {
+        font-size: 12px;
+        margin: 8px 0 12px;
+    }
+
+    .carte-nouveaute label {
+        font-size: 10px;
+    }
+
+    .carte-nouveaute select {
+        min-height: 36px;
+        padding: 7px;
+        font-size: 11px;
+    }
+
+    .carte-nouveaute button {
+        min-height: 36px;
+        padding: 8px 5px;
+        font-size: 10px;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+    .carte-nouveaute p[id^="message-"] {
+        font-size: 10px;
+    }
+}
+
+/* PETITS TELEPHONES */
+
+@media screen and (max-width: 360px) {
+    .grille-nouveautes {
+        gap: 10px;
+        width: calc(100% - 20px);
+    }
+
+    .carte-nouveaute {
+        padding: 8px;
+    }
+
+    .carte-nouveaute img {
+        height: 100px;
+    }
+
+    .carte-nouveaute h3 {
+        font-size: 12px;
+    }
+
+    .carte-nouveaute button {
+        font-size: 9px;
+    }
+}
