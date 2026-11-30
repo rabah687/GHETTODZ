@@ -1,3 +1,843 @@
+ <!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GHETTODZ | Nouveautés</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        
+
+</style>
+</head>
+
+<body>
+
+    <!-- HEADER GHETTODZ -->
+    <header>
+
+        <div class="annonce">
+            <div class="annonce-texte">
+                <span>🔥 Bienvenue chez GHETTODZ</span>
+                <span>🚚 Livraison disponible 68 wilaya</span>
+                <span>🛍️ Découvrez nos nouvelles collections</span>
+                <span>✨ COLLECTION NOUVEAUTÉS</span>
+                <span>📞 0553 75 22 41</span>
+            </div>
+        </div>
+
+        <div class="header-principal">
+
+            <div class="logo">
+                <h1>GHETTODZ</h1>
+                <p>YOUR STYLE, YOUR IDENTITY</p>
+            </div>
+
+            <div class="recherche">
+                <input type="text" placeholder="Rechercher un produit...">
+                <button type="button">Rechercher</button>
+            </div>
+
+            <div class="panier">
+                <a href="./6panier.html">
+                    🛒 Mon panier
+                    <span id="compteur-panier">0</span>
+                </a>
+            </div>
+
+        </div>
+
+     
+<nav>
+    <a href="./1index.html">Accueil</a>
+    <a href="./2homme.html">Homme</a>
+    <a href="./3femme.html">Femme</a>
+    <a href="./4nouveautes.html" class="active">Nouveautés</a>
+    <a href="./5promotions.html">Promotions</a>
+</nav>
+  
+    </header>
 
 
-    
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+
+        <section class="collection-homme">
+
+            <h2>COLLECTION NOUVEAUTÉS</h2>
+
+            <p>
+                Découvrez les dernières nouveautés GHETTODZ.
+                Des pièces sélectionnées pour affirmer votre identité.
+            </p>
+
+        </section>
+
+
+        <!-- SECTION NOS ARTICLES -->
+        <section class="ensembles">
+
+            <div class="ensembles-titre">
+
+                <p>EXCLUSIVITÉ GHETTODZ</p>
+
+                <h2>NOUVELLES COLLECTIONS</h2>
+
+                <span>
+                    Découvrez nos dernières pièces et adoptez votre style.
+                </span>
+
+            </div>
+
+
+            <!-- GRILLE DES 4 PRODUITS -->
+            <div class="ensembles-grille" id="grille-nouveautes">
+
+
+                <!-- ARTICLE 01 -->
+                <article class="ensemble-carte nouveaute-carte">
+
+                    <img
+                        src="IMAGE/nouvel-ensemble.jpg"
+                        alt="Nouvel Ensemble GHETTODZ"
+                    >
+
+                    <h3>Nouvel Ensemble</h3>
+
+                    <span class="prix-produit">6 500 DA</span>
+
+                    <p>
+                        Un style moderne pour affirmer votre identité.
+                    </p>
+
+                    <label for="taille-nouveaute-01">
+                        Choisir une taille :
+                    </label>
+
+                    <select id="taille-nouveaute-01">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+
+                    <button type="button" id="ajouter-nouveaute-01">
+                        AJOUTER AU PANIER
+                    </button>
+
+                    <p id="message-nouveaute-01" aria-live="polite"></p>
+
+                </article>
+
+
+                <!-- ARTICLE 02 -->
+                <article class="ensemble-carte nouveaute-carte">
+
+                    <img
+                        src="IMAGE/nouvelle-robe.jpg"
+                        alt="Nouvelle Robe GHETTODZ"
+                    >
+
+                    <h3>Nouvelle Robe</h3>
+
+                    <span class="prix-produit">7 800 DA</span>
+
+                    <p>
+                        Élégance et raffinement pour un look unique.
+                    </p>
+
+                    <label for="taille-nouveaute-02">
+                        Choisir une taille :
+                    </label>
+
+                    <select id="taille-nouveaute-02">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+
+                    <button type="button" id="ajouter-nouveaute-02">
+                        AJOUTER AU PANIER
+                    </button>
+
+                    <p id="message-nouveaute-02" aria-live="polite"></p>
+
+                </article>
+
+
+                <!-- ARTICLE 03 -->
+                <article class="ensemble-carte nouveaute-carte">
+
+                    <img
+                        src="IMAGE/nouvelle-veste.jpg"
+                        alt="Nouvelle Veste GHETTODZ"
+                    >
+
+                    <h3>Nouvelle Veste</h3>
+
+                    <span class="prix-produit">5 000 DA</span>
+
+                    <p>
+                        Une pièce tendance avec une finition élégante.
+                    </p>
+
+                    <label for="taille-nouveaute-03">
+                        Choisir une taille :
+                    </label>
+
+                    <select id="taille-nouveaute-03">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+
+                    <button type="button" id="ajouter-nouveaute-03">
+                        AJOUTER AU PANIER
+                    </button>
+
+                    <p id="message-nouveaute-03" aria-live="polite"></p>
+
+                </article>
+
+
+                <!-- ARTICLE 04 -->
+                <article class="ensemble-carte nouveaute-carte">
+
+                    <img
+                        src="IMAGE/nouveau-cargo.jpg"
+                        alt="Nouveau Cargo GHETTODZ"
+                    >
+
+                    <h3>Nouveau Cargo</h3>
+
+                    <span class="prix-produit">4 900 DA</span>
+
+                    <p>
+                        Un look streetwear confortable et moderne.
+                    </p>
+
+                    <label for="taille-nouveaute-04">
+                        Choisir une taille :
+                    </label>
+
+                    <select id="taille-nouveaute-04">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+
+                    <button type="button" id="ajouter-nouveaute-04">
+                        AJOUTER AU PANIER
+                    </button>
+
+                    <p id="message-nouveaute-04" aria-live="polite"></p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER GHETTODZ -->
+    <footer class="footer-ghettodz">
+
+        <div class="footer-contenu">
+
+            <div class="footer-colonne footer-identite">
+
+                <h2>GHETTODZ</h2>
+
+                <p class="footer-slogan">
+                    YOUR STYLE, YOUR IDENTITY
+                </p>
+
+                <p>
+                    Découvrez votre style avec GHETTODZ.
+                    Des collections sélectionnées pour affirmer
+                    votre identité.
+                </p>
+
+            </div>
+
+
+            <div class="footer-colonne">
+
+                <h3>LIENS RAPIDES</h3>
+
+                <a href="./1index.html">Accueil</a>
+                <a href="./2homme.html">Collection Homme</a>
+                <a href="./3femme.html">Collection Femme</a>
+                <a href="./4nouveautes.html">Nouveautés</a>
+                <a href="./5promotions.html">Promotions</a>
+
+            </div>
+
+
+            <div class="footer-colonne">
+
+                <h3>SERVICE CLIENT</h3>
+
+                <a href="./6panier.html">Mon panier</a>
+
+                <p>🚚 Livraison disponible dans les 69 wilayas</p>
+                <p>📦 Livraison à domicile ou au bureau</p>
+                <p>☎ 0553 75 22 41</p>
+
+            </div>
+
+
+            <div class="footer-colonne">
+
+                <h3>LE FONDATEUR</h3>
+
+                <a
+                    href="https://www.facebook.com/share/1CaZS4HeXD/?mibextid=wwXIfr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Facebook
+                </a>
+
+                <a
+                    href="https://www.instagram.com/hadjaziii_r?bqrl=ZDVja2c2NDd1enNn&utm_source=qr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Instagram
+                </a>
+
+                <a
+                    href="https://wa.me/213553752241?s=p"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    WhatsApp
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bas">
+
+            <p>© 2026 GHETTODZ — Tous droits réservés.</p>
+
+            <p>YOUR STYLE, YOUR IDENTITY</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT NOUVEAUTÉS -->
+    <script>
+    (function () {
+
+        "use strict";
+
+        const CLE_PANIER = "panierGHETTODZ";
+
+        const produitsNouveautes = [
+
+            {
+                id: "01",
+                nom: "Nouvel Ensemble",
+                prix: 6500,
+                couleur: "Originale",
+                image: "IMAGE/nouvel-ensemble.jpg"
+            },
+
+            {
+                id: "02",
+                nom: "Nouvelle Robe",
+                prix: 7800,
+                couleur: "Originale",
+                image: "IMAGE/nouvelle-robe.jpg"
+            },
+
+            {
+                id: "03",
+                nom: "Nouvelle Veste",
+                prix: 5000,
+                couleur: "Originale",
+                image: "IMAGE/nouvelle-veste.jpg"
+            },
+
+            {
+                id: "04",
+                nom: "Nouveau Cargo",
+                prix: 4900,
+                couleur: "Originale",
+                image: "IMAGE/nouveau-cargo.jpg"
+            }
+
+        ];
+
+
+        // =====================================
+        // LIRE LE PANIER
+        // =====================================
+
+        function lirePanier() {
+
+            try {
+
+                const donnees = JSON.parse(
+                    localStorage.getItem(CLE_PANIER)
+                );
+
+                return Array.isArray(donnees) ? donnees : [];
+
+            } catch (erreur) {
+
+                console.error("Erreur lecture panier :", erreur);
+
+                return [];
+
+            }
+
+        }
+
+
+        // =====================================
+        // SAUVEGARDER LE PANIER
+        // =====================================
+
+        function sauvegarderPanier(panier) {
+
+            try {
+
+                localStorage.setItem(
+                    CLE_PANIER,
+                    JSON.stringify(panier)
+                );
+
+                return true;
+
+            } catch (erreur) {
+
+                console.error("Erreur sauvegarde panier :", erreur);
+
+                alert("Impossible d'enregistrer le panier.");
+
+                return false;
+
+            }
+
+        }
+
+
+        // =====================================
+        // ACTUALISER LE COMPTEUR
+        // =====================================
+
+        function actualiserCompteur() {
+
+            const compteur = document.getElementById(
+                "compteur-panier"
+            );
+
+            if (!compteur) return;
+
+            const total = lirePanier().reduce(
+                function (somme, article) {
+
+                    return somme + Math.max(
+                        1,
+                        Number(article.quantite) || 1
+                    );
+
+                },
+                0
+            );
+
+            compteur.textContent = total;
+
+        }
+
+
+        // =====================================
+        // CRÉER LE MENU ANIMÉ NOIR ET OR
+        // =====================================
+
+        function creerMenuAnime(select) {
+
+            if (!select || select.dataset.menuAnime === "oui") {
+                return null;
+            }
+
+            const menu = document.createElement("div");
+            menu.className = "menu-pointure";
+
+            const bouton = document.createElement("button");
+            bouton.type = "button";
+            bouton.className = "menu-pointure-trigger";
+
+            bouton.setAttribute("aria-expanded", "false");
+
+            const texte = document.createElement("span");
+            texte.className = "menu-pointure-texte";
+            texte.textContent = "Choisir une taille";
+
+            const fleche = document.createElement("span");
+            fleche.className = "menu-pointure-fleche";
+            fleche.textContent = "⌄";
+
+            fleche.setAttribute("aria-hidden", "true");
+
+            bouton.append(texte, fleche);
+
+            const liste = document.createElement("div");
+            liste.className = "menu-pointure-options";
+
+
+            // FERMER LE MENU
+
+            function fermerMenu() {
+
+                menu.classList.remove("ouvert");
+
+                bouton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            }
+
+
+            // OUVRIR LE MENU
+
+            function ouvrirMenu() {
+
+                document.querySelectorAll(
+                    "#grille-nouveautes .menu-pointure.ouvert"
+                ).forEach(function (autreMenu) {
+
+                    autreMenu.classList.remove("ouvert");
+
+                    const autreBouton = autreMenu.querySelector(
+                        ".menu-pointure-trigger"
+                    );
+
+                    if (autreBouton) {
+
+                        autreBouton.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+
+                    }
+
+                });
+
+                menu.classList.add("ouvert");
+
+                bouton.setAttribute(
+                    "aria-expanded",
+                    "true"
+                );
+
+            }
+
+
+            // CRÉER LES OPTIONS DE TAILLES
+
+            Array.from(select.options).forEach(
+                function (option) {
+
+                    if (!option.value) return;
+
+                    const choix = document.createElement("button");
+
+                    choix.type = "button";
+                    choix.className = "menu-pointure-option";
+                    choix.textContent = option.textContent.trim();
+
+                    choix.addEventListener(
+                        "click",
+                        function () {
+
+                            select.value = option.value;
+
+                            texte.textContent = option.textContent.trim();
+
+                            liste.querySelectorAll(
+                                ".menu-pointure-option"
+                            ).forEach(function (element) {
+
+                                element.classList.remove("selectionnee");
+
+                            });
+
+                            choix.classList.add("selectionnee");
+
+                            select.dispatchEvent(
+                                new Event("change", {
+                                    bubbles: true
+                                })
+                            );
+
+                            fermerMenu();
+
+                        }
+                    );
+
+                    liste.appendChild(choix);
+
+                }
+            );
+
+
+            // CLIC SUR LE BOUTON
+
+            bouton.addEventListener(
+                "click",
+                function () {
+
+                    if (menu.classList.contains("ouvert")) {
+                        fermerMenu();
+                    } else {
+                        ouvrirMenu();
+                    }
+
+                }
+            );
+
+
+            select.parentNode.insertBefore(menu, select);
+
+            menu.append(
+                bouton,
+                liste,
+                select
+            );
+
+            select.classList.add("menu-pointure-select-cache");
+            select.dataset.menuAnime = "oui";
+
+
+            const label = document.querySelector(
+                'label[for="' + select.id + '"]'
+            );
+
+            if (label) {
+
+                label.addEventListener(
+                    "click",
+                    function (event) {
+
+                        event.preventDefault();
+                        ouvrirMenu();
+
+                    }
+                );
+
+            }
+
+            return {
+                ouvrir: ouvrirMenu,
+                fermer: fermerMenu
+            };
+
+        }
+
+
+        // =====================================
+        // ACTIVER LES 4 PRODUITS
+        // =====================================
+
+        produitsNouveautes.forEach(
+            function (produit) {
+
+                const bouton = document.getElementById(
+                    "ajouter-nouveaute-" + produit.id
+                );
+
+                const selectTaille = document.getElementById(
+                    "taille-nouveaute-" + produit.id
+                );
+
+                const message = document.getElementById(
+                    "message-nouveaute-" + produit.id
+                );
+
+
+                if (!bouton || !selectTaille || !message) {
+
+                    console.error(
+                        "Éléments manquants pour :",
+                        produit.nom
+                    );
+
+                    return;
+
+                }
+
+
+                const menuTaille = creerMenuAnime(selectTaille);
+
+
+                // AJOUTER AU PANIER
+
+                bouton.addEventListener(
+                    "click",
+                    function (event) {
+
+                        event.preventDefault();
+
+                        const taille = selectTaille.value;
+
+                        if (!taille) {
+
+                            message.textContent =
+                                "⚠️ Veuillez choisir une taille.";
+
+                            message.style.color = "#d4af37";
+
+                            if (menuTaille) {
+                                menuTaille.ouvrir();
+                            }
+
+                            return;
+
+                        }
+
+
+                        const panier = lirePanier();
+
+                        panier.push({
+
+                            nom: produit.nom,
+                            prix: produit.prix,
+                            couleur: produit.couleur,
+                            taille: taille,
+                            image: produit.image,
+                            quantite: 1
+
+                        });
+
+
+                        if (!sauvegarderPanier(panier)) {
+                            return;
+                        }
+
+                        actualiserCompteur();
+
+                        message.textContent =
+                            "✓ Article ajouté au panier !";
+
+                        message.style.color = "#d4af37";
+
+                    }
+                );
+
+
+                // EFFACER LE MESSAGE APRÈS LE CHOIX
+
+                selectTaille.addEventListener(
+                    "change",
+                    function () {
+
+                        message.textContent = "";
+
+                    }
+                );
+
+            }
+        );
+
+
+        // =====================================
+        // FERMER LES MENUS EN CLIQUANT AILLEURS
+        // =====================================
+
+        document.addEventListener(
+            "click",
+            function (event) {
+
+                if (
+                    !event.target.closest(
+                        "#grille-nouveautes .menu-pointure"
+                    )
+                ) {
+
+                    document.querySelectorAll(
+                        "#grille-nouveautes .menu-pointure.ouvert"
+                    ).forEach(function (menu) {
+
+                        menu.classList.remove("ouvert");
+
+                        const bouton = menu.querySelector(
+                            ".menu-pointure-trigger"
+                        );
+
+                        if (bouton) {
+
+                            bouton.setAttribute(
+                                "aria-expanded",
+                                "false"
+                            );
+
+                        }
+
+                    });
+
+                }
+
+            }
+        );
+
+
+        // =====================================
+        // INITIALISATION DU COMPTEUR
+        // =====================================
+
+        actualiserCompteur();
+
+        window.addEventListener(
+            "storage",
+            function (event) {
+
+                if (event.key === CLE_PANIER) {
+                    actualiserCompteur();
+                }
+
+            }
+        );
+
+
+        console.log(
+            "GHETTODZ NOUVEAUTES : 4 produits activés."
+        );
+
+        console.log(
+            "Menus de tailles créés :",
+            document.querySelectorAll(
+                "#grille-nouveautes .menu-pointure"
+            ).length
+        );
+
+    })();
+    </script>
+
+</body>
+</html>
