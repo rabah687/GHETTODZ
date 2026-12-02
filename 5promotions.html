@@ -1,0 +1,979 @@
+  
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GHETTODZ | Promotions</title>
+
+    <!-- CSS GÉNÉRAL GHETTODZ -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- CSS SPÉCIFIQUE PROMOTIONS -->
+    <style>
+        /* BADGES DE RÉDUCTION */
+        .promotion-carte .promotion-badge {
+            display: inline-block;
+            padding: 9px 18px;
+            margin: 15px auto;
+            background: linear-gradient(135deg, #d4af37, #a77b16);
+            color: #111;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ANCIEN PRIX */
+        .promotion-carte .ancien-prix {
+            color: #999;
+            text-decoration: line-through;
+            margin: 8px 0;
+        }
+
+        /* NOUVEAU PRIX */
+        .promotion-carte .nouveau-prix {
+            color: #d4af37;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 8px 0 18px;
+        }
+
+        /* CHOIX DE LA TAILLE */
+        .promotion-choix {
+            width: 85%;
+            max-width: 280px;
+            margin: 18px auto;
+            text-align: left;
+        }
+
+        .promotion-choix label {
+            display: block;
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .promotion-choix select {
+            width: 100%;
+        }
+
+        /* BOUTON AJOUTER */
+        .promotion-ajouter {
+            width: 85%;
+            max-width: 280px;
+            padding: 14px;
+            border: 1px solid #d4af37;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #d4af37, #a77b16);
+            color: #111;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .promotion-ajouter:hover {
+            background: #111;
+            color: #d4af37;
+            box-shadow: 0 0 15px #d4af37;
+            transform: translateY(-3px);
+        }
+
+        /* MESSAGE */
+        .promotion-message {
+            min-height: 22px;
+            margin-top: 12px;
+            color: #d4af37;
+            font-size: 14px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         HEADER GHETTODZ
+    ===================================== -->
+
+    <header>
+
+        <div class="annonce">
+            <div class="annonce-texte">
+                <span>🔥 Bienvenue chez GHETTODZ</span>
+                <span>🚚 Livraison disponible 68 wilaya</span>
+                <span>🛍️ Découvrez nos nouvelles collections</span>
+                <span>✨ COLLECTION PROMOTIONS</span>
+                <span>📞 0553 75 22 41</span>
+            </div>
+        </div>
+
+        <div class="header-principal">
+
+            <div class="logo">
+                <h1>GHETTODZ</h1>
+                <p>YOUR STYLE, YOUR IDENTITY</p>
+            </div>
+
+            <div class="recherche">
+                <input type="text" placeholder="Rechercher un produit...">
+                <button type="button">Rechercher</button>
+            </div>
+
+            <div class="panier">
+                <a href="./6panier.html">
+                    🛒 Mon panier
+                    <span id="compteur-panier">0</span>
+                </a>
+            </div>
+
+        </div>
+
+        <nav>
+            <a href="./1index.html">Accueil</a>
+            <a href="./2homme.html">Homme</a>
+            <a href="./3femme.html">Femme</a>
+            <a href="./4nouveautes.html">Nouveautés</a>
+            <a href="./5promotions.html" class="active">Promotions</a>
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================
+         CONTENU PRINCIPAL
+    ===================================== -->
+
+    <main>
+
+        <!-- PRÉSENTATION IDENTIQUE À NOUVEAUTÉS -->
+
+        <section class="collection-homme">
+
+            <h2>COLLECTION PROMOTIONS</h2>
+
+            <p>
+                Découvrez nos offres exclusives GHETTODZ.
+                Profitez de nos meilleurs prix pour affirmer votre identité.
+            </p>
+
+        </section>
+
+
+        <!-- SECTION DES SIX PRODUITS -->
+
+        <section class="ensembles">
+
+            <div class="ensembles-titre">
+
+                <p>OFFRES SPÉCIALES GHETTODZ</p>
+
+                <h2>NOS PROMOTIONS</h2>
+
+                <span>
+                    Des pièces sélectionnées à des prix exceptionnels.
+                </span>
+
+            </div>
+
+
+            <div class="ensembles-grille" id="grille-promotions">
+
+
+                <!-- ARTICLE 01 : T-SHIRT HOMME -->
+
+                <article class="ensemble-carte promotion-carte">
+
+                    <img src="IMAGE/promo-tshirt.jpg"
+                         alt="T-shirt Homme en promotion">
+
+                    <span class="promotion-badge">-20%</span>
+
+                    <h3>T-SHIRT STREETWEAR HOMME</h3>
+
+                    <p class="ancien-prix">2500 DA</p>
+                    <p class="nouveau-prix">2000 DA</p>
+
+                    <div class="promotion-choix">
+                        <label for="taille-promo-tshirt-homme">
+                            Choisir une taille :
+                        </label>
+
+                        <select id="taille-promo-tshirt-homme">
+                            <option value="">Choisir une taille</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            class="promotion-ajouter"
+                            id="ajouter-promo-tshirt-homme">
+                        AJOUTER AU PANIER
+                    </button>
+
+                    <p class="promotion-message"
+                       id="message-promo-tshirt-homme"
+                       aria-live="polite"></p>
+
+                </article>
+
+
+                <!-- ARTICLE 02 : HOODIE HOMME -->
+
+                <article class="ensemble-carte promotion-carte">
+
+                    <img src="IMAGE/promo-hoodie.jpg"
+                         alt="Hoodie Homme en promotion">
+
+                    <span class="promotion-badge">-30%</span>
+
+                    <h3>HOODIE PREMIUM HOMME</h3>
+
+                    <p class="ancien-prix">5000 DA</p>
+                    <p class="nouveau-prix">3500 DA</p>
+
+                    <div class="promotion-choix">
+                        <label for="taille-promo-hoodie-homme">
+                            Choisir une taille :
+                        </label>
+
+                        <select id="taille-promo-hoodie-homme">
+                            <option value="">Choisir une taille</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            class="promotion-ajouter"
+                            id="ajouter-promo-hoodie-homme">
+                        AJOUTER AU PANIER
+                    </button>
+
+                    <p class="promotion-message"
+                       id="message-promo-hoodie-homme"
+                       aria-live="polite"></p>
+
+                </article>
+
+
+                <!-- ARTICLE 03 : CARGO HOMME -->
+
+                <article class="ensemble-carte promotion-carte">
+
+                    <img src="IMAGE/promo-cargo.jpg"
+                         alt="Cargo Homme en promotion">
+
+                    <span class="promotion-badge">-15%</span>
+
+                    <h3>CARGO STREET HOMME</h3>
+
+                    <p class="ancien-prix">4000 DA</p>
+                    <p class="nouveau-prix">3400 DA</p>
+
+                    <div class="promotion-choix">
+                        <label for="taille-promo-cargo-homme">
+                            Choisir une taille :
+                        </label>
+
+                        <select id="taille-promo-cargo-homme">
+                            <option value="">Choisir une taille</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            class="promotion-ajouter"
+                            id="ajouter-promo-cargo-homme">
+                        AJOUTER AU PANIER
+                    </button>
+
+                    <p class="promotion-message"
+                       id="message-promo-cargo-homme"
+                       aria-live="polite"></p>
+
+                </article>
+
+
+                <!-- ARTICLE 04 : T-SHIRT FEMME -->
+
+                <article class="ensemble-carte promotion-carte">
+
+                    <img src="IMAGE/promo-tshirt-femme.jpg"
+                         alt="T-shirt Femme en promotion">
+
+                    <span class="promotion-badge">-20%</span>
+
+                    <h3>T-SHIRT STREETWEAR FEMME</h3>
+
+                    <p class="ancien-prix">3500 DA</p>
+                    <p class="nouveau-prix">2800 DA</p>
+
+                    <div class="promotion-choix">
+                        <label for="taille-promo-tshirt-femme">
+                            Choisir une taille :
+                        </label>
+
+                        <select id="taille-promo-tshirt-femme">
+                            <option value="">Choisir une taille</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            class="promotion-ajouter"
+                            id="ajouter-promo-tshirt-femme">
+                        AJOUTER AU PANIER
+                    </button>
+
+                    <p class="promotion-message"
+                       id="message-promo-tshirt-femme"
+                       aria-live="polite"></p>
+
+                </article>
+
+
+                <!-- ARTICLE 05 : HOODIE FEMME -->
+
+                <article class="ensemble-carte promotion-carte">
+
+                    <img src="IMAGE/promo-hoodie-femme.jpg"
+                         alt="Hoodie Femme en promotion">
+
+                    <span class="promotion-badge">-20%</span>
+
+                    <h3>HOODIE PREMIUM FEMME</h3>
+
+                    <p class="ancien-prix">4000 DA</p>
+                    <p class="nouveau-prix">3200 DA</p>
+
+                    <div class="promotion-choix">
+                        <label for="taille-promo-hoodie-femme">
+                            Choisir une taille :
+                        </label>
+
+                        <select id="taille-promo-hoodie-femme">
+                            <option value="">Choisir une taille</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            class="promotion-ajouter"
+                            id="ajouter-promo-hoodie-femme">
+                        AJOUTER AU PANIER
+                    </button>
+
+                    <p class="promotion-message"
+                       id="message-promo-hoodie-femme"
+                       aria-live="polite"></p>
+
+                </article>
+
+
+                <!-- ARTICLE 06 : CARGO FEMME -->
+
+                <article class="ensemble-carte promotion-carte">
+
+                    <img src="IMAGE/promo-cargo-femme.jpg"
+                         alt="Cargo Femme en promotion">
+
+                    <span class="promotion-badge">-22%</span>
+
+                    <h3>CARGO STREET FEMME</h3>
+
+                    <p class="ancien-prix">4500 DA</p>
+                    <p class="nouveau-prix">3500 DA</p>
+
+                    <div class="promotion-choix">
+                        <label for="taille-promo-cargo-femme">
+                            Choisir une taille :
+                        </label>
+
+                        <select id="taille-promo-cargo-femme">
+                            <option value="">Choisir une taille</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            class="promotion-ajouter"
+                            id="ajouter-promo-cargo-femme">
+                        AJOUTER AU PANIER
+                    </button>
+
+                    <p class="promotion-message"
+                       id="message-promo-cargo-femme"
+                       aria-live="polite"></p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER IDENTIQUE À NOUVEAUTÉS
+    ===================================== -->
+
+    <footer class="footer-ghettodz">
+
+        <div class="footer-contenu">
+
+            <div class="footer-colonne footer-identite">
+
+                <h2>GHETTODZ</h2>
+
+                <p class="footer-slogan">
+                    YOUR STYLE, YOUR IDENTITY
+                </p>
+
+                <p>
+                    Découvrez votre style avec GHETTODZ.
+                    Des collections sélectionnées pour affirmer
+                    votre identité.
+                </p>
+
+            </div>
+
+
+            <div class="footer-colonne">
+
+                <h3>LIENS RAPIDES</h3>
+
+                <a href="./1index.html">Accueil</a>
+                <a href="./2homme.html">Collection Homme</a>
+                <a href="./3femme.html">Collection Femme</a>
+                <a href="./4nouveautes.html">Nouveautés</a>
+                <a href="./5promotions.html">Promotions</a>
+
+            </div>
+
+
+            <div class="footer-colonne">
+
+                <h3>SERVICE CLIENT</h3>
+
+                <a href="./6panier.html">Mon panier</a>
+
+                <p>🚚 Livraison disponible dans les 69 wilayas</p>
+                <p>📦 Livraison à domicile ou au bureau</p>
+                <p>☎ 0553 75 22 41</p>
+
+            </div>
+
+
+            <div class="footer-colonne">
+
+                <h3>LE FONDATEUR</h3>
+
+                <a href="https://www.facebook.com/share/1CaZS4HeXD/?mibextid=wwXIfr"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Facebook
+                </a>
+
+                <a href="https://www.instagram.com/hadjaziii_r?bqrl=ZDVja2c2NDd1enNn&utm_source=qr"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Instagram
+                </a>
+
+                <a href="https://wa.me/213553752241?s=p"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    WhatsApp
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bas">
+
+            <p>© 2026 GHETTODZ — Tous droits réservés.</p>
+
+            <p>YOUR STYLE, YOUR IDENTITY</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT PROMOTIONS
+         UN SEUL SCRIPT
+    ===================================== -->
+
+    <script>
+    (function () {
+
+        "use strict";
+
+        const CLE_PANIER = "panierGHETTODZ";
+
+        const produits = [
+
+            {
+                nom: "T-SHIRT STREETWEAR HOMME",
+                prix: 2000,
+                taille: "taille-promo-tshirt-homme",
+                bouton: "ajouter-promo-tshirt-homme",
+                message: "message-promo-tshirt-homme"
+            },
+
+            {
+                nom: "HOODIE PREMIUM HOMME",
+                prix: 3500,
+                taille: "taille-promo-hoodie-homme",
+                bouton: "ajouter-promo-hoodie-homme",
+                message: "message-promo-hoodie-homme"
+            },
+
+            {
+                nom: "CARGO STREET HOMME",
+                prix: 3400,
+                taille: "taille-promo-cargo-homme",
+                bouton: "ajouter-promo-cargo-homme",
+                message: "message-promo-cargo-homme"
+            },
+
+            {
+                nom: "T-SHIRT STREETWEAR FEMME",
+                prix: 2800,
+                taille: "taille-promo-tshirt-femme",
+                bouton: "ajouter-promo-tshirt-femme",
+                message: "message-promo-tshirt-femme"
+            },
+
+            {
+                nom: "HOODIE PREMIUM FEMME",
+                prix: 3200,
+                taille: "taille-promo-hoodie-femme",
+                bouton: "ajouter-promo-hoodie-femme",
+                message: "message-promo-hoodie-femme"
+            },
+
+            {
+                nom: "CARGO STREET FEMME",
+                prix: 3500,
+                taille: "taille-promo-cargo-femme",
+                bouton: "ajouter-promo-cargo-femme",
+                message: "message-promo-cargo-femme"
+            }
+
+        ];
+
+
+        // RÉCUPÉRER LE PANIER
+
+        function recupererPanier() {
+
+            try {
+
+                const donnees = JSON.parse(
+                    localStorage.getItem(CLE_PANIER)
+                );
+
+                return Array.isArray(donnees) ? donnees : [];
+
+            } catch (erreur) {
+
+                console.error("Erreur lecture panier :", erreur);
+                return [];
+
+            }
+
+        }
+
+
+        // SAUVEGARDER LE PANIER
+
+        function sauvegarderPanier(panier) {
+
+            try {
+
+                localStorage.setItem(
+                    CLE_PANIER,
+                    JSON.stringify(panier)
+                );
+
+                return true;
+
+            } catch (erreur) {
+
+                console.error("Erreur sauvegarde panier :", erreur);
+
+                alert("Impossible d'enregistrer le panier.");
+
+                return false;
+
+            }
+
+        }
+
+
+        // ACTUALISER LE COMPTEUR
+
+        function actualiserCompteur() {
+
+            const compteur = document.getElementById(
+                "compteur-panier"
+            );
+
+            if (!compteur) return;
+
+            const total = recupererPanier().reduce(
+                function (somme, article) {
+
+                    return somme + Math.max(
+                        1,
+                        Number(article.quantite) || 1
+                    );
+
+                },
+                0
+            );
+
+            compteur.textContent = total;
+
+        }
+
+
+        // CRÉER LES MENUS DE TAILLES ANIMÉS
+
+        function creerMenuAnime(select) {
+
+            if (!select || select.dataset.menuAnime === "oui") {
+                return;
+            }
+
+            const menu = document.createElement("div");
+            menu.className = "menu-pointure";
+
+            const bouton = document.createElement("button");
+            bouton.type = "button";
+            bouton.className = "menu-pointure-trigger";
+            bouton.setAttribute("aria-expanded", "false");
+
+            const texte = document.createElement("span");
+            texte.className = "menu-pointure-texte";
+            texte.textContent = "Choisir une taille";
+
+            const fleche = document.createElement("span");
+            fleche.className = "menu-pointure-fleche";
+            fleche.textContent = "⌄";
+
+            bouton.append(texte, fleche);
+
+            const liste = document.createElement("div");
+            liste.className = "menu-pointure-options";
+
+
+            function fermerMenu() {
+
+                menu.classList.remove("ouvert");
+
+                bouton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            }
+
+
+            function ouvrirMenu() {
+
+                document.querySelectorAll(
+                    "#grille-promotions .menu-pointure.ouvert"
+                ).forEach(function (autreMenu) {
+
+                    autreMenu.classList.remove("ouvert");
+
+                    const autreBouton = autreMenu.querySelector(
+                        ".menu-pointure-trigger"
+                    );
+
+                    if (autreBouton) {
+                        autreBouton.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+                    }
+
+                });
+
+                menu.classList.add("ouvert");
+
+                bouton.setAttribute(
+                    "aria-expanded",
+                    "true"
+                );
+
+            }
+
+
+            Array.from(select.options).forEach(function (option) {
+
+                if (!option.value) return;
+
+                const choix = document.createElement("button");
+
+                choix.type = "button";
+                choix.className = "menu-pointure-option";
+                choix.textContent = option.textContent.trim();
+
+                choix.addEventListener("click", function () {
+
+                    select.value = option.value;
+
+                    texte.textContent = option.textContent.trim();
+
+                    liste.querySelectorAll(
+                        ".menu-pointure-option"
+                    ).forEach(function (element) {
+                        element.classList.remove("selectionnee");
+                    });
+
+                    choix.classList.add("selectionnee");
+
+                    select.dispatchEvent(
+                        new Event("change", { bubbles: true })
+                    );
+
+                    fermerMenu();
+
+                });
+
+                liste.appendChild(choix);
+
+            });
+
+
+            bouton.addEventListener("click", function () {
+
+                if (menu.classList.contains("ouvert")) {
+                    fermerMenu();
+                } else {
+                    ouvrirMenu();
+                }
+
+            });
+
+
+            select.parentNode.insertBefore(menu, select);
+
+            menu.append(bouton, liste, select);
+
+            select.classList.add("menu-pointure-select-cache");
+            select.dataset.menuAnime = "oui";
+
+
+            const label = document.querySelector(
+                'label[for="' + select.id + '"]'
+            );
+
+            if (label) {
+
+                label.addEventListener("click", function (event) {
+
+                    event.preventDefault();
+                    ouvrirMenu();
+
+                });
+
+            }
+
+            return {
+                ouvrir: ouvrirMenu
+            };
+
+        }
+
+
+        // ACTIVER LES SIX PRODUITS
+
+        produits.forEach(function (produit) {
+
+            const selectTaille = document.getElementById(
+                produit.taille
+            );
+
+            const bouton = document.getElementById(
+                produit.bouton
+            );
+
+            const message = document.getElementById(
+                produit.message
+            );
+
+            if (!selectTaille || !bouton || !message) {
+
+                console.error("Article introuvable :", produit.nom);
+                return;
+
+            }
+
+            const menuTaille = creerMenuAnime(selectTaille);
+
+
+            bouton.addEventListener("click", function (event) {
+
+                event.preventDefault();
+
+                const taille = selectTaille.value;
+
+                if (!taille) {
+
+                    message.textContent =
+                        "⚠️ Veuillez choisir une taille.";
+
+                    if (menuTaille) {
+                        menuTaille.ouvrir();
+                    }
+
+                    return;
+
+                }
+
+
+                const carte = bouton.closest(".promotion-carte");
+                const imageElement = carte.querySelector("img");
+
+                const image = imageElement
+                    ? imageElement.getAttribute("src")
+                    : "";
+
+
+                const panier = recupererPanier();
+
+                panier.push({
+
+                    nom: produit.nom,
+                    prix: produit.prix,
+                    couleur: "Non applicable",
+                    taille: taille,
+                    image: image,
+                    quantite: 1
+
+                });
+
+
+                if (!sauvegarderPanier(panier)) {
+                    return;
+                }
+
+                actualiserCompteur();
+
+                message.textContent =
+                    "✓ Article ajouté au panier !";
+
+                selectTaille.value = "";
+
+                const texteMenu = carte.querySelector(
+                    ".menu-pointure-texte"
+                );
+
+                if (texteMenu) {
+                    texteMenu.textContent = "Choisir une taille";
+                }
+
+                carte.querySelectorAll(
+                    ".menu-pointure-option"
+                ).forEach(function (option) {
+                    option.classList.remove("selectionnee");
+                });
+
+                setTimeout(function () {
+                    message.textContent = "";
+                }, 3000);
+
+            });
+
+
+            selectTaille.addEventListener("change", function () {
+                message.textContent = "";
+            });
+
+        });
+
+
+        // FERMER LES MENUS EN CLIQUANT AILLEURS
+
+        document.addEventListener("click", function (event) {
+
+            if (!event.target.closest(
+                "#grille-promotions .menu-pointure"
+            )) {
+
+                document.querySelectorAll(
+                    "#grille-promotions .menu-pointure.ouvert"
+                ).forEach(function (menu) {
+
+                    menu.classList.remove("ouvert");
+
+                    const bouton = menu.querySelector(
+                        ".menu-pointure-trigger"
+                    );
+
+                    if (bouton) {
+                        bouton.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+                    }
+
+                });
+
+            }
+
+        });
+
+
+        // INITIALISATION
+
+        actualiserCompteur();
+
+        window.addEventListener("storage", function (event) {
+
+            if (event.key === CLE_PANIER) {
+                actualiserCompteur();
+            }
+
+        });
+
+        console.log("GHETTODZ PROMOTIONS : 6 produits activés.");
+
+    })();
+    </script>
+
+</body>
+</html>
