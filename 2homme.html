@@ -1,18 +1,21 @@
-  
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GHETTODZ | Homme</title>
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- CSS DU MENU ANIMÉ DES POINTURES -->
     <style>
+        /* ==========================================
+           GHETTODZ — MENUS ANIMÉS
+           COULEURS, TAILLES ET POINTURES
+        ========================================== */
+
         .menu-pointure {
             position: relative;
             width: 100%;
+            min-width: 0;
             margin: 8px 0;
         }
 
@@ -33,10 +36,11 @@
             display: flex !important;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
             width: 100% !important;
+            min-width: 0;
             min-height: 42px;
-            padding: 10px 12px;
+            padding: 9px 10px;
             color: #e4c45e !important;
             background: linear-gradient(145deg, #222, #101010) !important;
             border: 1px solid #b89635 !important;
@@ -44,17 +48,17 @@
             font-size: 12px !important;
             text-align: left;
             cursor: pointer;
-            transition: border-color .25s ease, box-shadow .25s ease;
+            box-sizing: border-box;
         }
 
-        .menu-pointure-trigger:hover,
-        .menu-pointure.ouvert .menu-pointure-trigger {
-            border-color: #f1d77a !important;
-            box-shadow: 0 0 13px rgba(212, 175, 55, .2);
+        .menu-pointure-texte {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            line-height: 1.3;
         }
 
         .menu-pointure-fleche {
-            display: inline-block;
             flex: 0 0 auto;
             font-size: 17px;
             transition: transform .3s ease;
@@ -78,6 +82,7 @@
             background: #151515;
             border: 1px solid transparent;
             border-radius: 10px;
+            box-sizing: border-box;
             transition:
                 max-height .35s ease,
                 opacity .25s ease,
@@ -88,7 +93,7 @@
         }
 
         .menu-pointure.ouvert .menu-pointure-options {
-            max-height: 180px;
+            max-height: 220px;
             padding: 9px 7px;
             margin-top: 8px;
             opacity: 1;
@@ -100,15 +105,19 @@
         .menu-pointure-option {
             min-width: 0;
             min-height: 35px;
-            padding: 6px;
+            padding: 6px 4px;
             color: #e4c45e !important;
             background: #242424 !important;
             border: 1px solid #514321 !important;
             border-radius: 7px !important;
             font-size: 12px !important;
             font-weight: 600;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+            white-space: normal;
             cursor: pointer;
-            transition: background .2s ease, color .2s ease, transform .2s ease;
+            box-sizing: border-box;
+            transition: background .2s ease, color .2s ease;
         }
 
         .menu-pointure-option:hover,
@@ -118,14 +127,36 @@
             border-color: #f1d77a !important;
         }
 
-        .menu-pointure-option:hover {
-            transform: translateY(-1px);
+        /* MENU COULEURS : 2 COLONNES */
+        .menu-couleur .menu-pointure-options {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
         }
 
-        @media (max-width: 360px) {
-            .menu-pointure-trigger,
-            .menu-pointure-option {
+        .menu-couleur .menu-pointure-option {
+            min-height: 40px;
+            font-size: 11px !important;
+            overflow-wrap: break-word;
+        }
+
+        /* RESPONSIVE */
+        @media screen and (max-width: 480px) {
+
+            .menu-couleur .menu-pointure-options {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 5px;
+                padding-left: 5px;
+                padding-right: 5px;
+            }
+
+            .menu-couleur .menu-pointure-option {
+                font-size: 10px !important;
+                padding: 6px 3px;
+            }
+
+            .menu-pointure-trigger {
                 font-size: 11px !important;
+                padding: 8px;
             }
         }
     </style>
@@ -167,15 +198,14 @@
 
         </div>
 
-<nav>
-    <a href="./1index.html">Accueil</a>
-    <a href="./2homme.html"class="active">Homme</a>
-    <a href="./3femme.html">Femme</a>
-    <a href="./4nouveautes.html">Nouveautés</a>
-    <a href="./5promotions.html">Promotions</a>
-</nav>
+        <nav>
+            <a href="./1index.html">Accueil</a>
+            <a href="./2homme.html" class="active">Homme</a>
+            <a href="./3femme.html">Femme</a>
+            <a href="./4nouveautes.html">Nouveautés</a>
+            <a href="./5promotions.html">Promotions</a>
+        </nav>
 
-        
     </header>
 
 
@@ -421,7 +451,7 @@
                 <!-- ARTICLE 07 : T-SHIRT BASIC -->
                 <article class="ensemble-carte">
 
-                    <img src="IMAGE/tshirt-02.jpg"
+                    <img src="IMAGE/tshirt-02-noir.jpg"
                          alt="T-shirt Basic"
                          id="photo-basic">
 
@@ -431,8 +461,7 @@
 
                     <label for="couleur-basic">Couleur :</label>
                     <select id="couleur-basic">
-                        <option value="original">Couleur originale</option>
-                        <option value="noir">Noir</option>
+                        <option value="noir" selected>Noir</option>
                         <option value="beige">Beige</option>
                     </select>
 
@@ -716,725 +745,860 @@
 
     </main>
 
-<!-- FOOTER GHETTODZ -->
-<footer class="footer-ghettodz">
 
-    <div class="footer-contenu">
+    <!-- FOOTER GHETTODZ -->
+    <footer class="footer-ghettodz">
 
-        <!-- IDENTITE -->
-        <div class="footer-colonne footer-identite">
-            <h2>GHETTODZ</h2>
-            <p class="footer-slogan">YOUR STYLE, YOUR IDENTITY</p>
-            <p>
-                Découvrez votre style avec GHETTODZ.
-                Des collections sélectionnées pour affirmer votre identité.
-            </p>
+        <div class="footer-contenu">
+
+            <!-- IDENTITE -->
+            <div class="footer-colonne footer-identite">
+                <h2>GHETTODZ</h2>
+                <p class="footer-slogan">YOUR STYLE, YOUR IDENTITY</p>
+                <p>
+                    Découvrez votre style avec GHETTODZ.
+                    Des collections sélectionnées pour affirmer votre identité.
+                </p>
+            </div>
+
+            <!-- LIENS RAPIDES -->
+            <div class="footer-colonne">
+                <h3>LIENS RAPIDES</h3>
+                <a href="./1index.html">Accueil</a>
+                <a href="./2homme.html">Collection Homme</a>
+                <a href="./3femme.html">Collection Femme</a>
+                <a href="./4nouveautes.html">Nouveautés</a>
+                <a href="./5promotions.html">Promotions</a>
+            </div>
+
+            <!-- SERVICE CLIENT -->
+            <div class="footer-colonne">
+                <h3>SERVICE CLIENT</h3>
+                <a href="./6panier.html">Mon panier</a>
+                <p>🚚 Livraison disponible dans les 69 wilayas</p>
+                <p>📦 Livraison à domicile ou au bureau</p>
+                <p>☎ 0553 75 22 41</p>
+            </div>
+
+            <!-- RESEAUX SOCIAUX -->
+            <div class="footer-colonne">
+
+                <h3>Le fondateur</h3>
+
+                <a href="https://www.facebook.com/share/1CaZS4HeXD/?mibextid=wwXIfr"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Facebook
+                </a>
+
+                <a href="https://www.instagram.com/hadjaziii_r?bqrl=ZDVja2c2NDd1enNn&utm_source=qr"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Instagram
+                </a>
+
+                <a href="https://wa.me/213553752241?s=p"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    WhatsApp
+                </a>
+
+            </div>
+
         </div>
 
-        <!-- LIENS RAPIDES -->
-        <div class="footer-colonne">
-            <h3>LIENS RAPIDES</h3>
-            <a href="./1index.html">Accueil</a>
-            <a href="./2homme.html">Collection Homme</a>
-            <a href="./3femme.html">Collection Femme</a>
-            <a href="./4nouveautes.html">Nouveautés</a>
-            <a href="./5promotions.html">Promotions</a>
+        <div class="footer-bas">
+            <p>© 2026 GHETTODZ — Tous droits réservés.</p>
+            <p>YOUR STYLE, YOUR IDENTITY</p>
         </div>
 
-        <!-- SERVICE CLIENT -->
-        <div class="footer-colonne">
-            <h3>SERVICE CLIENT</h3>
-            <a href="./6panier.html">Mon panier</a>
-            <p>🚚 Livraison disponible dans les 69 wilayas</p>
-            <p>📦 Livraison à domicile ou au bureau</p>
-            <p>☎ 0553 75 22 41</p>
-        </div>
-
-       
-<!-- RESEAUX SOCIAUX -->
-<div class="footer-colonne">
-
-    <h3>Le fondateur</h3>
-
-    <!-- FACEBOOK -->
-    <a href="https://www.facebook.com/share/1CaZS4HeXD/?mibextid=wwXIfr"
-       target="_blank"
-       rel="noopener noreferrer">
-        Facebook
-    </a>
-
-    <!-- INSTAGRAM -->
-    <a href="https://www.instagram.com/hadjaziii_r?bqrl=ZDVja2c2NDd1enNn&utm_source=qr"
-       target="_blank"
-       rel="noopener noreferrer">
-        Instagram
-    </a>
-
-    <!-- WHATSAPP -->
-    <a href="https://wa.me/213553752241?s=p"
-       target="_blank"
-       rel="noopener noreferrer">
-        WhatsApp
-    </a>
-
-</div>
+    </footer>
 
 
-    <div class="footer-bas">
-        <p>© 2026 GHETTODZ — Tous droits réservés.</p>
-        <p>YOUR STYLE, YOUR IDENTITY</p>
-    </div>
-
-</footer>
-   <!-- JAVASCRIPT NOUVEAUTES -->
+    <!-- JAVASCRIPT HOMME -->
     <script src="js/homme.js" defer></script>
 
     <script>
-(function () {
+    (function () {
 
-    "use strict";
+        "use strict";
 
-    const CLE_PANIER = "panierGHETTODZ";
-
-
-    // =====================================
-    // GESTION DU PANIER
-    // =====================================
-
-    function recupererPanier() {
-        try {
-            const donnees = JSON.parse(
-                localStorage.getItem(CLE_PANIER)
-            );
-
-            return Array.isArray(donnees) ? donnees : [];
-
-        } catch (erreur) {
-            console.error("Erreur panier :", erreur);
-            return [];
-        }
-    }
+        const CLE_PANIER = "panierGHETTODZ";
 
 
-    function sauvegarderPanier(panier) {
-        try {
-            localStorage.setItem(
-                CLE_PANIER,
-                JSON.stringify(panier)
-            );
-            return true;
+        // =====================================
+        // GESTION DU PANIER
+        // =====================================
 
-        } catch (erreur) {
-            console.error("Erreur sauvegarde :", erreur);
-            alert("Impossible d'enregistrer le panier.");
-            return false;
-        }
-    }
+        function recupererPanier() {
 
+            try {
 
-    function actualiserCompteur() {
-        const compteur =
-            document.getElementById("compteur-panier");
-
-        if (!compteur) return;
-
-        const panier = recupererPanier();
-
-        const total = panier.reduce(function (somme, article) {
-            return somme + Math.max(
-                1,
-                Number(article.quantite) || 1
-            );
-        }, 0);
-
-        compteur.textContent = total;
-    }
-
-
-    // =====================================
-    // MENU ANIMÉ POUR TOUS LES CHOIX
-    // COULEUR, TAILLE ET POINTURE
-    // =====================================
-
-function creerMenuAnime(select) {
-
-    if (!select || select.dataset.menuAnime === "oui") {
-        return null;
-    }
-
-    const menu = document.createElement("div");
-    menu.className = "menu-pointure";
-
-    // Bouton principal
-    const bouton = document.createElement("button");
-    bouton.type = "button";
-    bouton.className = "menu-pointure-trigger";
-    bouton.setAttribute("aria-expanded", "false");
-
-    const texte = document.createElement("span");
-    texte.className = "menu-pointure-texte";
-
-    const optionInitiale = select.options[select.selectedIndex];
-
-    texte.textContent =
-        optionInitiale && optionInitiale.value !== ""
-            ? optionInitiale.textContent.trim()
-            : "Choisir";
-
-    const fleche = document.createElement("span");
-    fleche.className = "menu-pointure-fleche";
-    fleche.textContent = "⌄";
-
-    bouton.append(texte, fleche);
-
-    // Zone contenant les carrés
-    const liste = document.createElement("div");
-    liste.className = "menu-pointure-options";
-
-    // Fermer le menu
-    function fermerMenu() {
-        menu.classList.remove("ouvert");
-        bouton.setAttribute("aria-expanded", "false");
-    }
-
-    // Ouvrir le menu
-    function ouvrirMenu() {
-
-        document.querySelectorAll(".menu-pointure.ouvert")
-            .forEach(function (autreMenu) {
-                autreMenu.classList.remove("ouvert");
-
-                const autreBouton = autreMenu.querySelector(
-                    ".menu-pointure-trigger"
+                const donnees = JSON.parse(
+                    localStorage.getItem(CLE_PANIER)
                 );
 
-                if (autreBouton) {
-                    autreBouton.setAttribute("aria-expanded", "false");
-                }
-            });
+                return Array.isArray(donnees) ? donnees : [];
 
-        menu.classList.add("ouvert");
-        bouton.setAttribute("aria-expanded", "true");
-    }
+            } catch (erreur) {
 
-    // Créer un carré pour chaque choix
-    Array.from(select.options).forEach(function (option) {
+                console.error("Erreur panier :", erreur);
+                return [];
 
-        if (option.value === "") return;
-
-        const choix = document.createElement("button");
-        choix.type = "button";
-        choix.className = "menu-pointure-option";
-        choix.textContent = option.textContent.trim();
-
-        if (option.value === select.value) {
-            choix.classList.add("selectionnee");
-        }
-
-        choix.addEventListener("click", function () {
-
-            select.value = option.value;
-            texte.textContent = option.textContent.trim();
-
-            liste.querySelectorAll(".menu-pointure-option")
-                .forEach(function (element) {
-                    element.classList.remove("selectionnee");
-                });
-
-            choix.classList.add("selectionnee");
-
-            // Prévenir les autres fonctions du changement
-            select.dispatchEvent(new Event("change", {
-                bubbles: true
-            }));
-
-            fermerMenu();
-        });
-
-        liste.appendChild(choix);
-    });
-
-    // Ouvrir ou fermer au clic
-    bouton.addEventListener("click", function () {
-
-        if (menu.classList.contains("ouvert")) {
-            fermerMenu();
-        } else {
-            ouvrirMenu();
-        }
-    });
-
-    // Installer le menu autour du select original
-    select.parentNode.insertBefore(menu, select);
-    menu.append(bouton, liste, select);
-
-    // Cacher le select original
-    select.classList.add("menu-pointure-select-cache");
-    select.dataset.menuAnime = "oui";
-
-    // Le label ouvre aussi le menu
-    const label = Array.from(
-        document.querySelectorAll("label[for]")
-    ).find(function (element) {
-        return element.htmlFor === select.id;
-    });
-
-    if (label) {
-        label.addEventListener("click", function (e) {
-            e.preventDefault();
-            ouvrirMenu();
-        });
-    }
-
-    return {
-        ouvrir: ouvrirMenu,
-        fermer: fermerMenu
-    };
-}
-
-
-    // =====================================
-    // CONFIGURATION DES PRODUITS
-    // =====================================
-
-    function configurerProduit(config) {
-
-        const bouton =
-            document.getElementById(config.bouton);
-
-        const selectTaille =
-            document.getElementById(config.taille);
-
-        const message =
-            document.getElementById(config.message);
-
-        const selectCouleur = config.couleur
-            ? document.getElementById(config.couleur)
-            : null;
-
-        const photo = config.photo
-            ? document.getElementById(config.photo)
-            : null;
-
-
-        // VÉRIFIER LES ÉLÉMENTS HTML
-
-        if (!bouton || !selectTaille) {
-
-            console.warn(
-                "Produit introuvable :",
-                config.nom
-            );
-
-            return;
-        }
-
-        bouton.type = "button";
-
-
-        // =====================================
-        // ANIMER LE MENU DES COULEURS
-        // =====================================
-
-        if (selectCouleur) {
-            creerMenuAnime(selectCouleur);
-        }
-
-
-        // =====================================
-        // ANIMER LE MENU DES TAILLES
-        // =====================================
-
-        const menuTaille =
-            creerMenuAnime(selectTaille);
-
-
-        // =====================================
-        // CHANGER LA PHOTO SELON LA COULEUR
-        // =====================================
-
-        if (selectCouleur && photo && config.images) {
-
-            function changerPhoto() {
-
-                const nouvelleImage =
-                    config.images[selectCouleur.value];
-
-                if (nouvelleImage) {
-                    photo.src = nouvelleImage;
-                }
             }
 
-            selectCouleur.addEventListener(
-                "change",
-                changerPhoto
-            );
-
-            changerPhoto();
         }
 
 
-        // =====================================
-        // AJOUTER AU PANIER
-        // =====================================
+        function sauvegarderPanier(panier) {
 
-        bouton.addEventListener("click", function (e) {
+            try {
 
-            e.preventDefault();
+                localStorage.setItem(
+                    CLE_PANIER,
+                    JSON.stringify(panier)
+                );
 
-            const taille = selectTaille.value;
+                return true;
 
+            } catch (erreur) {
 
-            // VÉRIFIER LA TAILLE OU POINTURE
+                console.error("Erreur sauvegarde :", erreur);
+                alert("Impossible d'enregistrer le panier.");
 
-            if (!taille) {
+                return false;
 
-                if (message) {
-
-                    message.textContent = config.pointure
-                        ? "Veuillez choisir une pointure."
-                        : "Veuillez choisir une taille.";
-
-                    message.style.color = "#d4af37";
-                }
-
-                if (menuTaille) {
-                    menuTaille.ouvrir();
-                }
-
-                return;
             }
 
-
-            // RÉCUPÉRER LA COULEUR
-
-            const couleur = selectCouleur
-                ? selectCouleur.options[
-                    selectCouleur.selectedIndex
-                ].textContent.trim()
-                : "Non applicable";
+        }
 
 
-            // RÉCUPÉRER LA PHOTO
+        function actualiserCompteur() {
 
-            const image = selectCouleur && config.images
-                ? (
-                    config.images[selectCouleur.value] ||
-                    config.image
-                )
-                : config.image;
+            const compteur =
+                document.getElementById("compteur-panier");
 
-
-            // RÉCUPÉRER LE PANIER
+            if (!compteur) return;
 
             const panier = recupererPanier();
 
+            const total = panier.reduce(function (somme, article) {
 
-            // CRÉER LE PRODUIT
+                return somme + Math.max(
+                    1,
+                    Number(article.quantite) || 1
+                );
 
-            panier.push({
+            }, 0);
 
-                nom: config.nom,
-                prix: config.prix,
-                couleur: couleur,
-                taille: taille,
-                image: image,
-                quantite: 1
+            compteur.textContent = total;
+
+        }
+
+
+        // =====================================
+        // TEXTE DES OPTIONS
+        // =====================================
+
+        function obtenirTexteOption(option) {
+
+            const texte = option.textContent.trim();
+
+            if (texte.toLowerCase() === "couleur originale") {
+                return "Originale";
+            }
+
+            return texte;
+
+        }
+
+
+        // =====================================
+        // MENU ANIMÉ
+        // COULEURS, TAILLES ET POINTURES
+        // =====================================
+
+        function creerMenuAnime(select) {
+
+            if (!select || select.dataset.menuAnime === "oui") {
+                return null;
+            }
+
+            const menu = document.createElement("div");
+
+            menu.className = "menu-pointure";
+
+
+            if (select.id.startsWith("couleur-")) {
+
+                menu.classList.add("menu-couleur");
+
+            } else if (select.id.startsWith("taille-sneakers")) {
+
+                menu.classList.add("menu-pointure-chaussure");
+
+            } else {
+
+                menu.classList.add("menu-taille");
+
+            }
+
+
+            // BOUTON PRINCIPAL
+
+            const bouton = document.createElement("button");
+
+            bouton.type = "button";
+            bouton.className = "menu-pointure-trigger";
+            bouton.setAttribute("aria-expanded", "false");
+
+
+            const texte = document.createElement("span");
+
+            texte.className = "menu-pointure-texte";
+
+            const optionInitiale =
+                select.options[select.selectedIndex];
+
+            texte.textContent =
+                optionInitiale && optionInitiale.value !== ""
+                    ? obtenirTexteOption(optionInitiale)
+                    : "Choisir";
+
+
+            const fleche = document.createElement("span");
+
+            fleche.className = "menu-pointure-fleche";
+            fleche.textContent = "⌄";
+
+            bouton.append(texte, fleche);
+
+
+            // LISTE DES OPTIONS
+
+            const liste = document.createElement("div");
+
+            liste.className = "menu-pointure-options";
+
+
+            // FERMER LE MENU
+
+            function fermerMenu() {
+
+                menu.classList.remove("ouvert");
+
+                bouton.setAttribute("aria-expanded", "false");
+
+            }
+
+
+            // OUVRIR LE MENU
+
+            function ouvrirMenu() {
+
+                document.querySelectorAll(".menu-pointure.ouvert")
+                    .forEach(function (autreMenu) {
+
+                        autreMenu.classList.remove("ouvert");
+
+                        const autreBouton =
+                            autreMenu.querySelector(
+                                ".menu-pointure-trigger"
+                            );
+
+                        if (autreBouton) {
+
+                            autreBouton.setAttribute(
+                                "aria-expanded",
+                                "false"
+                            );
+
+                        }
+
+                    });
+
+                menu.classList.add("ouvert");
+
+                bouton.setAttribute("aria-expanded", "true");
+
+            }
+
+
+            // CRÉER LES OPTIONS
+
+            Array.from(select.options).forEach(function (option) {
+
+                if (option.value === "") return;
+
+                const choix = document.createElement("button");
+
+                choix.type = "button";
+                choix.className = "menu-pointure-option";
+
+                choix.textContent = obtenirTexteOption(option);
+
+
+                if (option.value === select.value) {
+                    choix.classList.add("selectionnee");
+                }
+
+
+                choix.addEventListener("click", function () {
+
+                    select.value = option.value;
+
+                    texte.textContent = obtenirTexteOption(option);
+
+
+                    liste.querySelectorAll(
+                        ".menu-pointure-option"
+                    ).forEach(function (element) {
+
+                        element.classList.remove("selectionnee");
+
+                    });
+
+
+                    choix.classList.add("selectionnee");
+
+
+                    // PRÉVENIR LES FONCTIONS LIÉES AU SELECT
+
+                    select.dispatchEvent(
+                        new Event("change", {
+                            bubbles: true
+                        })
+                    );
+
+
+                    fermerMenu();
+
+                });
+
+
+                liste.appendChild(choix);
 
             });
 
 
-            // ENREGISTRER
+            // OUVRIR OU FERMER AU CLIC
 
-            if (!sauvegarderPanier(panier)) {
-                return;
+            bouton.addEventListener("click", function () {
+
+                if (menu.classList.contains("ouvert")) {
+
+                    fermerMenu();
+
+                } else {
+
+                    ouvrirMenu();
+
+                }
+
+            });
+
+
+            // INSTALLER LE MENU
+
+            select.parentNode.insertBefore(menu, select);
+
+            menu.append(bouton, liste, select);
+
+
+            // CACHER LE SELECT ORIGINAL
+
+            select.classList.add("menu-pointure-select-cache");
+
+            select.dataset.menuAnime = "oui";
+
+
+            // LE LABEL OUVRE AUSSI LE MENU
+
+            const label = Array.from(
+                document.querySelectorAll("label[for]")
+            ).find(function (element) {
+
+                return element.htmlFor === select.id;
+
+            });
+
+
+            if (label) {
+
+                label.addEventListener("click", function (e) {
+
+                    e.preventDefault();
+
+                    ouvrirMenu();
+
+                });
+
             }
 
 
-            // ACTUALISER LE COMPTEUR
+            return {
+                ouvrir: ouvrirMenu,
+                fermer: fermerMenu
+            };
 
-            actualiserCompteur();
-
-
-            // MESSAGE DE CONFIRMATION
-
-            if (message) {
-
-                message.textContent =
-                    config.nom + " ajouté au panier !";
-
-                message.style.color = "#d4af37";
-            }
-
-        });
-
-    }
-
-
-    // =====================================
-    // LISTE DES 15 PRODUITS
-    // =====================================
-
-    const produits = [
-
-        {
-            nom: "Ensemble Urban",
-            prix: 6500,
-            couleur: "couleur-urban",
-            photo: "photo-urban",
-            taille: "taille-urban",
-            bouton: "ajouter-urban",
-            message: "message-urban",
-            image: "IMAGE/ensemble-01-noir.JPG",
-            images: {
-                original: "IMAGE/ensemble-01-noir.JPG",
-                blanc: "IMAGE/ensemble-01-blanc.JPG",
-                beige: "IMAGE/ensemble-01-beige.JPG"
-            }
-        },
-
-        {
-            nom: "Ensemble Street",
-            prix: 4900,
-            couleur: "couleur-street",
-            photo: "photo-street",
-            taille: "taille-street",
-            bouton: "ajouter-street",
-            message: "message-street",
-            image: "IMAGE/ensemble-02.JPG",
-            images: {
-                original: "IMAGE/ensemble-02.JPG",
-                noir: "IMAGE/ensemble-02 noir.JPG",
-                blanc: "IMAGE/ensemble-02 blanc.JPG"
-            }
-        },
-
-        {
-            nom: "Ensemble Classic",
-            prix: 7500,
-            couleur: "couleur-classic",
-            photo: "photo-classic",
-            taille: "taille-classic",
-            bouton: "ajouter-classic",
-            message: "message-classic",
-            image: "IMAGE/ensemble-03.JPG",
-            images: {
-                original: "IMAGE/ensemble-03.JPG",
-                marron: "IMAGE/ensemble-03-marron.JPG",
-                blanc: "IMAGE/ensemble-03-blanc.JPG"
-            }
-        },
-
-        {
-            nom: "Ensemble Premium",
-            prix: 5500,
-            couleur: "couleur-premium",
-            photo: "photo-premium",
-            taille: "taille-premium",
-            bouton: "ajouter-premium",
-            message: "message-premium",
-            image: "IMAGE/ensemble-04.JPG",
-            images: {
-                original: "IMAGE/ensemble-04.JPG",
-                pistache: "IMAGE/ensemble-04-pistache.JPG",
-                chocolat: "IMAGE/ensemble-04-chocolat.JPG"
-            }
-        },
-
-        {
-            nom: "Ensemble Sport",
-            prix: 3900,
-            couleur: "couleur-sport",
-            photo: "photo-sport",
-            taille: "taille-sport",
-            bouton: "ajouter-sport",
-            message: "message-sport",
-            image: "IMAGE/ensemble-05.JPG",
-            images: {
-                original: "IMAGE/ensemble-05.JPG",
-                "bleu-roi": "IMAGE/ensemble-05-bleu-roi.JPG",
-                blanc: "IMAGE/ensemble-05-blanc.JPG"
-            }
-        },
-
-        {
-            nom: "T-shirt Oversize",
-            prix: 3000,
-            taille: "taille-oversize",
-            bouton: "ajouter-oversize",
-            message: "message-oversize",
-            image: "IMAGE/tshirt-01.jpg"
-        },
-
-        {
-            nom: "T-shirt Basic",
-            prix: 2500,
-            couleur: "couleur-basic",
-            photo: "photo-basic",
-            taille: "taille-basic",
-            bouton: "ajouter-basic",
-            message: "message-basic",
-            image: "IMAGE/tshirt-02.jpg",
-            images: {
-                original: "IMAGE/tshirt-02.jpg",
-                noir: "IMAGE/tshirt-02-noir.jpg",
-                beige: "IMAGE/tshirt-02-beige.jpg"
-            }
-        },
-
-        {
-            nom: "T-shirt Premium",
-            prix: 3500,
-            taille: "taille-tshirt-premium",
-            bouton: "ajouter-tshirt-premium",
-            message: "message-tshirt-premium",
-            image: "IMAGE/tshirt-03.jpg"
-        },
-
-        {
-            nom: "Cargo Urban",
-            prix: 3500,
-            couleur: "couleur-cargo-urban",
-            photo: "photo-cargo-urban",
-            taille: "taille-cargo-urban",
-            bouton: "ajouter-cargo-urban",
-            message: "message-cargo-urban",
-            image: "IMAGE/cargo-01.jpg",
-            images: {
-                original: "IMAGE/cargo-01.jpg",
-                beige: "IMAGE/cargo-01-beige.jpg"
-            }
-        },
-
-        {
-            nom: "Cargo Classic",
-            prix: 4000,
-            couleur: "couleur-cargo-classic",
-            photo: "photo-cargo-classic",
-            taille: "taille-cargo-classic",
-            bouton: "ajouter-cargo-classic",
-            message: "message-cargo-classic",
-            image: "IMAGE/cargo-02.jpg",
-            images: {
-                original: "IMAGE/cargo-02.jpg",
-                marron: "IMAGE/cargo-02-marron.jpg"
-            }
-        },
-
-        {
-            nom: "Cargo Premium",
-            prix: 3500,
-            couleur: "couleur-cargo-premium",
-            photo: "photo-cargo-premium",
-            taille: "taille-cargo-premium",
-            bouton: "ajouter-cargo-premium",
-            message: "message-cargo-premium",
-            image: "IMAGE/cargo-03.jpg",
-            images: {
-                original: "IMAGE/cargo-03.jpg"
-            }
-        },
-
-        {
-            nom: "Hoodie Oversize",
-            prix: 3000,
-            taille: "taille-hoodie-oversize",
-            bouton: "ajouter-hoodie-oversize",
-            message: "message-hoodie-oversize",
-            image: "IMAGE/hoodie-01.jpg"
-        },
-
-        {
-            nom: "Hoodie Premium",
-            prix: 3500,
-            taille: "taille-hoodie-premium",
-            bouton: "ajouter-hoodie-premium",
-            message: "message-hoodie-premium",
-            image: "IMAGE/hoodie-02.jpg"
-        },
-
-        {
-            nom: "Sneakers Urban",
-            prix: 6000,
-            taille: "taille-sneakers-urban",
-            bouton: "ajouter-sneakers-urban",
-            message: "message-sneakers-urban",
-            image: "IMAGE/sneakers-01.jpg",
-            pointure: true
-        },
-
-        {
-            nom: "Sneakers Premium",
-            prix: 6500,
-            taille: "taille-sneakers-premium",
-            bouton: "ajouter-sneakers-premium",
-            message: "message-sneakers-premium",
-            image: "IMAGE/sneakers-02.jpg",
-            pointure: true
         }
 
-    ];
+
+        // =====================================
+        // CONFIGURATION DES PRODUITS
+        // =====================================
+
+        function configurerProduit(config) {
+
+            const bouton =
+                document.getElementById(config.bouton);
+
+            const selectTaille =
+                document.getElementById(config.taille);
+
+            const message =
+                document.getElementById(config.message);
+
+            const selectCouleur = config.couleur
+                ? document.getElementById(config.couleur)
+                : null;
+
+            const photo = config.photo
+                ? document.getElementById(config.photo)
+                : null;
 
 
-    // =====================================
-    // INITIALISER TOUS LES PRODUITS
-    // =====================================
+            // VÉRIFIER LES ÉLÉMENTS HTML
 
-    produits.forEach(function (produit) {
-        configurerProduit(produit);
-    });
+            if (!bouton || !selectTaille) {
+
+                console.warn(
+                    "Produit introuvable :",
+                    config.nom
+                );
+
+                return;
+
+            }
+
+            bouton.type = "button";
 
 
-    // =====================================
-    // FERMER LES MENUS EN DEHORS
-    // =====================================
+            // MENU DES COULEURS
 
-    document.addEventListener("click", function (event) {
+            if (selectCouleur) {
+                creerMenuAnime(selectCouleur);
+            }
 
-        if (!event.target.closest(".menu-pointure")) {
 
-            document.querySelectorAll(
-                ".menu-pointure.ouvert"
-            ).forEach(function (menu) {
+            // MENU DES TAILLES OU POINTURES
 
-                menu.classList.remove("ouvert");
+            const menuTaille =
+                creerMenuAnime(selectTaille);
 
-                const bouton =
-                    menu.querySelector(".menu-pointure-trigger");
 
-                if (bouton) {
-                    bouton.setAttribute("aria-expanded", "false");
+            // CHANGER LA PHOTO SELON LA COULEUR
+
+            if (selectCouleur && photo && config.images) {
+
+                function changerPhoto() {
+
+                    const nouvelleImage =
+                        config.images[selectCouleur.value];
+
+                    if (nouvelleImage) {
+                        photo.src = nouvelleImage;
+                    }
+
+                }
+
+
+                selectCouleur.addEventListener(
+                    "change",
+                    changerPhoto
+                );
+
+
+                // AFFICHER IMMÉDIATEMENT LA BONNE PHOTO
+
+                changerPhoto();
+
+            }
+
+
+            // =====================================
+            // AJOUTER AU PANIER
+            // =====================================
+
+            bouton.addEventListener("click", function (e) {
+
+                e.preventDefault();
+
+                const taille = selectTaille.value;
+
+
+                // VÉRIFIER LA TAILLE OU LA POINTURE
+
+                if (!taille) {
+
+                    if (message) {
+
+                        message.textContent = config.pointure
+                            ? "Veuillez choisir une pointure."
+                            : "Veuillez choisir une taille.";
+
+                        message.style.color = "#d4af37";
+
+                    }
+
+
+                    if (menuTaille) {
+                        menuTaille.ouvrir();
+                    }
+
+                    return;
+
+                }
+
+
+                // RÉCUPÉRER LA COULEUR
+
+                const couleur = selectCouleur
+                    ? selectCouleur.options[
+                        selectCouleur.selectedIndex
+                    ].textContent.trim()
+                    : "Non applicable";
+
+
+                // RÉCUPÉRER LA PHOTO
+
+                const image = selectCouleur && config.images
+                    ? (
+                        config.images[selectCouleur.value] ||
+                        config.image
+                    )
+                    : config.image;
+
+
+                // RÉCUPÉRER LE PANIER
+
+                const panier = recupererPanier();
+
+
+                // CRÉER LE PRODUIT
+
+                panier.push({
+
+                    nom: config.nom,
+                    prix: config.prix,
+                    couleur: couleur,
+                    taille: taille,
+                    image: image,
+                    quantite: 1
+
+                });
+
+
+                // ENREGISTRER
+
+                if (!sauvegarderPanier(panier)) {
+                    return;
+                }
+
+
+                // ACTUALISER LE COMPTEUR
+
+                actualiserCompteur();
+
+
+                // MESSAGE DE CONFIRMATION
+
+                if (message) {
+
+                    message.textContent =
+                        config.nom + " ajouté au panier !";
+
+                    message.style.color = "#d4af37";
+
                 }
 
             });
 
         }
 
-    });
+
+        // =====================================
+        // LISTE DES 15 PRODUITS
+        // =====================================
+
+        const produits = [
+
+            {
+                nom: "Ensemble Urban",
+                prix: 6500,
+                couleur: "couleur-urban",
+                photo: "photo-urban",
+                taille: "taille-urban",
+                bouton: "ajouter-urban",
+                message: "message-urban",
+                image: "IMAGE/ensemble-01-noir.JPG",
+                images: {
+                    original: "IMAGE/ensemble-01-noir.JPG",
+                    blanc: "IMAGE/ensemble-01-blanc.JPG",
+                    beige: "IMAGE/ensemble-01-beige.JPG"
+                }
+            },
+
+            {
+                nom: "Ensemble Street",
+                prix: 4900,
+                couleur: "couleur-street",
+                photo: "photo-street",
+                taille: "taille-street",
+                bouton: "ajouter-street",
+                message: "message-street",
+                image: "IMAGE/ensemble-02.JPG",
+                images: {
+                    original: "IMAGE/ensemble-02.JPG",
+                    noir: "IMAGE/ensemble-02 noir.JPG",
+                    blanc: "IMAGE/ensemble-02 blanc.JPG"
+                }
+            },
+
+            {
+                nom: "Ensemble Classic",
+                prix: 7500,
+                couleur: "couleur-classic",
+                photo: "photo-classic",
+                taille: "taille-classic",
+                bouton: "ajouter-classic",
+                message: "message-classic",
+                image: "IMAGE/ensemble-03.JPG",
+                images: {
+                    original: "IMAGE/ensemble-03.JPG",
+                    marron: "IMAGE/ensemble-03-marron.JPG",
+                    blanc: "IMAGE/ensemble-03-blanc.JPG"
+                }
+            },
+
+            {
+                nom: "Ensemble Premium",
+                prix: 5500,
+                couleur: "couleur-premium",
+                photo: "photo-premium",
+                taille: "taille-premium",
+                bouton: "ajouter-premium",
+                message: "message-premium",
+                image: "IMAGE/ensemble-04.JPG",
+                images: {
+                    original: "IMAGE/ensemble-04.JPG",
+                    pistache: "IMAGE/ensemble-04-pistache.JPG",
+                    chocolat: "IMAGE/ensemble-04-chocolat.JPG"
+                }
+            },
+
+            {
+                nom: "Ensemble Sport",
+                prix: 3900,
+                couleur: "couleur-sport",
+                photo: "photo-sport",
+                taille: "taille-sport",
+                bouton: "ajouter-sport",
+                message: "message-sport",
+                image: "IMAGE/ensemble-05.JPG",
+                images: {
+                    original: "IMAGE/ensemble-05.JPG",
+                    "bleu-roi": "IMAGE/ensemble-05-bleu-roi.JPG",
+                    blanc: "IMAGE/ensemble-05-blanc.JPG"
+                }
+            },
+
+            {
+                nom: "T-shirt Oversize",
+                prix: 3000,
+                taille: "taille-oversize",
+                bouton: "ajouter-oversize",
+                message: "message-oversize",
+                image: "IMAGE/tshirt-01.jpg"
+            },
+
+            {
+                nom: "T-shirt Basic",
+                prix: 2500,
+                couleur: "couleur-basic",
+                photo: "photo-basic",
+                taille: "taille-basic",
+                bouton: "ajouter-basic",
+                message: "message-basic",
+                image: "IMAGE/tshirt-02.jpg",
+                images: {
+                    noir: "IMAGE/tshirt-02-noir.jpg",
+                    beige: "IMAGE/tshirt-02-beige.jpg"
+                }
+            },
+
+            {
+                nom: "T-shirt Premium",
+                prix: 3500,
+                taille: "taille-tshirt-premium",
+                bouton: "ajouter-tshirt-premium",
+                message: "message-tshirt-premium",
+                image: "IMAGE/tshirt-03.jpg"
+            },
+
+            {
+                nom: "Cargo Urban",
+                prix: 3500,
+                couleur: "couleur-cargo-urban",
+                photo: "photo-cargo-urban",
+                taille: "taille-cargo-urban",
+                bouton: "ajouter-cargo-urban",
+                message: "message-cargo-urban",
+                image: "IMAGE/cargo-01.jpg",
+                images: {
+                    original: "IMAGE/cargo-01.jpg",
+                    beige: "IMAGE/cargo-01-beige.jpg"
+                }
+            },
+
+            {
+                nom: "Cargo Classic",
+                prix: 4000,
+                couleur: "couleur-cargo-classic",
+                photo: "photo-cargo-classic",
+                taille: "taille-cargo-classic",
+                bouton: "ajouter-cargo-classic",
+                message: "message-cargo-classic",
+                image: "IMAGE/cargo-02.jpg",
+                images: {
+                    original: "IMAGE/cargo-02.jpg",
+                    marron: "IMAGE/cargo-02-marron.jpg"
+                }
+            },
+
+            {
+                nom: "Cargo Premium",
+                prix: 3500,
+                couleur: "couleur-cargo-premium",
+                photo: "photo-cargo-premium",
+                taille: "taille-cargo-premium",
+                bouton: "ajouter-cargo-premium",
+                message: "message-cargo-premium",
+                image: "IMAGE/cargo-03.jpg",
+                images: {
+                    original: "IMAGE/cargo-03.jpg"
+                }
+            },
+
+            {
+                nom: "Hoodie Oversize",
+                prix: 3000,
+                taille: "taille-hoodie-oversize",
+                bouton: "ajouter-hoodie-oversize",
+                message: "message-hoodie-oversize",
+                image: "IMAGE/hoodie-01.jpg"
+            },
+
+            {
+                nom: "Hoodie Premium",
+                prix: 3500,
+                taille: "taille-hoodie-premium",
+                bouton: "ajouter-hoodie-premium",
+                message: "message-hoodie-premium",
+                image: "IMAGE/hoodie-02.jpg"
+            },
+
+            {
+                nom: "Sneakers Urban",
+                prix: 6000,
+                taille: "taille-sneakers-urban",
+                bouton: "ajouter-sneakers-urban",
+                message: "message-sneakers-urban",
+                image: "IMAGE/sneakers-01.jpg",
+                pointure: true
+            },
+
+            {
+                nom: "Sneakers Premium",
+                prix: 6500,
+                taille: "taille-sneakers-premium",
+                bouton: "ajouter-sneakers-premium",
+                message: "message-sneakers-premium",
+                image: "IMAGE/sneakers-02.jpg",
+                pointure: true
+            }
+
+        ];
 
 
-    // =====================================
-    // COMPTEUR
-    // =====================================
+        // =====================================
+        // INITIALISER LES 15 PRODUITS
+        // =====================================
 
-    actualiserCompteur();
+        produits.forEach(function (produit) {
 
-    window.addEventListener("storage", function (event) {
+            configurerProduit(produit);
 
-        if (event.key === CLE_PANIER) {
-            actualiserCompteur();
-        }
-
-    });
+        });
 
 
-    console.log(
-        "GHETTODZ : menus animés activés sur tous les produits."
-    );
+        // =====================================
+        // FERMER LES MENUS EN DEHORS
+        // =====================================
 
-})();
+        document.addEventListener("click", function (event) {
+
+            if (!event.target.closest(".menu-pointure")) {
+
+                document.querySelectorAll(
+                    ".menu-pointure.ouvert"
+                ).forEach(function (menu) {
+
+                    menu.classList.remove("ouvert");
+
+                    const bouton =
+                        menu.querySelector(
+                            ".menu-pointure-trigger"
+                        );
+
+                    if (bouton) {
+
+                        bouton.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+
+                    }
+
+                });
+
+            }
+
+        });
 
 
+        // =====================================
+        // COMPTEUR DU PANIER
+        // =====================================
+
+        actualiserCompteur();
+
+
+        window.addEventListener("storage", function (event) {
+
+            if (event.key === CLE_PANIER) {
+                actualiserCompteur();
+            }
+
+        });
+
+
+        console.log(
+            "GHETTODZ : les 15 produits et les menus sont initialisés."
+        );
+
+    })();
     </script>
+
 </body>
 </html>
