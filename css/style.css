@@ -8603,3 +8603,422 @@ main,
     }
 
 }
+
+
+/* =====================================================
+   GHETTODZ — MENUS TAILLES ET POINTURES
+   AFFICHAGE FLOTTANT SANS DEPLACER LES CARTES
+   CORRECTIF FINAL
+===================================================== */
+
+/* CONTENEURS DES CARTES */
+.ensembles,
+.ensembles-grille,
+.ensemble-carte,
+main {
+    overflow: visible !important;
+}
+
+/* CARTE PRODUIT */
+.ensemble-carte {
+    position: relative !important;
+    overflow: visible !important;
+    z-index: 1;
+}
+
+/* CARTE AU PREMIER PLAN QUAND LE MENU EST OUVERT */
+.ensemble-carte:has(.menu-pointure.ouvert) {
+    z-index: 99999 !important;
+}
+
+/* CONTENEUR DU MENU */
+.menu-pointure {
+    position: relative !important;
+    width: 100%;
+    z-index: 10;
+}
+
+/* BOUTON POUR OUVRIR LE MENU */
+.menu-pointure-trigger {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* PANNEAU DES OPTIONS : FLOTTANT */
+.menu-pointure-options {
+    display: none !important;
+
+    position: absolute !important;
+    top: calc(100% + 6px) !important;
+    left: 0 !important;
+    right: 0 !important;
+
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+
+    box-sizing: border-box !important;
+    padding: 12px !important;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+
+    background: #111 !important;
+    border: 2px solid #b89635 !important;
+    border-radius: 12px !important;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.75),
+        0 0 14px rgba(212, 175, 55, 0.18) !important;
+
+    z-index: 100000 !important;
+}
+
+/* AFFICHAGE LORSQUE LE MENU EST OUVERT */
+.menu-pointure.ouvert .menu-pointure-options {
+    display: grid !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* BOUTONS DES TAILLES */
+.menu-pointure-option {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 45px !important;
+
+    padding: 8px 5px !important;
+    margin: 0 !important;
+
+    background: #202020 !important;
+    color: #d4af37 !important;
+
+    border: 1px solid #b89635 !important;
+    border-radius: 8px !important;
+
+    font-size: 14px !important;
+    font-weight: 700 !important;
+
+    cursor: pointer !important;
+    transition: background 0.25s ease, color 0.25s ease !important;
+}
+
+/* SURVOL ET TAILLE SÉLECTIONNÉE */
+.menu-pointure-option:hover,
+.menu-pointure-option.selectionnee {
+    background: #d4af37 !important;
+    color: #111 !important;
+}
+
+/* MENUS DE COULEURS : DEUX COLONNES */
+.menu-couleur .menu-pointure-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+/* PRIORITÉ À LA CARTE QUI CONTIENT UN MENU OUVERT */
+.ensemble-carte:has(.menu-pointure.ouvert),
+.promotion-carte:has(.menu-pointure.ouvert) {
+    position: relative !important;
+    z-index: 99999 !important;
+}
+
+/* TÉLÉPHONES */
+@media screen and (max-width: 600px) {
+
+    /* ON CONSERVE DEUX PRODUITS PAR LIGNE */
+    .ensembles-grille {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .ensembles-grille .ensemble-carte {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    /* DEUX COLONNES POUR LES TAILLES */
+    .menu-pointure.ouvert .menu-pointure-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        padding: 10px !important;
+    }
+
+    .menu-pointure-option {
+        min-height: 43px !important;
+        font-size: 13px !important;
+    }
+
+    /* COULEURS */
+    .menu-couleur .menu-pointure-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* PETITS TÉLÉPHONES */
+@media screen and (max-width: 380px) {
+
+    .ensembles-grille {
+        gap: 10px !important;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+
+    .menu-pointure-option {
+        min-height: 41px !important;
+        font-size: 12px !important;
+    }
+}
+
+
+/* =========================================
+   GHETTODZ — BADGES PROMOTIONS
+   MÊME APPARENCE, FORMAT PLUS PETIT
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .promotion-carte .promotion-badge {
+        padding: 5px 11px !important;
+        font-size: 13px !important;
+        line-height: 1.2 !important;
+        border-radius: 25px !important;
+        margin: 8px auto !important;
+
+        box-shadow: 0 0 8px rgba(212, 175, 55, 0.25) !important;
+    }
+
+}
+
+
+/* ==========================================
+   GHETTODZ — HERO RESPONSIVE PREMIUM
+   Optimisation téléphone, tablette et desktop
+========================================== */
+
+/* TABLETTES ET ÉCRANS INTERMÉDIAIRES */
+@media screen and (min-width: 761px) and (max-width: 900px) {
+
+    .hero {
+        gap: 24px;
+        padding: 55px 5%;
+        min-height: 460px;
+    }
+
+    .hero-contenu {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .hero h2 {
+        font-size: clamp(30px, 4.2vw, 38px);
+        line-height: 1.16;
+    }
+
+    .hero-description {
+        font-size: 16px;
+        line-height: 1.65;
+    }
+
+    .hero-image {
+        width: 40%;
+        max-width: 360px;
+        margin: 0;
+    }
+}
+
+/* TÉLÉPHONES ET PETITES TABLETTES */
+@media screen and (max-width: 760px) {
+
+    .hero {
+        width: 100%;
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0;
+        padding: 38px 18px 32px;
+        text-align: center;
+    }
+
+    .hero-contenu {
+        width: 100%;
+        max-width: 600px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-petit-titre {
+        width: 100%;
+        margin-bottom: 22px;
+        font-size: clamp(10px, 2.8vw, 13px);
+        line-height: 1.5;
+        letter-spacing: 2px;
+    }
+
+    .hero h2 {
+        width: 100%;
+        margin-bottom: 18px;
+        font-size: clamp(29px, 7.8vw, 42px);
+        line-height: 1.13;
+        letter-spacing: -0.7px;
+        overflow-wrap: normal;
+    }
+
+    .hero h2 span {
+        display: block;
+        margin-top: 5px;
+    }
+
+    .hero-description {
+        width: 100%;
+        max-width: 540px;
+        margin: 0 auto 23px;
+        font-size: clamp(14px, 3.8vw, 17px);
+        line-height: 1.7;
+    }
+
+    .hero-bouton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        max-width: 100%;
+        min-height: 54px;
+        margin: 0 auto 30px;
+        padding: 15px clamp(15px, 4.5vw, 28px);
+        border-radius: 8px;
+        font-size: clamp(13px, 3.8vw, 16px);
+        line-height: 1.25;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .hero-image {
+        display: block;
+        width: 100%;
+        max-width: 520px;
+        height: auto;
+        margin: 0 auto;
+        border-radius: 15px;
+        object-fit: contain;
+    }
+}
+
+/* PETITS TÉLÉPHONES : 320 À 380 PX */
+@media screen and (max-width: 380px) {
+
+    .hero {
+        padding: 32px 14px 26px;
+    }
+
+    .hero-petit-titre {
+        margin-bottom: 18px;
+        letter-spacing: 1.6px;
+    }
+
+    .hero h2 {
+        font-size: clamp(27px, 8vw, 31px);
+        line-height: 1.16;
+        letter-spacing: -0.5px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        line-height: 1.65;
+        margin-bottom: 20px;
+    }
+
+    .hero-bouton {
+        min-height: 50px;
+        padding: 13px 14px;
+        margin-bottom: 25px;
+        font-size: 13px;
+    }
+
+    .hero-image {
+        border-radius: 12px;
+    }
+}
+
+
+/* ==========================================
+   ACCUEIL — IMAGES PROMOTIONS PLUS PETITES
+   Ne concerne pas la page 5promotions.html
+========================================== */
+
+#promotions .promotion-carte img {
+    width: 82%;
+    height: 340px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.4s ease;
+}
+
+#promotions .promotion-carte:hover img {
+    transform: scale(1.03);
+}
+
+/* ADAPTATION TABLETTE */
+@media screen and (max-width: 900px) {
+    #promotions .promotion-carte img {
+        width: 85%;
+        height: 280px;
+    }
+}
+
+/* ADAPTATION TÉLÉPHONE */
+@media screen and (max-width: 600px) {
+    #promotions .promotion-carte img {
+        width: 78%;
+        height: 230px;
+    }
+}
+
+
+/* ==========================================
+   ACCUEIL — IMAGES NOUVEAUTÉS PLUS PETITES
+   Ne concerne pas la page 4nouveautes.html
+========================================== */
+
+#nouveautes .nouveaute-carte img {
+    display: block;
+    width: 82%;
+    height: 340px;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 0.4s ease;
+}
+
+#nouveautes .nouveaute-carte:hover img {
+    transform: scale(1.03);
+}
+
+/* ADAPTATION TABLETTE */
+@media screen and (max-width: 900px) {
+    #nouveautes .nouveaute-carte img {
+        width: 85%;
+        height: 280px;
+    }
+}
+
+/* ADAPTATION TÉLÉPHONE */
+@media screen and (max-width: 600px) {
+    #nouveautes .nouveaute-carte img {
+        width: 78%;
+        height: 230px;
+    }
+}

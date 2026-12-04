@@ -11,83 +11,101 @@
     <!-- CSS GÉNÉRAL GHETTODZ -->
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- CSS SPÉCIFIQUE PROMOTIONS -->
-    <style>
-        /* BADGES DE RÉDUCTION */
-        .promotion-carte .promotion-badge {
-            display: inline-block;
-            padding: 9px 18px;
-            margin: 15px auto;
-            background: linear-gradient(135deg, #d4af37, #a77b16);
-            color: #111;
-            font-weight: bold;
-            border-radius: 30px;
-            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
-        }
+    
+<!-- CSS SPÉCIFIQUE PROMOTIONS -->
+<style>
+    /* BADGES DE RÉDUCTION */
+    .promotion-carte {
+        position: relative !important;
+    }
 
-        /* ANCIEN PRIX */
-        .promotion-carte .ancien-prix {
-            color: #999;
-            text-decoration: line-through;
-            margin: 8px 0;
-        }
+    .promotion-carte .promotion-badge {
+        position: absolute !important;
+        top: 2px !important;
+        right: 12px !important;
 
-        /* NOUVEAU PRIX */
-        .promotion-carte .nouveau-prix {
-            color: #d4af37;
-            font-size: 24px;
-            font-weight: bold;
-            margin: 8px 0 18px;
-        }
+        display: inline-block !important;
+        width: auto !important;
+        min-width: 0 !important;
 
-        /* CHOIX DE LA TAILLE */
-        .promotion-choix {
-            width: 85%;
-            max-width: 280px;
-            margin: 18px auto;
-            text-align: left;
-        }
+        padding: 5px 8px !important;
+        margin: 0 !important;
 
-        .promotion-choix label {
-            display: block;
-            color: #d4af37;
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
+        background: linear-gradient(135deg, #d4af37, #a77b16);
+        color: #111;
+        font-weight: bold;
+        font-size: 12px !important;
+        line-height: 1.2 !important;
 
-        .promotion-choix select {
-            width: 100%;
-        }
+        border-radius: 20px !important;
+        box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+        z-index: 5 !important;
+    }
 
-        /* BOUTON AJOUTER */
-        .promotion-ajouter {
-            width: 85%;
-            max-width: 280px;
-            padding: 14px;
-            border: 1px solid #d4af37;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #d4af37, #a77b16);
-            color: #111;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+    /* ANCIEN PRIX */
+    .promotion-carte .ancien-prix {
+        color: #999;
+        text-decoration: line-through;
+        margin: 8px 0;
+    }
 
-        .promotion-ajouter:hover {
-            background: #111;
-            color: #d4af37;
-            box-shadow: 0 0 15px #d4af37;
-            transform: translateY(-3px);
-        }
+    /* NOUVEAU PRIX */
+    .promotion-carte .nouveau-prix {
+        color: #d4af37;
+        font-size: 24px;
+        font-weight: bold;
+        margin: 8px 0 18px;
+    }
 
-        /* MESSAGE */
-        .promotion-message {
-            min-height: 22px;
-            margin-top: 12px;
-            color: #d4af37;
-            font-size: 14px;
-        }
-    </style>
+    /* CHOIX DE LA TAILLE */
+    .promotion-choix {
+        width: 85%;
+        max-width: 280px;
+        margin: 18px auto;
+        text-align: left;
+    }
+
+    .promotion-choix label {
+        display: block;
+        color: #d4af37;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    .promotion-choix select {
+        width: 100%;
+    }
+
+    /* BOUTON AJOUTER */
+    .promotion-ajouter {
+        width: 85%;
+        max-width: 280px;
+        padding: 14px;
+        border: 1px solid #d4af37;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #d4af37, #a77b16);
+        color: #111;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .promotion-ajouter:hover {
+        background: #111;
+        color: #d4af37;
+        box-shadow: 0 0 15px #d4af37;
+        transform: translateY(-3px);
+    }
+
+    /* MESSAGE */
+    .promotion-message {
+        min-height: 22px;
+        margin-top: 12px;
+        color: #d4af37;
+        font-size: 14px;
+    }
+</style>
+
 
 </head>
 
@@ -309,7 +327,7 @@
 
                 <!-- ARTICLE 04 : T-SHIRT FEMME -->
 
-                <article class="ensemble-carte promotion-carte">
+                <article class="ensemble-carte promotion-carte promotion-tshirt-femme">
 
                     <img src="IMAGE/promo-tshirt-femme.jpg"
                          alt="T-shirt Femme en promotion">
