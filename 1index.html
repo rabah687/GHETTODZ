@@ -1,6 +1,7 @@
 
+
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 
 <head>
     <meta charset="UTF-8">
@@ -8,8 +9,46 @@
 
     <title>GHETTODZ | Boutique de vêtements</title>
 
-    <!-- Fichier CSS -->
+    <!-- CSS GÉNÉRAL -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- STYLE DU SÉLECTEUR DE LANGUE -->
+    <style>
+        .selecteur-langue {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 12px;
+        }
+
+        .selecteur-langue select {
+            background: #111;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            border-radius: 5px;
+            padding: 7px 10px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+            max-width: 110px;
+        }
+
+        .selecteur-langue select option {
+            background: #111;
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .selecteur-langue {
+                margin: 5px;
+            }
+
+            .selecteur-langue select {
+                padding: 6px 7px;
+                font-size: 12px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -22,10 +61,10 @@
         <!-- PUBLICITE DYNAMIQUE -->
         <div class="annonce">
             <div class="annonce-texte">
-                <span>🔥 Bienvenue chez GHETTODZ</span>
-                <span>🚚 Livraison disponible 68 wilaya</span>
-                <span>🛍️ Découvrez nos nouvelles collections</span>
-                <span>🔥 Bienvenue chez GHETTODZ</span>
+                <span data-i18n="annonce1">🔥 Bienvenue chez GHETTODZ</span>
+                <span data-i18n="annonce2">🚚 Livraison disponible 68 wilaya</span>
+                <span data-i18n="annonce3">🛍️ Découvrez nos nouvelles collections</span>
+                <span data-i18n="annonce1">🔥 Bienvenue chez GHETTODZ</span>
                 <span>📞0553 75 22 41</span>
             </div>
         </div>
@@ -42,14 +81,17 @@
                 <input
                     type="text"
                     placeholder="Rechercher un produit..."
+                    data-i18n-placeholder="recherche"
                 >
-                <button type="button">Rechercher</button>
+                <button type="button" data-i18n="boutonRecherche">
+                    Rechercher
+                </button>
             </div>
 
             <!-- PANIER -->
             <div class="panier">
                 <a href="./6panier.html">
-                    🛒 Mon panier
+                    🛒 <span data-i18n="monPanier">Mon panier</span>
                     <span id="compteur-panier">0</span>
                 </a>
             </div>
@@ -58,11 +100,20 @@
 
         <!-- MENU DE NAVIGATION -->
         <nav>
-            <a href="./1index.html" class="active">Accueil</a>
-            <a href="./2homme.html">Homme</a>
-            <a href="./3femme.html">Femme</a>
-            <a href="./4nouveautes.html">Nouveautés</a>
-            <a href="./5promotions.html">Promotions</a>
+            <a href="./1index.html" class="active" data-i18n="accueil">Accueil</a>
+            <a href="./2homme.html" data-i18n="homme">Homme</a>
+            <a href="./3femme.html" data-i18n="femme">Femme</a>
+            <a href="./4nouveautes.html" data-i18n="nouveautes">Nouveautés</a>
+            <a href="./5promotions.html" data-i18n="promotions">Promotions</a>
+
+            <!-- SÉLECTEUR DE LANGUE -->
+            <div class="selecteur-langue">
+                <select id="choix-langue" aria-label="Choisir la langue">
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="ar">🇩🇿 العربية</option>
+                    <option value="en">🇬🇧 English</option>
+                </select>
+            </div>
         </nav>
 
     </header>
@@ -73,26 +124,26 @@
     ====================================== -->
     <main>
 
-        <!-- BANNIERE PRINCIPALE -->
+        <!-- BANNIÈRE PRINCIPALE -->
         <section class="hero">
 
             <div class="hero-contenu">
 
-                <p class="hero-petit-titre">
+                <p class="hero-petit-titre" data-i18n="heroPetitTitre">
                     NOUVELLE COLLECTION 2026
                 </p>
 
                 <h2>
-                    EXPRIME TON STYLE.
-                    <span>IMPOSE TON IDENTITE.</span>
+                    <span data-i18n="heroTitre1">EXPRIME TON STYLE.</span>
+                    <span data-i18n="heroTitre2">IMPOSE TON IDENTITE.</span>
                 </h2>
 
-                <p class="hero-description">
+                <p class="hero-description" data-i18n="heroDescription">
                     Découvre notre sélection de vêtements
                     et affirme ton propre style avec GHETTODZ.
                 </p>
 
-                <a href="#collections" class="hero-bouton">
+                <a href="#collections" class="hero-bouton" data-i18n="heroBouton">
                     DECOUVRIR LA COLLECTION
                 </a>
 
@@ -101,6 +152,7 @@
             <img
                 src="./IMAGE/photoo.png"
                 alt="Collection GHETTODZ"
+                data-i18n-alt="altCollection"
                 class="hero-image"
             >
 
@@ -113,39 +165,45 @@
         <section id="collections" class="collections">
 
             <div class="collections-titre">
-                <p>NOS SÉLECTIONS</p>
-                <h2>EXPLORE NOS COLLECTIONS</h2>
-                <span>Découvre notre univers streetwear.</span>
+                <p data-i18n="collectionsPetitTitre">NOS SÉLECTIONS</p>
+                <h2 data-i18n="collectionsTitre">EXPLORE NOS COLLECTIONS</h2>
+                <span data-i18n="collectionsDescription">
+                    Découvre notre univers streetwear.
+                </span>
             </div>
 
             <div class="collections-grille">
 
                 <!-- T-SHIRTS -->
                 <div class="collection-carte">
-                    <img src="IMAGE/tshirt.png" alt="Collection T-shirts">
-                    <h3>T-SHIRTS</h3>
-                    <a href="#">DÉCOUVRIR</a>
+                    <img src="IMAGE/tshirt.png" alt="Collection T-shirts"
+                         data-i18n-alt="altTshirts">
+                    <h3 data-i18n="tshirts">T-SHIRTS</h3>
+                    <a href="#" data-i18n="decouvrir">DÉCOUVRIR</a>
                 </div>
 
                 <!-- HOODIES -->
                 <div class="collection-carte">
-                    <img src="IMAGE/hoodie.png" alt="Collection Hoodies">
-                    <h3>HOODIES</h3>
-                    <a href="#">DÉCOUVRIR</a>
+                    <img src="IMAGE/hoodie.png" alt="Collection Hoodies"
+                         data-i18n-alt="altHoodies">
+                    <h3 data-i18n="hoodies">HOODIES</h3>
+                    <a href="#" data-i18n="decouvrir">DÉCOUVRIR</a>
                 </div>
 
                 <!-- PANTALONS -->
                 <div class="collection-carte">
-                    <img src="IMAGE/pantalon.png" alt="Collection Pantalons">
-                    <h3>PANTALONS</h3>
-                    <a href="#">DÉCOUVRIR</a>
+                    <img src="IMAGE/pantalon.png" alt="Collection Pantalons"
+                         data-i18n-alt="altPantalons">
+                    <h3 data-i18n="pantalons">PANTALONS</h3>
+                    <a href="#" data-i18n="decouvrir">DÉCOUVRIR</a>
                 </div>
 
                 <!-- SNEAKERS -->
                 <div class="collection-carte">
-                    <img src="IMAGE/sneakers.png" alt="Collection Sneakers">
-                    <h3>SNEAKERS</h3>
-                    <a href="#">DÉCOUVRIR</a>
+                    <img src="IMAGE/sneakers.png" alt="Collection Sneakers"
+                         data-i18n-alt="altSneakers">
+                    <h3 data-i18n="sneakers">SNEAKERS</h3>
+                    <a href="#" data-i18n="decouvrir">DÉCOUVRIR</a>
                 </div>
 
             </div>
@@ -154,44 +212,50 @@
 
 
         <!-- =====================================
-             SECTION NOUVEAUTES
+             SECTION NOUVEAUTÉS
         ====================================== -->
         <section class="nouveautes" id="nouveautes">
 
             <div class="nouveautes-titre">
-                <p>JUST ARRIVED</p>
-                <h2>NOS NOUVEAUTÉS</h2>
-                <span>Découvre les dernières pièces de GHETTODZ.</span>
+                <p data-i18n="nouveautesPetitTitre">JUST ARRIVED</p>
+                <h2 data-i18n="nouveautesTitre">NOS NOUVEAUTÉS</h2>
+                <span data-i18n="nouveautesDescription">
+                    Découvre les dernières pièces de GHETTODZ.
+                </span>
             </div>
 
             <div class="nouveautes-grille">
 
                 <!-- T-SHIRT -->
                 <div class="nouveaute-carte">
-                    <img src="IMAGE/nouveau-tshirt.jpg" alt="Nouveau T-shirt">
-                    <h3>NEW T-SHIRT</h3>
-                    <p>Nouvelle collection</p>
+                    <img src="IMAGE/nouveau-tshirt.jpg" alt="Nouveau T-shirt"
+                         data-i18n-alt="altNouveauTshirt">
+                    <h3 data-i18n="newTshirt">NEW T-SHIRT</h3>
+                    <p data-i18n="nouvelleCollection">Nouvelle collection</p>
                 </div>
 
                 <!-- HOODIE -->
                 <div class="nouveaute-carte">
-                    <img src="IMAGE/nouveau-hoodie.jpg" alt="Nouveau Hoodie">
-                    <h3>NEW HOODIE</h3>
-                    <p>Nouvelle collection</p>
+                    <img src="IMAGE/nouveau-hoodie.jpg" alt="Nouveau Hoodie"
+                         data-i18n-alt="altNouveauHoodie">
+                    <h3 data-i18n="newHoodie">NEW HOODIE</h3>
+                    <p data-i18n="nouvelleCollection">Nouvelle collection</p>
                 </div>
 
                 <!-- VESTE -->
                 <div class="nouveaute-carte">
-                    <img src="IMAGE/nouvelle-veste.jpg" alt="Nouvelle veste">
-                    <h3>NEW JACKET</h3>
-                    <p>Nouvelle collection</p>
+                    <img src="IMAGE/nouvelle-veste.jpg" alt="Nouvelle veste"
+                         data-i18n-alt="altNouvelleVeste">
+                    <h3 data-i18n="newJacket">NEW JACKET</h3>
+                    <p data-i18n="nouvelleCollection">Nouvelle collection</p>
                 </div>
 
                 <!-- CARGO -->
                 <div class="nouveaute-carte">
-                    <img src="IMAGE/nouveau-cargo.jpg" alt="Nouveau pantalon cargo">
-                    <h3>NEW CARGO</h3>
-                    <p>Nouvelle collection</p>
+                    <img src="IMAGE/nouveau-cargo.jpg" alt="Nouveau pantalon cargo"
+                         data-i18n-alt="altNouveauCargo">
+                    <h3 data-i18n="newCargo">NEW CARGO</h3>
+                    <p data-i18n="nouvelleCollection">Nouvelle collection</p>
                 </div>
 
             </div>
@@ -205,36 +269,41 @@
         <section class="promotions" id="promotions">
 
             <div class="promotions-titre">
-                <p>OFFRES SPÉCIALES</p>
-                <h2>NOS PROMOTIONS</h2>
-                <span>Profite de nos offres exclusives GHETTODZ.</span>
+                <p data-i18n="promotionsPetitTitre">OFFRES SPÉCIALES</p>
+                <h2 data-i18n="promotionsTitre">NOS PROMOTIONS</h2>
+                <span data-i18n="promotionsDescription">
+                    Profite de nos offres exclusives GHETTODZ.
+                </span>
             </div>
 
             <div class="promotions-grille">
 
                 <!-- T-SHIRT -->
                 <div class="promotion-carte">
-                    <img src="IMAGE/promo-tshirt.jpg" alt="T-shirt en promotion">
+                    <img src="IMAGE/promo-tshirt.jpg" alt="T-shirt en promotion"
+                         data-i18n-alt="altPromoTshirt">
                     <span class="promotion-badge">-20%</span>
-                    <h3>T-SHIRT STREETWEAR</h3>
+                    <h3 data-i18n="promoTshirt">T-SHIRT STREETWEAR</h3>
                     <p class="ancien-prix">2500 DA</p>
                     <p class="nouveau-prix">2000 DA</p>
                 </div>
 
                 <!-- HOODIE -->
                 <div class="promotion-carte">
-                    <img src="IMAGE/promo-hoodie.jpg" alt="Hoodie en promotion">
+                    <img src="IMAGE/promo-hoodie.jpg" alt="Hoodie en promotion"
+                         data-i18n-alt="altPromoHoodie">
                     <span class="promotion-badge">-30%</span>
-                    <h3>HOODIE PREMIUM</h3>
+                    <h3 data-i18n="promoHoodie">HOODIE PREMIUM</h3>
                     <p class="ancien-prix">5000 DA</p>
                     <p class="nouveau-prix">3500 DA</p>
                 </div>
 
                 <!-- PANTALON CARGO -->
                 <div class="promotion-carte">
-                    <img src="IMAGE/promo-cargo.jpg" alt="Pantalon cargo en promotion">
+                    <img src="IMAGE/promo-cargo.jpg" alt="Pantalon cargo en promotion"
+                         data-i18n-alt="altPromoCargo">
                     <span class="promotion-badge">-15%</span>
-                    <h3>CARGO STREET</h3>
+                    <h3 data-i18n="promoCargo">CARGO STREET</h3>
                     <p class="ancien-prix">4000 DA</p>
                     <p class="nouveau-prix">3400 DA</p>
                 </div>
@@ -253,11 +322,11 @@
 
         <div class="footer-contenu">
 
-            <!-- IDENTITE -->
+            <!-- IDENTITÉ -->
             <div class="footer-colonne footer-identite">
                 <h2>GHETTODZ</h2>
                 <p class="footer-slogan">YOUR STYLE, YOUR IDENTITY</p>
-                <p>
+                <p data-i18n="footerDescription">
                     Découvrez votre style avec GHETTODZ.
                     Des collections sélectionnées pour affirmer votre identité.
                 </p>
@@ -265,29 +334,28 @@
 
             <!-- LIENS RAPIDES -->
             <div class="footer-colonne">
-                <h3>LIENS RAPIDES</h3>
-                <a href="./1index.html">Accueil</a>
-                <a href="./2homme.html">Collection Homme</a>
-                <a href="./3femme.html">Collection Femme</a>
-                <a href="./4nouveautes.html">Nouveautés</a>
-                <a href="./5promotions.html">Promotions</a>
+                <h3 data-i18n="liensRapides">LIENS RAPIDES</h3>
+                <a href="./1index.html" data-i18n="accueil">Accueil</a>
+                <a href="./2homme.html" data-i18n="collectionHomme">Collection Homme</a>
+                <a href="./3femme.html" data-i18n="collectionFemme">Collection Femme</a>
+                <a href="./4nouveautes.html" data-i18n="nouveautes">Nouveautés</a>
+                <a href="./5promotions.html" data-i18n="promotions">Promotions</a>
             </div>
 
             <!-- SERVICE CLIENT -->
             <div class="footer-colonne">
-                <h3>SERVICE CLIENT</h3>
-                <a href="./6panier.html">Mon panier</a>
-                <p>🚚 Livraison disponible dans les 69 wilayas</p>
-                <p>📦 Livraison à domicile ou au bureau</p>
+                <h3 data-i18n="serviceClient">SERVICE CLIENT</h3>
+                <a href="./6panier.html" data-i18n="monPanier">Mon panier</a>
+                <p data-i18n="livraisonWilayas">🚚 Livraison disponible dans les 69 wilayas</p>
+                <p data-i18n="livraisonDomicile">📦 Livraison à domicile ou au bureau</p>
                 <p>☎ 0553 75 22 41</p>
             </div>
 
-            <!-- RESEAUX SOCIAUX -->
+            <!-- RÉSEAUX SOCIAUX -->
             <div class="footer-colonne">
 
-                <h3>Le fondateur</h3>
+                <h3 data-i18n="fondateur">Le fondateur</h3>
 
-                <!-- FACEBOOK -->
                 <a
                     href="https://www.facebook.com/share/1CaZS4HeXD/?mibextid=wwXIfr"
                     target="_blank"
@@ -296,7 +364,6 @@
                     Facebook
                 </a>
 
-                <!-- INSTAGRAM -->
                 <a
                     href="https://www.instagram.com/hadjaziii_r?bqrl=ZDVja2c2NDd1enNn&utm_source=qr"
                     target="_blank"
@@ -305,7 +372,6 @@
                     Instagram
                 </a>
 
-                <!-- WHATSAPP -->
                 <a
                     href="https://wa.me/213553752241?s=p"
                     target="_blank"
@@ -320,7 +386,9 @@
 
         <!-- BAS DU FOOTER -->
         <div class="footer-bas">
-            <p>© 2026 GHETTODZ — Tous droits réservés.</p>
+            <p data-i18n="droits">
+                © 2026 GHETTODZ — Tous droits réservés.
+            </p>
             <p>YOUR STYLE, YOUR IDENTITY</p>
         </div>
 
@@ -328,12 +396,8 @@
 
 
     <!-- =====================================
-         FICHIERS JAVASCRIPT
+         COMPTEUR DU PANIER
     ====================================== -->
-
-    <script src="js/index.js"></script>
-
-    <!-- COMPTEUR DU PANIER -->
     <script>
         function actualiserCompteurPanier() {
 
@@ -363,6 +427,311 @@
         window.addEventListener("storage", actualiserCompteurPanier);
     </script>
 
+
+    <!-- =====================================
+         SYSTÈME MULTILINGUE GHETTODZ
+    ====================================== -->
+    <script>
+
+        const traductions = {
+
+            fr: {
+                annonce1: "🔥 Bienvenue chez GHETTODZ",
+                annonce2: "🚚 Livraison disponible 68 wilaya",
+                annonce3: "🛍️ Découvrez nos nouvelles collections",
+                recherche: "Rechercher un produit...",
+                boutonRecherche: "Rechercher",
+                monPanier: "Mon panier",
+                accueil: "Accueil",
+                homme: "Homme",
+                femme: "Femme",
+                nouveautes: "Nouveautés",
+                promotions: "Promotions",
+
+                heroPetitTitre: "NOUVELLE COLLECTION 2026",
+                heroTitre1: "EXPRIME TON STYLE.",
+                heroTitre2: "IMPOSE TON IDENTITE.",
+                heroDescription: "Découvre notre sélection de vêtements et affirme ton propre style avec GHETTODZ.",
+                heroBouton: "DECOUVRIR LA COLLECTION",
+
+                collectionsPetitTitre: "NOS SÉLECTIONS",
+                collectionsTitre: "EXPLORE NOS COLLECTIONS",
+                collectionsDescription: "Découvre notre univers streetwear.",
+                tshirts: "T-SHIRTS",
+                hoodies: "HOODIES",
+                pantalons: "PANTALONS",
+                sneakers: "SNEAKERS",
+                decouvrir: "DÉCOUVRIR",
+
+                nouveautesPetitTitre: "JUST ARRIVED",
+                nouveautesTitre: "NOS NOUVEAUTÉS",
+                nouveautesDescription: "Découvre les dernières pièces de GHETTODZ.",
+                newTshirt: "NEW T-SHIRT",
+                newHoodie: "NEW HOODIE",
+                newJacket: "NEW JACKET",
+                newCargo: "NEW CARGO",
+                nouvelleCollection: "Nouvelle collection",
+
+                promotionsPetitTitre: "OFFRES SPÉCIALES",
+                promotionsTitre: "NOS PROMOTIONS",
+                promotionsDescription: "Profite de nos offres exclusives GHETTODZ.",
+                promoTshirt: "T-SHIRT STREETWEAR",
+                promoHoodie: "HOODIE PREMIUM",
+                promoCargo: "CARGO STREET",
+
+                footerDescription: "Découvrez votre style avec GHETTODZ. Des collections sélectionnées pour affirmer votre identité.",
+                liensRapides: "LIENS RAPIDES",
+                collectionHomme: "Collection Homme",
+                collectionFemme: "Collection Femme",
+                serviceClient: "SERVICE CLIENT",
+                livraisonWilayas: "🚚 Livraison disponible dans les 69 wilayas",
+                livraisonDomicile: "📦 Livraison à domicile ou au bureau",
+                fondateur: "Le fondateur",
+                droits: "© 2026 GHETTODZ — Tous droits réservés.",
+
+                altCollection: "Collection GHETTODZ",
+                altTshirts: "Collection T-shirts",
+                altHoodies: "Collection Hoodies",
+                altPantalons: "Collection Pantalons",
+                altSneakers: "Collection Sneakers",
+                altNouveauTshirt: "Nouveau T-shirt",
+                altNouveauHoodie: "Nouveau Hoodie",
+                altNouvelleVeste: "Nouvelle veste",
+                altNouveauCargo: "Nouveau pantalon cargo",
+                altPromoTshirt: "T-shirt en promotion",
+                altPromoHoodie: "Hoodie en promotion",
+                altPromoCargo: "Pantalon cargo en promotion"
+            },
+
+            ar: {
+                annonce1: "🔥 مرحباً بكم في GHETTODZ",
+                annonce2: "🚚 التوصيل متوفر إلى 68 ولاية",
+                annonce3: "🛍️ اكتشفوا مجموعاتنا الجديدة",
+                recherche: "ابحث عن منتج...",
+                boutonRecherche: "بحث",
+                monPanier: "سلتي",
+                accueil: "الرئيسية",
+                homme: "رجالي",
+                femme: "نسائي",
+                nouveautes: "جديدنا",
+                promotions: "التخفيضات",
+
+                heroPetitTitre: "المجموعة الجديدة 2026",
+                heroTitre1: "عبّر عن أسلوبك.",
+                heroTitre2: "اصنع هويتك.",
+                heroDescription: "اكتشف تشكيلتنا من الملابس وأبرز أسلوبك الخاص مع GHETTODZ.",
+                heroBouton: "اكتشف المجموعة",
+
+                collectionsPetitTitre: "اختياراتنا",
+                collectionsTitre: "اكتشف مجموعاتنا",
+                collectionsDescription: "اكتشف عالم أزياء الشارع.",
+                tshirts: "قمصان",
+                hoodies: "سترات بقبعة",
+                pantalons: "سراويل",
+                sneakers: "أحذية رياضية",
+                decouvrir: "اكتشف",
+
+                nouveautesPetitTitre: "وصل حديثاً",
+                nouveautesTitre: "أحدث منتجاتنا",
+                nouveautesDescription: "اكتشف أحدث قطع GHETTODZ.",
+                newTshirt: "قميص جديد",
+                newHoodie: "سترة جديدة",
+                newJacket: "سترة جديدة",
+                newCargo: "بنطال كارغو جديد",
+                nouvelleCollection: "مجموعة جديدة",
+
+                promotionsPetitTitre: "عروض خاصة",
+                promotionsTitre: "تخفيضاتنا",
+                promotionsDescription: "استفد من عروض GHETTODZ الحصرية.",
+                promoTshirt: "قميص ستريت وير",
+                promoHoodie: "سترة بريميوم",
+                promoCargo: "بنطال كارغو ستريت",
+
+                footerDescription: "اكتشف أسلوبك مع GHETTODZ. مجموعات مختارة لتعبّر عن هويتك.",
+                liensRapides: "روابط سريعة",
+                collectionHomme: "مجموعة الرجال",
+                collectionFemme: "مجموعة النساء",
+                serviceClient: "خدمة الزبائن",
+                livraisonWilayas: "🚚 التوصيل متوفر إلى 69 ولاية",
+                livraisonDomicile: "📦 التوصيل إلى المنزل أو المكتب",
+                fondateur: "المؤسس",
+                droits: "© 2026 GHETTODZ — جميع الحقوق محفوظة.",
+
+                altCollection: "مجموعة GHETTODZ",
+                altTshirts: "مجموعة القمصان",
+                altHoodies: "مجموعة السترات",
+                altPantalons: "مجموعة السراويل",
+                altSneakers: "مجموعة الأحذية الرياضية",
+                altNouveauTshirt: "قميص جديد",
+                altNouveauHoodie: "سترة جديدة",
+                altNouvelleVeste: "سترة جديدة",
+                altNouveauCargo: "بنطال كارغو جديد",
+                altPromoTshirt: "قميص ضمن التخفيضات",
+                altPromoHoodie: "سترة ضمن التخفيضات",
+                altPromoCargo: "بنطال كارغو ضمن التخفيضات"
+            },
+
+            en: {
+                annonce1: "🔥 Welcome to GHETTODZ",
+                annonce2: "🚚 Delivery available in 68 wilayas",
+                annonce3: "🛍️ Discover our new collections",
+                recherche: "Search for a product...",
+                boutonRecherche: "Search",
+                monPanier: "My cart",
+                accueil: "Home",
+                homme: "Men",
+                femme: "Women",
+                nouveautes: "New arrivals",
+                promotions: "Promotions",
+
+                heroPetitTitre: "NEW COLLECTION 2026",
+                heroTitre1: "EXPRESS YOUR STYLE.",
+                heroTitre2: "IMPOSE YOUR IDENTITY.",
+                heroDescription: "Discover our clothing selection and express your own style with GHETTODZ.",
+                heroBouton: "DISCOVER THE COLLECTION",
+
+                collectionsPetitTitre: "OUR SELECTIONS",
+                collectionsTitre: "EXPLORE OUR COLLECTIONS",
+                collectionsDescription: "Discover our streetwear universe.",
+                tshirts: "T-SHIRTS",
+                hoodies: "HOODIES",
+                pantalons: "TROUSERS",
+                sneakers: "SNEAKERS",
+                decouvrir: "DISCOVER",
+
+                nouveautesPetitTitre: "JUST ARRIVED",
+                nouveautesTitre: "OUR NEW ARRIVALS",
+                nouveautesDescription: "Discover the latest pieces from GHETTODZ.",
+                newTshirt: "NEW T-SHIRT",
+                newHoodie: "NEW HOODIE",
+                newJacket: "NEW JACKET",
+                newCargo: "NEW CARGO",
+                nouvelleCollection: "New collection",
+
+                promotionsPetitTitre: "SPECIAL OFFERS",
+                promotionsTitre: "OUR PROMOTIONS",
+                promotionsDescription: "Enjoy our exclusive GHETTODZ offers.",
+                promoTshirt: "STREETWEAR T-SHIRT",
+                promoHoodie: "PREMIUM HOODIE",
+                promoCargo: "STREET CARGO",
+
+                footerDescription: "Discover your style with GHETTODZ. Carefully selected collections to express your identity.",
+                liensRapides: "QUICK LINKS",
+                collectionHomme: "Men's Collection",
+                collectionFemme: "Women's Collection",
+                serviceClient: "CUSTOMER SERVICE",
+                livraisonWilayas: "🚚 Delivery available in all 69 wilayas",
+                livraisonDomicile: "📦 Home or office delivery",
+                fondateur: "The Founder",
+                droits: "© 2026 GHETTODZ — All rights reserved.",
+
+                altCollection: "GHETTODZ Collection",
+                altTshirts: "T-shirt Collection",
+                altHoodies: "Hoodie Collection",
+                altPantalons: "Trouser Collection",
+                altSneakers: "Sneaker Collection",
+                altNouveauTshirt: "New T-shirt",
+                altNouveauHoodie: "New Hoodie",
+                altNouvelleVeste: "New jacket",
+                altNouveauCargo: "New cargo trousers",
+                altPromoTshirt: "T-shirt on sale",
+                altPromoHoodie: "Hoodie on sale",
+                altPromoCargo: "Cargo trousers on sale"
+            }
+
+        };
+
+
+        // CHANGER LA LANGUE
+        function changerLangue(langue) {
+
+            if (!traductions[langue]) {
+                langue = "fr";
+            }
+
+            const textes = traductions[langue];
+
+            // Traduire les textes
+            document.querySelectorAll("[data-i18n]").forEach(function(element) {
+
+                const cle = element.getAttribute("data-i18n");
+
+                if (textes[cle]) {
+                    element.textContent = textes[cle];
+                }
+
+            });
+
+            // Traduire les placeholders
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(function(element) {
+
+                const cle = element.getAttribute("data-i18n-placeholder");
+
+                if (textes[cle]) {
+                    element.placeholder = textes[cle];
+                }
+
+            });
+
+            // Traduire les descriptions des images
+            document.querySelectorAll("[data-i18n-alt]").forEach(function(element) {
+
+                const cle = element.getAttribute("data-i18n-alt");
+
+                if (textes[cle]) {
+                    element.alt = textes[cle];
+                }
+
+            });
+
+            // Direction de lecture
+            document.documentElement.lang = langue;
+            document.documentElement.dir = langue === "ar" ? "rtl" : "ltr";
+
+            // Titre de l'onglet
+            if (langue === "ar") {
+                document.title = "GHETTODZ | متجر الملابس";
+            } else if (langue === "en") {
+                document.title = "GHETTODZ | Clothing Store";
+            } else {
+                document.title = "GHETTODZ | Boutique de vêtements";
+            }
+
+            // Mémoriser la langue choisie
+            try {
+                localStorage.setItem("langueGHETTODZ", langue);
+            } catch (erreur) {
+                console.log("La langue ne peut pas être mémorisée.");
+            }
+
+            // Mettre à jour le sélecteur
+            const selecteur = document.getElementById("choix-langue");
+
+            if (selecteur) {
+                selecteur.value = langue;
+            }
+
+        }
+
+
+        // ÉVÉNEMENT DU SÉLECTEUR
+        document.getElementById("choix-langue").addEventListener("change", function() {
+            changerLangue(this.value);
+        });
+
+
+        // RESTAURER LA LANGUE AU CHARGEMENT
+        let langueEnregistree = "fr";
+
+        try {
+            langueEnregistree = localStorage.getItem("langueGHETTODZ") || "fr";
+        } catch (erreur) {
+            langueEnregistree = "fr";
+        }
+
+        changerLangue(langueEnregistree);
+
+    </script>
+
 </body>
 </html>
-
