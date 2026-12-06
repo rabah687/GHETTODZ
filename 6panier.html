@@ -34,10 +34,18 @@
                 <h1>GHETTODZ</h1>
                 <p>YOUR STYLE, YOUR IDENTITY</p>
             </div>
+<div class="langue-container">
+    <select id="choix-langue" aria-label="Choisir la langue">
+        <option value="fr">🇫🇷 Français</option>
+        <option value="ar">🇩🇿 العربية</option>
+        <option value="en">🇬🇧 English</option>
+    </select>
+</div>
 
-            <div class="panier">
-                <a href="./6panier.html">🛒 Mon panier</a>
-            </div>
+<div class="panier">
+    <a href="./6panier.html">🛒 Mon panier</a>
+</div>
+            
 
         </div>
 
@@ -190,12 +198,16 @@
     </main>
 
    
-<!-- FOOTER GHETTODZ -->
+
+<!-- =========================================
+     FOOTER GHETTODZ
+========================================= -->
+
 <footer class="footer-ghettodz">
 
     <div class="footer-contenu">
 
-        <!-- IDENTITÉ GHETTODZ -->
+        <!-- IDENTITE -->
         <div class="footer-colonne footer-identite">
 
             <h2>GHETTODZ</h2>
@@ -206,8 +218,7 @@
 
             <p>
                 Découvrez votre style avec GHETTODZ.
-                Des collections sélectionnées pour affirmer
-                votre identité.
+                Des collections sélectionnées pour affirmer votre identité.
             </p>
 
         </div>
@@ -215,7 +226,7 @@
         <!-- LIENS RAPIDES -->
         <div class="footer-colonne">
 
-            <h3>LIENS RAPIDES</h3>
+            <h3 id="footer-liens-titre">LIENS RAPIDES</h3>
 
             <a href="./1index.html">Accueil</a>
             <a href="./2homme.html">Collection Homme</a>
@@ -228,12 +239,18 @@
         <!-- SERVICE CLIENT -->
         <div class="footer-colonne">
 
-            <h3>SERVICE CLIENT</h3>
+            <h3 id="footer-service-titre">SERVICE CLIENT</h3>
 
-            <a href="./6panier.html">Mon panier</a>
+            <a href="./6panier.html" id="footer-panier">Mon panier</a>
 
-            <p>🚚 Livraison disponible dans les 69 wilayas</p>
-            <p>📦 Livraison à domicile ou au bureau</p>
+            <p id="footer-livraison">
+                🚚 Livraison disponible dans les 69 wilayas
+            </p>
+
+            <p id="footer-domicile">
+                📦 Livraison à domicile ou au bureau
+            </p>
+
             <p>☎ 0553 75 22 41</p>
 
         </div>
@@ -241,29 +258,20 @@
         <!-- LE FONDATEUR -->
         <div class="footer-colonne">
 
-            <h3>LE FONDATEUR</h3>
+            <h3 id="footer-fondateur">LE FONDATEUR</h3>
 
-            <a
-                href="https://www.facebook.com/share/1CaZS4HeXD/?mibextid=wwXIfr"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
+            <a href="https://www.facebook.com/share/1CaZS4HeXD/?mibextid=wwXIfr"
+               target="_blank" rel="noopener noreferrer">
                 Facebook
             </a>
 
-            <a
-                href="https://www.instagram.com/hadjaziii_r?bqrl=ZDVja2c2NDd1enNn&utm_source=qr"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
+            <a href="https://www.instagram.com/hadjaziii_r?bqrl=ZDVja2c2NDd1enNn&utm_source=qr"
+               target="_blank" rel="noopener noreferrer">
                 Instagram
             </a>
 
-            <a
-                href="https://wa.me/213553752241?s=p"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
+            <a href="https://wa.me/213553752241?s=p"
+               target="_blank" rel="noopener noreferrer">
                 WhatsApp
             </a>
 
@@ -274,9 +282,13 @@
     <!-- BAS DU FOOTER -->
     <div class="footer-bas">
 
-        <p>© 2026 GHETTODZ — Tous droits réservés.</p>
+        <p id="footer-copyright">
+            © 2026 GHETTODZ — Tous droits réservés.
+        </p>
 
-        <p>YOUR STYLE, YOUR IDENTITY</p>
+        <p class="footer-slogan">
+            YOUR STYLE, YOUR IDENTITY
+        </p>
 
     </div>
 
@@ -284,1119 +296,1498 @@
 
 
 
-</body>
-</html>
-
-
-
-<!-- ===================================== -->
-<!-- CONNEXION EMAILJS -->
-<!-- ===================================== -->
-
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
-
-
+            
 <script>
+(function () {
+    "use strict";
 
-// =====================================
-// IDENTIFIANTS EMAILJS GHETTODZ
-// =====================================
+    // =========================================
+    // CONFIGURATION GHETTODZ
+    // =========================================
 
-const EMAILJS_SERVICE_ID = "service_invy1yk";
-const EMAILJS_TEMPLATE_ID = "template_9gyt7wq";
-const EMAILJS_PUBLIC_KEY = "QiQwhwxL5kMMW4qll";
+    const CLE_PANIER = "panierGHETTODZ";
+    const CLE_LANGUE = "langueGHETTODZ";
+    const FRAIS_LIVRAISON = 500;
 
-const WHATSAPP_NUMBER = "213553752241";
+    const EMAILJS_SERVICE_ID = "service_invy1yk";
+    const EMAILJS_TEMPLATE_ID = "template_9gyt7wq";
+    const EMAILJS_PUBLIC_KEY = "QiQwhwxL5kMMW4qll";
 
-// INITIALISATION EMAILJS
-if (typeof emailjs !== "undefined") {
+    const WHATSAPP_NUMBER = "213553752241";
+    const API = "https://syscli.github.io/algeria/api/v1";
 
-    emailjs.init({
-        publicKey: EMAILJS_PUBLIC_KEY
-    });
+    // =========================================
+    // TRADUCTIONS
+    // =========================================
 
-} else {
+    const traductions = {
+        fr: {
+            "🔥 Bienvenue chez GHETTODZ": "🔥 Bienvenue chez GHETTODZ",
+            "🚚 Livraison disponible dans les 69 wilayas": "🚚 Livraison disponible dans les 69 wilayas",
+            "🛍️ Découvrez nos nouvelles collections": "🛍️ Découvrez nos nouvelles collections",
+            "✨ YOUR STYLE, YOUR IDENTITY": "✨ YOUR STYLE, YOUR IDENTITY",
+            "YOUR STYLE, YOUR IDENTITY": "YOUR STYLE, YOUR IDENTITY",
 
-    console.error("La bibliothèque EmailJS n'est pas chargée.");
+            "Découvrez votre style avec GHETTODZ. Des collections sélectionnées pour affirmer votre identité.":
+                "Découvrez votre style avec GHETTODZ. Des collections sélectionnées pour affirmer votre identité.",
 
-}
+            "Mon panier": "Mon panier",
+            "🛒 Mon panier": "🛒 Mon panier",
+            "Accueil": "Accueil",
+            "Homme": "Homme",
+            "Femme": "Femme",
+            "Nouveautés": "Nouveautés",
+            "Promotions": "Promotions",
 
+            "MON PANIER": "MON PANIER",
+            "Votre panier est vide.": "Votre panier est vide.",
+            "Chargement du panier...": "Chargement du panier...",
+            "RÉCAPITULATIF DE COMMANDE": "RÉCAPITULATIF DE COMMANDE",
+            "Livraison :": "Livraison :",
+            "TOTAL À PAYER :": "TOTAL À PAYER :",
+            "PASSER LA COMMANDE": "PASSER LA COMMANDE",
+            "SUPPRIMER": "SUPPRIMER",
 
-// =====================================
-// RÉCUPÉRER LE PANIER
-// =====================================
+            "INFORMATIONS DE LIVRAISON": "INFORMATIONS DE LIVRAISON",
+            "Nom et prénom": "Nom et prénom",
+            "Numéro de téléphone": "Numéro de téléphone",
+            "Adresse complète *": "Adresse complète *",
+            "Votre adresse complète : quartier, rue, numéro...":
+                "Votre adresse complète : quartier, rue, numéro...",
+            "CONFIRMER MA COMMANDE": "CONFIRMER MA COMMANDE",
 
-const contenuPanier =
-    document.getElementById("contenu-panier");
+            "Choisir votre wilaya": "Choisir votre wilaya",
+            "Choisir votre commune": "Choisir votre commune",
+            "Choisir d'abord votre wilaya": "Choisir d'abord votre wilaya",
+            "Chargement des wilayas...": "Chargement des wilayas...",
+            "Erreur de chargement des wilayas": "Erreur de chargement des wilayas",
+            "Communes indisponibles": "Communes indisponibles",
 
-let panier = [];
+            "Mode de livraison *": "Mode de livraison *",
+            "-- Choisir la livraison --": "-- Choisir la livraison --",
+            "Livraison à domicile": "Livraison à domicile",
+            "Livraison au bureau": "Livraison au bureau",
+            "Société de livraison": "Société de livraison",
+            "Notre partenaire de livraison": "Notre partenaire de livraison",
+            "Transporteur :": "Transporteur :",
+            "Le bureau de livraison sera déterminé": "Le bureau de livraison sera déterminé",
+            "par GHETTODZ.": "par GHETTODZ.",
 
-try {
+            "Livraison à domicile ou au bureau": "Livraison à domicile ou au bureau",
+            "Livraison à domicile ou au bureau 📦": "Livraison à domicile ou au bureau 📦",
+            "Livraison à domicile ou au 📦 bureau": "Livraison à domicile ou au 📦 bureau",
+            "Livraison à domicile ou au": "Livraison à domicile ou au",
+            "bureau": "bureau",
 
-    panier = JSON.parse(
-        localStorage.getItem("panierGHETTODZ")
-    ) || [];
+            "LE FONDATEUR": "LE FONDATEUR",
+            "SERVICE CLIENT": "SERVICE CLIENT",
+            "LIENS RAPIDES": "LIENS RAPIDES",
+            "Collection Homme": "Collection Homme",
+            "Collection Femme": "Collection Femme",
+            "Découvrez votre style avec GHETTODZ.": "Découvrez votre style avec GHETTODZ.",
+            "Des collections sélectionnées pour affirmer": "Des collections sélectionnées pour affirmer",
+            "votre identité.": "votre identité.",
+            "Tous droits réservés.": "Tous droits réservés.",
 
-    if (!Array.isArray(panier)) {
-        panier = [];
+            "Originale": "Originale",
+            "Original": "Original",
+            "Couleur originale": "Couleur originale",
+            "Non applicable": "Non applicable",
+            "Non précisée": "Non précisée",
+            "Produit": "Produit",
+            "Noir": "Noir",
+            "Blanc": "Blanc",
+            "Beige": "Beige",
+            "Marron": "Marron",
+            "Gris": "Gris",
+            "Bleu": "Bleu",
+            "Rouge": "Rouge",
+            "Vert": "Vert",
+
+            "ENVOI DE LA COMMANDE...": "ENVOI DE LA COMMANDE...",
+            "Choisir la langue": "Choisir la langue",
+            "Couleur :": "Couleur :",
+            "Taille :": "Taille :",
+            "Prix unitaire :": "Prix unitaire :",
+            "Sous-total :": "Sous-total :",
+            "SOUS-TOTAL :": "SOUS-TOTAL :",
+            "Quantité:": "Quantité:"
+        },
+
+        en: {
+            "🔥 Bienvenue chez GHETTODZ": "🔥 Welcome to GHETTODZ",
+            "🚚 Livraison disponible dans les 69 wilayas": "🚚 Delivery available in all 69 wilayas",
+            "🛍️ Découvrez nos nouvelles collections": "🛍️ Discover our new collections",
+            "✨ YOUR STYLE, YOUR IDENTITY": "✨ YOUR STYLE, YOUR IDENTITY",
+            "YOUR STYLE, YOUR IDENTITY": "YOUR STYLE, YOUR IDENTITY",
+
+            "Découvrez votre style avec GHETTODZ. Des collections sélectionnées pour affirmer votre identité.":
+                "Discover your style with GHETTODZ. Carefully selected collections to express your identity.",
+
+            "Mon panier": "My cart",
+            "🛒 Mon panier": "🛒 My cart",
+            "Accueil": "Home",
+            "Homme": "Men",
+            "Femme": "Women",
+            "Nouveautés": "New arrivals",
+            "Promotions": "Sales",
+
+            "MON PANIER": "MY CART",
+            "Votre panier est vide.": "Your cart is empty.",
+            "Chargement du panier...": "Loading cart...",
+            "RÉCAPITULATIF DE COMMANDE": "ORDER SUMMARY",
+            "Livraison :": "Delivery:",
+            "TOTAL À PAYER :": "TOTAL TO PAY:",
+            "PASSER LA COMMANDE": "CHECKOUT",
+            "SUPPRIMER": "REMOVE",
+
+            "INFORMATIONS DE LIVRAISON": "DELIVERY INFORMATION",
+            "Nom et prénom": "Full name",
+            "Numéro de téléphone": "Phone number",
+            "Adresse complète *": "Full address *",
+            "Votre adresse complète : quartier, rue, numéro...":
+                "Your full address: area, street, house number...",
+            "CONFIRMER MA COMMANDE": "CONFIRM MY ORDER",
+
+            "Choisir votre wilaya": "Choose your wilaya",
+            "Choisir votre commune": "Choose your municipality",
+            "Choisir d'abord votre wilaya": "Choose your wilaya first",
+            "Chargement des wilayas...": "Loading wilayas...",
+            "Erreur de chargement des wilayas": "Error loading wilayas",
+            "Communes indisponibles": "Municipalities unavailable",
+
+            "Mode de livraison *": "Delivery method *",
+            "-- Choisir la livraison --": "-- Choose delivery --",
+            "Livraison à domicile": "Home delivery",
+            "Livraison au bureau": "Office delivery",
+            "Société de livraison": "Delivery company",
+            "Notre partenaire de livraison": "Our delivery partner",
+            "Transporteur :": "Carrier:",
+            "Le bureau de livraison sera déterminé": "The delivery office will be selected",
+            "par GHETTODZ.": "by GHETTODZ.",
+
+            "Livraison à domicile ou au bureau": "Home delivery or office delivery",
+            "Livraison à domicile ou au bureau 📦": "Home delivery or office delivery 📦",
+            "Livraison à domicile ou au 📦 bureau": "Home delivery or office delivery 📦",
+            "Livraison à domicile ou au": "Home delivery or at the",
+            "bureau": "office",
+
+            "LE FONDATEUR": "THE FOUNDER",
+            "SERVICE CLIENT": "CUSTOMER SERVICE",
+            "LIENS RAPIDES": "QUICK LINKS",
+            "Collection Homme": "Men's collection",
+            "Collection Femme": "Women's collection",
+            "Découvrez votre style avec GHETTODZ.": "Discover your style with GHETTODZ.",
+            "Des collections sélectionnées pour affirmer": "Collections selected to express",
+            "votre identité.": "your identity.",
+            "Tous droits réservés.": "All rights reserved.",
+
+            "Originale": "Original",
+            "Original": "Original",
+            "Couleur originale": "Original color",
+            "Non applicable": "Not applicable",
+            "Non précisée": "Not specified",
+            "Produit": "Product",
+            "Noir": "Black",
+            "Blanc": "White",
+            "Beige": "Beige",
+            "Marron": "Brown",
+            "Gris": "Grey",
+            "Bleu": "Blue",
+            "Rouge": "Red",
+            "Vert": "Green",
+
+            "ENVOI DE LA COMMANDE...": "SENDING YOUR ORDER...",
+            "Choisir la langue": "Choose language",
+            "Couleur :": "Color:",
+            "Taille :": "Size:",
+            "Prix unitaire :": "Unit price:",
+            "Sous-total :": "Subtotal:",
+            "SOUS-TOTAL :": "SUBTOTAL:",
+            "Quantité:": "Quantity:"
+        },
+
+        ar: {
+            "🔥 Bienvenue chez GHETTODZ": "🔥 مرحباً بكم في GHETTODZ",
+            "🚚 Livraison disponible dans les 69 wilayas": "🚚 التوصيل متوفر إلى 69 ولاية",
+            "🛍️ Découvrez nos nouvelles collections": "🛍️ اكتشفوا مجموعاتنا الجديدة",
+            "✨ YOUR STYLE, YOUR IDENTITY": "✨ أسلوبك، هويتك",
+
+            // Le slogan sous le logo reste en anglais.
+            "YOUR STYLE, YOUR IDENTITY": "YOUR STYLE, YOUR IDENTITY",
+
+            "Découvrez votre style avec GHETTODZ. Des collections sélectionnées pour affirmer votre identité.":
+                "اكتشف أسلوبك مع GHETTODZ. مجموعات مختارة بعناية لتُعبّر عن هويتك.",
+
+            "Mon panier": "سلتي",
+            "🛒 Mon panier": "🛒 سلتي",
+            "Accueil": "الرئيسية",
+            "Homme": "رجال",
+            "Femme": "نساء",
+            "Nouveautés": "جديدنا",
+            "Promotions": "التخفيضات",
+
+            "MON PANIER": "سلتي",
+            "Votre panier est vide.": "سلتك فارغة.",
+            "Chargement du panier...": "جاري تحميل السلة...",
+            "RÉCAPITULATIF DE COMMANDE": "ملخص الطلب",
+            "Livraison :": "التوصيل:",
+            "TOTAL À PAYER :": "المبلغ الإجمالي:",
+            "PASSER LA COMMANDE": "إتمام الطلب",
+            "SUPPRIMER": "حذف",
+
+            "INFORMATIONS DE LIVRAISON": "معلومات التوصيل",
+            "Nom et prénom": "الاسم واللقب",
+            "Numéro de téléphone": "رقم الهاتف",
+            "Adresse complète *": "العنوان الكامل *",
+            "Votre adresse complète : quartier, rue, numéro...":
+                "عنوانك الكامل: الحي، الشارع، رقم المنزل...",
+            "CONFIRMER MA COMMANDE": "تأكيد طلبي",
+
+            "Choisir votre wilaya": "اختر ولايتك",
+            "Choisir votre commune": "اختر بلديتك",
+            "Choisir d'abord votre wilaya": "اختر الولاية أولاً",
+            "Chargement des wilayas...": "جاري تحميل الولايات...",
+            "Erreur de chargement des wilayas": "خطأ في تحميل الولايات",
+            "Communes indisponibles": "البلديات غير متاحة",
+
+            "Mode de livraison *": "طريقة التوصيل *",
+            "-- Choisir la livraison --": "-- اختر طريقة التوصيل --",
+            "Livraison à domicile": "التوصيل إلى المنزل",
+            "Livraison au bureau": "التوصيل إلى المكتب",
+            "Société de livraison": "شركة التوصيل",
+            "Notre partenaire de livraison": "شريكنا في التوصيل",
+            "Transporteur :": "شركة النقل:",
+            "Le bureau de livraison sera déterminé": "سيتم تحديد مكتب التوصيل",
+            "par GHETTODZ.": "من طرف GHETTODZ.",
+
+            "Livraison à domicile ou au bureau": "التوصيل إلى المنزل أو إلى المكتب",
+            "Livraison à domicile ou au bureau 📦": "التوصيل إلى المنزل أو إلى المكتب 📦",
+            "Livraison à domicile ou au 📦 bureau": "التوصيل إلى المنزل أو إلى المكتب 📦",
+            "Livraison à domicile ou au": "التوصيل إلى المنزل أو إلى",
+            "bureau": "المكتب",
+
+            "LE FONDATEUR": "المؤسس",
+            "SERVICE CLIENT": "خدمة العملاء",
+            "LIENS RAPIDES": "روابط سريعة",
+            "Collection Homme": "مجموعة الرجال",
+            "Collection Femme": "مجموعة النساء",
+            "Découvrez votre style avec GHETTODZ.": "اكتشف أسلوبك مع GHETTODZ.",
+            "Des collections sélectionnées pour affirmer": "مجموعات مختارة للتعبير عن",
+            "votre identité.": "هويتك.",
+            "Tous droits réservés.": "جميع الحقوق محفوظة.",
+
+            "Originale": "أصلية",
+            "Original": "أصلي",
+            "Couleur originale": "اللون الأصلي",
+            "Non applicable": "غير قابل للتطبيق",
+            "Non précisée": "غير محدد",
+            "Produit": "منتج",
+            "Noir": "أسود",
+            "Blanc": "أبيض",
+            "Beige": "بيج",
+            "Marron": "بني",
+            "Gris": "رمادي",
+            "Bleu": "أزرق",
+            "Rouge": "أحمر",
+            "Vert": "أخضر",
+
+            "ENVOI DE LA COMMANDE...": "جارٍ إرسال الطلب...",
+            "Choisir la langue": "اختر اللغة",
+            "Couleur :": "اللون:",
+            "Taille :": "المقاس:",
+            "Prix unitaire :": "السعر للوحدة:",
+            "Sous-total :": "المجموع الفرعي:",
+            "SOUS-TOTAL :": "المجموع الفرعي:",
+            "Quantité:": "الكمية:"
+        }
+    };
+
+    // =========================================
+    // TRADUCTION DES NOMS DE PRODUITS
+    // =========================================
+
+    const motsProduits = {
+        "T-shirt": { en: "T-shirt", ar: "قميص" },
+        "Homme": { en: "Men", ar: "رجالي" },
+        "Femme": { en: "Women", ar: "نسائي" },
+        "Hoodie": { en: "Hoodie", ar: "سترة بقبعة" },
+        "Cargo": { en: "Cargo pants", ar: "سروال كارغو" },
+        "Pantalon": { en: "Trousers", ar: "سروال" },
+        "Robe": { en: "Dress", ar: "فستان" },
+        "Veste": { en: "Jacket", ar: "سترة" },
+        "Ensemble": { en: "Outfit", ar: "طقم" },
+        "Sneakers": { en: "Sneakers", ar: "حذاء رياضي" },
+        "Noir": { en: "Black", ar: "أسود" },
+        "Blanc": { en: "White", ar: "أبيض" },
+        "Beige": { en: "Beige", ar: "بيج" },
+        "Marron": { en: "Brown", ar: "بني" },
+        "Originale": { en: "Original", ar: "أصلية" },
+        "Original": { en: "Original", ar: "أصلي" },
+        "Premium": { en: "Premium", ar: "فاخر" },
+        "Basic": { en: "Basic", ar: "أساسي" },
+        "Urban": { en: "Urban", ar: "أوربان" },
+        "Street": { en: "Street", ar: "ستريت" },
+        "Classic": { en: "Classic", ar: "كلاسيكي" },
+        "Sport": { en: "Sport", ar: "رياضي" }
+    };
+
+    let langueActuelle = localStorage.getItem(CLE_LANGUE) || "fr";
+
+    if (!traductions[langueActuelle]) {
+        langueActuelle = "fr";
     }
 
-} catch (erreur) {
+    const textesOriginaux = new WeakMap();
+    const attributsOriginaux = new WeakMap();
 
-    panier = [];
+    // =========================================
+    // OUTILS DE TRADUCTION
+    // =========================================
 
-    console.error("Erreur de récupération du panier :", erreur);
+    function t(texte) {
+        if (texte === null || texte === undefined) return "";
 
-}
+        const original = String(texte);
+        const propre = original.trim();
 
+        if (!propre) return original;
 
-// =====================================
-// SAUVEGARDER LE PANIER
-// =====================================
+        const debut = original.match(/^\s*/)[0];
+        const fin = original.match(/\s*$/)[0];
 
-function sauvegarderEtAfficher() {
-
-    localStorage.setItem(
-        "panierGHETTODZ",
-        JSON.stringify(panier)
-    );
-
-    afficherPanier();
-
-}
-
-
-// =====================================
-// AFFICHER LE PANIER
-// =====================================
-
-function afficherPanier() {
-
-    if (!contenuPanier) {
-        console.error("Élément contenu-panier introuvable.");
-        return;
-    }
-
-    contenuPanier.innerHTML = "";
-
-    let total = 0;
-
-    // PANIER VIDE
-    if (panier.length === 0) {
-
-        contenuPanier.textContent = "Votre panier est vide.";
-
-        const formulaire =
-            document.getElementById("formulaire-commande");
-
-        if (formulaire) {
-            formulaire.style.display = "none";
+        // Ne jamais traduire le slogan situé sous le logo.
+        if (propre === "YOUR STYLE, YOUR IDENTITY") {
+            return original;
         }
 
-        return;
+        // Traduction exacte.
+        if (traductions[langueActuelle][propre] !== undefined) {
+            return debut + traductions[langueActuelle][propre] + fin;
+        }
+
+        // Traduction des phrases lorsqu'elles sont intégrées
+        // dans un texte plus long.
+        const expressions = {
+            "Livraison à domicile ou au bureau": {
+                fr: "Livraison à domicile ou au bureau",
+                en: "Home delivery or office delivery",
+                ar: "التوصيل إلى المنزل أو إلى المكتب"
+            },
+            "Livraison à domicile ou au": {
+                fr: "Livraison à domicile ou au",
+                en: "Home delivery or at the",
+                ar: "التوصيل إلى المنزل أو إلى"
+            },
+            "Des collections sélectionnées pour affirmer votre identité": {
+                fr: "Des collections sélectionnées pour affirmer votre identité",
+                en: "Collections selected to express your identity",
+                ar: "مجموعات مختارة للتعبير عن هويتك"
+            },
+            "Découvrez votre style avec GHETTODZ": {
+                fr: "Découvrez votre style avec GHETTODZ",
+                en: "Discover your style with GHETTODZ",
+                ar: "اكتشف أسلوبك مع GHETTODZ"
+            }
+        };
+
+        let resultat = propre;
+
+        Object.keys(expressions)
+            .sort((a, b) => b.length - a.length)
+            .forEach(function (expression) {
+                const traduction = expressions[expression][langueActuelle];
+
+                resultat = resultat.replace(
+                    new RegExp(
+                        expression.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+                        "gi"
+                    ),
+                    traduction
+                );
+            });
+
+        if (resultat !== propre) {
+            return debut + resultat + fin;
+        }
+
+        // Traduction des intitulés suivis d'une valeur.
+        const prefixes = {
+            "Couleur :": {
+                fr: "Couleur :",
+                en: "Color:",
+                ar: "اللون:"
+            },
+            "Taille :": {
+                fr: "Taille :",
+                en: "Size:",
+                ar: "المقاس:"
+            },
+            "Prix unitaire :": {
+                fr: "Prix unitaire :",
+                en: "Unit price:",
+                ar: "السعر للوحدة:"
+            },
+            "Sous-total :": {
+                fr: "Sous-total :",
+                en: "Subtotal:",
+                ar: "المجموع الفرعي:"
+            },
+            "SOUS-TOTAL :": {
+                fr: "SOUS-TOTAL :",
+                en: "SUBTOTAL:",
+                ar: "المجموع الفرعي:"
+            }
+        };
+
+        for (const [prefixe, valeurs] of Object.entries(prefixes)) {
+            if (propre.startsWith(prefixe)) {
+                const reste = propre.substring(prefixe.length).trim();
+
+                return debut +
+                    valeurs[langueActuelle] +
+                    (reste ? " " + t(reste) : "") +
+                    fin;
+            }
+        }
+
+        return original;
     }
 
+    function traduireNomProduit(nom) {
+        if (!nom) return t("Produit");
 
-    // AFFICHER CHAQUE PRODUIT
-    panier.forEach(function(produit, index) {
+        let resultat = String(nom);
 
-        produit.quantite = Math.max(
-            1,
-            Number(produit.quantite) || 1
-        );
+        if (langueActuelle === "fr") return resultat;
 
-        const article = document.createElement("div");
-        article.className = "article-panier";
+        Object.keys(motsProduits)
+            .sort((a, b) => b.length - a.length)
+            .forEach(function (mot) {
+                const traduction = motsProduits[mot][langueActuelle];
 
+                const expression = new RegExp(
+                    "\\b" + mot.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b",
+                    "gi"
+                );
 
-        // PHOTO
-        const image = document.createElement("img");
+                resultat = resultat.replace(expression, traduction);
+            });
 
-        image.src = produit.image || "";
-        image.alt = produit.nom || "Produit GHETTODZ";
+        return resultat;
+    }
 
+    function traduireValeur(valeur) {
+        if (!valeur) return t("Non précisée");
+        return t(String(valeur));
+    }
 
-        // DÉTAILS
-        const details = document.createElement("div");
+    function traiterNoeud(noeud) {
+        if (!noeud || noeud.nodeType !== Node.TEXT_NODE) return;
 
-        const nom = document.createElement("h3");
-        nom.textContent = produit.nom || "Produit";
+        const parent = noeud.parentElement;
 
-        const couleur = document.createElement("p");
-
-        couleur.textContent =
-            "Couleur : " +
-            (produit.couleur || "Non précisée");
-
-        const taille = document.createElement("p");
-
-        taille.textContent =
-            "Taille : " +
-            (produit.taille || "Non précisée");
-
-        const prix = document.createElement("p");
-
-        const prixUnitaire = Number(produit.prix) || 0;
-
-        prix.textContent =
-            "Prix unitaire : " +
-            prixUnitaire.toLocaleString("fr-FR") +
-            " DA";
-
-
-        // =====================================
-        // QUANTITÉS
-        // =====================================
-
-        const quantiteZone = document.createElement("div");
-
-        quantiteZone.className = "quantite-zone";
-
-
-        // BOUTON MOINS
-        const boutonMoins = document.createElement("button");
-
-        boutonMoins.type = "button";
-        boutonMoins.textContent = "−";
-
-        boutonMoins.addEventListener("click", function() {
-
-            if (produit.quantite > 1) {
-
-                produit.quantite--;
-
-                sauvegarderEtAfficher();
-
-            }
-
-        });
-
-
-        // QUANTITÉ
-        const quantite = document.createElement("span");
-
-        quantite.textContent = produit.quantite;
-
-
-        // BOUTON PLUS
-        const boutonPlus = document.createElement("button");
-
-        boutonPlus.type = "button";
-        boutonPlus.textContent = "+";
-
-        boutonPlus.addEventListener("click", function() {
-
-            produit.quantite++;
-
-            sauvegarderEtAfficher();
-
-        });
-
-
-        quantiteZone.append(
-            boutonMoins,
-            quantite,
-            boutonPlus
-        );
-
-
-        // =====================================
-        // SOUS-TOTAL DU PRODUIT
-        // =====================================
-
-        const sousTotalProduit = document.createElement("p");
-
-        const montantProduit =
-            prixUnitaire * produit.quantite;
-
-        sousTotalProduit.textContent =
-            "Sous-total : " +
-            montantProduit.toLocaleString("fr-FR") +
-            " DA";
-
-        total += montantProduit;
-
-
-        // =====================================
-        // SUPPRIMER LE PRODUIT
-        // =====================================
-
-        const boutonSupprimer =
-            document.createElement("button");
-
-        boutonSupprimer.type = "button";
-        boutonSupprimer.textContent = "SUPPRIMER";
-        boutonSupprimer.className = "supprimer-produit";
-
-        boutonSupprimer.addEventListener("click", function() {
-
-            panier.splice(index, 1);
-
-            sauvegarderEtAfficher();
-
-        });
-
-
-        // =====================================
-        // ASSEMBLER LA CARTE
-        // =====================================
-
-        details.append(
-            nom,
-            couleur,
-            taille,
-            prix,
-            quantiteZone,
-            sousTotalProduit
-        );
-
-        article.append(
-            image,
-            details,
-            boutonSupprimer
-        );
-
-        contenuPanier.appendChild(article);
-
-    });
-
-
-    // =====================================
-    // SOUS-TOTAL GÉNÉRAL
-    // =====================================
-
-    const totalElement = document.createElement("h3");
-
-    totalElement.textContent =
-        "SOUS-TOTAL : " +
-        total.toLocaleString("fr-FR") +
-        " DA";
-
-    contenuPanier.appendChild(totalElement);
-
-
-    // =====================================
-    // RÉCAPITULATIF
-    // =====================================
-
-    const livraison = 500;
-
-    const totalCommande = total + livraison;
-
-    const recap = document.createElement("div");
-
-    recap.className = "recap-commande";
-
-    recap.innerHTML = `
-
-        <h3>RÉCAPITULATIF DE COMMANDE</h3>
-
-        <p>
-            Sous-total :
-            <span>${total.toLocaleString("fr-FR")} DA</span>
-        </p>
-
-        <p>
-            Livraison :
-            <span>${livraison.toLocaleString("fr-FR")} DA</span>
-        </p>
-
-        <div class="recap-total">
-
-            <strong>TOTAL À PAYER :</strong>
-
-            <span>${totalCommande.toLocaleString("fr-FR")} DA</span>
-
-        </div>
-
-    `;
-
-    contenuPanier.appendChild(recap);
-
-
-    // =====================================
-    // BOUTON PASSER LA COMMANDE
-    // =====================================
-
-    const boutonCommande =
-        document.createElement("button");
-
-    boutonCommande.type = "button";
-
-    boutonCommande.textContent =
-        "PASSER LA COMMANDE";
-
-    boutonCommande.id =
-        "bouton-passer-commande";
-
-    boutonCommande.addEventListener("click", function() {
-
-        const formulaire =
-            document.getElementById("formulaire-commande");
-
-        if (!formulaire) {
-            console.error("Formulaire de commande introuvable.");
+        if (!parent || parent.closest("script, style, noscript, option")) {
             return;
         }
 
-        formulaire.style.display = "block";
+        if (!textesOriginaux.has(noeud)) {
+            textesOriginaux.set(noeud, noeud.nodeValue);
+        }
 
-        formulaire.scrollIntoView({
-            behavior: "smooth"
-        });
-
-    });
-
-    contenuPanier.appendChild(boutonCommande);
-
-}
-
-
-// =====================================
-// LANCER LE PANIER
-// =====================================
-
-afficherPanier();
-
-
-// =====================================
-// WILAYAS ET COMMUNES D'ALGÉRIE
-// =====================================
-
-async function chargerWilayasCommunes() {
-
-    const selectWilaya =
-        document.getElementById("wilaya-client");
-
-    const selectCommune =
-        document.getElementById("commune-client");
-
-    if (!selectWilaya || !selectCommune) {
-
-        console.error("Champs wilaya ou commune introuvables.");
-
-        return;
-
+        noeud.nodeValue = t(textesOriginaux.get(noeud));
     }
 
-    const API = "https://syscli.github.io/algeria/api/v1";
+    function traiterAttribut(element) {
+        if (!(element instanceof HTMLElement)) return;
 
-    try {
+        ["placeholder", "aria-label", "title"].forEach(function (nom) {
+            if (!element.hasAttribute(nom)) return;
 
-        // CHARGER LES DONNÉES
-        const [repWilayas, repCommunes] = await Promise.all([
-
-            fetch(API + "/wilayas.json"),
-
-            fetch(API + "/communes.json")
-
-        ]);
-
-        if (!repWilayas.ok || !repCommunes.ok) {
-
-            throw new Error("Erreur de téléchargement.");
-
-        }
-
-        const wilayas = await repWilayas.json();
-
-        const communes = await repCommunes.json();
-
-        if (!Array.isArray(wilayas) || !Array.isArray(communes)) {
-
-            throw new Error("Format des données incorrect.");
-
-        }
-
-
-        // =====================================
-        // AFFICHER LES WILAYAS
-        // =====================================
-
-        selectWilaya.innerHTML =
-            '<option value="">Choisir votre wilaya</option>';
-
-        wilayas.sort(function(a, b) {
-
-            return Number(a.code) - Number(b.code);
-
-        });
-
-        wilayas.forEach(function(wilaya) {
-
-            const code = String(
-                wilaya.code ?? wilaya.id
-            ).padStart(2, "0");
-
-            const nom =
-                wilaya.nameFr ??
-                wilaya.name_fr ??
-                wilaya.name ??
-                "";
-
-            if (!nom) {
-                return;
+            if (!attributsOriginaux.has(element)) {
+                attributsOriginaux.set(element, {});
             }
 
-            const option = document.createElement("option");
+            const valeurs = attributsOriginaux.get(element);
 
-            option.value = code;
-
-            option.textContent = code + " - " + nom;
-
-            selectWilaya.appendChild(option);
-
-        });
-
-
-        // =====================================
-        // CHOISIR UNE WILAYA
-        // =====================================
-
-        selectWilaya.addEventListener("change", function() {
-
-            const codeWilaya = this.value;
-
-            selectCommune.innerHTML =
-                '<option value="">Choisir votre commune</option>';
-
-            selectCommune.disabled = true;
-
-            if (!codeWilaya) {
-                return;
+            if (!(nom in valeurs)) {
+                valeurs[nom] = element.getAttribute(nom);
             }
 
+            element.setAttribute(nom, t(valeurs[nom]));
+        });
+    }
 
-            // FILTRER LES COMMUNES
-            const communesWilaya = communes.filter(function(commune) {
+    function traduireOptions() {
+        document.querySelectorAll("option").forEach(function (option) {
+            if (!option.hasAttribute("data-texte-original")) {
+                option.setAttribute(
+                    "data-texte-original",
+                    option.textContent
+                );
+            }
 
-                const codeCommune =
-                    commune.wilayaCode ??
-                    commune.wilaya_code;
+            const original = option.getAttribute("data-texte-original");
+            option.textContent = t(original);
+        });
+    }
 
-                return String(codeCommune).padStart(2, "0")
-                    === codeWilaya;
+    function traduirePage() {
+        const parcours = document.createTreeWalker(
+            document.body,
+            NodeFilter.SHOW_TEXT
+        );
 
+        let noeud;
+
+        while ((noeud = parcours.nextNode())) {
+            traiterNoeud(noeud);
+        }
+
+        document.querySelectorAll("*").forEach(traiterAttribut);
+
+        traduireOptions();
+
+        document.documentElement.lang = langueActuelle;
+        document.documentElement.dir =
+            langueActuelle === "ar" ? "rtl" : "ltr";
+
+        document.body.classList.toggle(
+            "langue-arabe",
+            langueActuelle === "ar"
+        );
+
+        const selecteur = document.getElementById("choix-langue");
+
+        if (selecteur) {
+            selecteur.value = langueActuelle;
+        }
+    }
+
+    // =========================================
+    // PUBLICITÉ ANIMÉE
+    // =========================================
+
+    function installerPublicite() {
+        let annonce = document.querySelector(".annonce");
+
+        if (!annonce) {
+            annonce = document.createElement("div");
+            annonce.className = "annonce";
+
+            annonce.innerHTML = `
+                <div class="annonce-texte">
+                    <span>🔥 Bienvenue chez GHETTODZ</span>
+                    <span>🚚 Livraison disponible dans les 69 wilayas</span>
+                    <span>🛍️ Découvrez nos nouvelles collections</span>
+                    <span>✨ YOUR STYLE, YOUR IDENTITY</span>
+                    <span>0553 75 22 41</span>
+                </div>
+            `;
+
+            const header = document.querySelector("header");
+
+            if (header) {
+                header.parentNode.insertBefore(annonce, header);
+            } else {
+                document.body.prepend(annonce);
+            }
+        }
+
+        const texte = annonce.querySelector(".annonce-texte");
+
+        if (texte && !texte.dataset.animationGHETTODZ) {
+            texte.dataset.animationGHETTODZ = "oui";
+
+            Array.from(texte.children).forEach(function (element) {
+                const copie = element.cloneNode(true);
+                copie.setAttribute("aria-hidden", "true");
+                texte.appendChild(copie);
             });
+        }
 
+        if (!document.getElementById("style-annonce-ghettodz")) {
+            const style = document.createElement("style");
+            style.id = "style-annonce-ghettodz";
 
-            // TRIER LES COMMUNES
-            communesWilaya.sort(function(a, b) {
-
-                const nomA =
-                    a.nameFr ?? a.name_fr ?? a.name ?? "";
-
-                const nomB =
-                    b.nameFr ?? b.name_fr ?? b.name ?? "";
-
-                return nomA.localeCompare(nomB, "fr");
-
-            });
-
-
-            // AFFICHER LES COMMUNES
-            communesWilaya.forEach(function(commune) {
-
-                const nom =
-                    commune.nameFr ??
-                    commune.name_fr ??
-                    commune.name ??
-                    "";
-
-                if (!nom) {
-                    return;
+            style.textContent = `
+                .annonce {
+                    width: 100%;
+                    overflow: hidden;
+                    background: #080808;
+                    color: #d4af37;
+                    border-bottom: 1px solid rgba(212,175,55,.4);
+                    padding: 10px 0;
+                    white-space: nowrap;
+                    position: relative;
+                    z-index: 30;
                 }
 
-                const option = document.createElement("option");
+                .annonce-texte {
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: flex-start !important;
+                    gap: 45px;
+                    width: max-content;
+                    min-width: 200%;
+                    animation: defilementGHETTODZ 28s linear infinite;
+                }
 
-                option.value = nom;
+                .annonce-texte span {
+                    flex: 0 0 auto;
+                    color: #d4af37;
+                    font-weight: 600;
+                    font-size: 13px;
+                }
 
-                option.textContent = nom;
+                .annonce:hover .annonce-texte {
+                    animation-play-state: paused;
+                }
 
-                selectCommune.appendChild(option);
+                @keyframes defilementGHETTODZ {
+                    from { transform: translateX(0); }
+                    to { transform: translateX(-50%); }
+                }
 
-            });
+                .langue-arabe .annonce-texte {
+                    animation-direction: reverse;
+                }
 
-            selectCommune.disabled = false;
+                .langue-arabe .article-panier,
+                .langue-arabe .recap-commande,
+                .langue-arabe .formulaire-commande {
+                    direction: rtl;
+                    text-align: right;
+                }
 
-            console.log(
-                communesWilaya.length +
-                " communes chargées pour la wilaya " +
-                codeWilaya
+                .langue-arabe input,
+                .langue-arabe textarea,
+                .langue-arabe select {
+                    direction: rtl;
+                    text-align: right;
+                }
+
+                .langue-arabe footer {
+                    direction: rtl;
+                }
+
+                @media(max-width:600px) {
+                    .annonce {
+                        padding: 8px 0;
+                    }
+
+                    .annonce-texte {
+                        gap: 25px;
+                    }
+
+                    .annonce-texte span {
+                        font-size: 11px;
+                    }
+                }
+            `;
+
+            document.head.appendChild(style);
+        }
+    }
+
+    // =========================================
+    // SÉLECTEUR DE LANGUE
+    // =========================================
+
+    function installerSelecteurLangue() {
+        const selecteur = document.getElementById("choix-langue");
+
+        if (!selecteur) {
+            console.warn("Sélecteur de langue introuvable.");
+            return;
+        }
+
+        selecteur.value = langueActuelle;
+
+        if (selecteur.dataset.ecouteurGHETTODZ === "oui") return;
+
+        selecteur.dataset.ecouteurGHETTODZ = "oui";
+
+        selecteur.addEventListener("change", function () {
+            if (!traductions[this.value]) return;
+
+            langueActuelle = this.value;
+
+            localStorage.setItem(CLE_LANGUE, langueActuelle);
+
+            traduirePage();
+            afficherPanier();
+            actualiserOptionsLocalisation();
+            actualiserModeLivraison();
+        });
+    }
+
+    // =========================================
+    // CHARGEMENT DU PANIER
+    // =========================================
+
+    const contenuPanier = document.getElementById("contenu-panier");
+    const formulaireCommande = document.getElementById("formulaire-commande");
+    const formulaireClient = document.getElementById("formulaire-client");
+
+    let panier = [];
+
+    try {
+        panier = JSON.parse(localStorage.getItem(CLE_PANIER)) || [];
+
+        if (!Array.isArray(panier)) {
+            panier = [];
+        }
+    } catch (erreur) {
+        console.error("Erreur panier :", erreur);
+        panier = [];
+    }
+
+    function montant(nombre) {
+        return Number(nombre || 0).toLocaleString(
+            langueActuelle === "ar"
+                ? "ar-DZ"
+                : langueActuelle === "en"
+                    ? "en-US"
+                    : "fr-FR"
+        );
+    }
+
+    function actualiserCompteurPanier() {
+        const compteur = document.getElementById("compteur-panier");
+
+        if (!compteur) return;
+
+        compteur.textContent = panier.reduce(function (somme, produit) {
+            return somme + Math.max(1, Number(produit.quantite) || 1);
+        }, 0);
+    }
+
+    function sauvegarderEtAfficher() {
+        localStorage.setItem(CLE_PANIER, JSON.stringify(panier));
+        afficherPanier();
+    }
+
+    function creerElement(texte, balise) {
+        const element = document.createElement(balise || "p");
+        element.textContent = texte;
+        return element;
+    }
+
+    // =========================================
+    // AFFICHAGE DU PANIER
+    // =========================================
+
+    function afficherPanier() {
+        if (!contenuPanier) return;
+
+        contenuPanier.innerHTML = "";
+
+        if (panier.length === 0) {
+            contenuPanier.textContent = t("Votre panier est vide.");
+
+            if (formulaireCommande) {
+                formulaireCommande.style.display = "none";
+            }
+
+            actualiserCompteurPanier();
+            return;
+        }
+
+        if (formulaireCommande) {
+            formulaireCommande.style.display = "none";
+        }
+
+        let sousTotalGeneral = 0;
+
+        panier.forEach(function (produit, index) {
+            produit.quantite = Math.max(1, Number(produit.quantite) || 1);
+
+            const prix = Number(produit.prix) || 0;
+            const sousTotal = prix * produit.quantite;
+
+            sousTotalGeneral += sousTotal;
+
+            const article = document.createElement("div");
+            article.className = "article-panier";
+
+            const image = document.createElement("img");
+            image.src = produit.image || "";
+            image.alt = traduireNomProduit(produit.nom || "Produit");
+
+            const details = document.createElement("div");
+
+            const nom = creerElement(
+                traduireNomProduit(produit.nom || "Produit"),
+                "h3"
             );
 
+            const couleur = creerElement(
+                t("Couleur :") + " " + traduireValeur(produit.couleur)
+            );
+
+            const taille = creerElement(
+                t("Taille :") + " " + (produit.taille || t("Non applicable"))
+            );
+
+            const prixElement = creerElement(
+                t("Prix unitaire :") + " " + montant(prix) + " DA"
+            );
+
+            const zoneQuantite = document.createElement("div");
+            zoneQuantite.className = "quantite-zone";
+
+            const moins = creerElement("−", "button");
+            moins.type = "button";
+
+            moins.addEventListener("click", function () {
+                if (produit.quantite > 1) {
+                    produit.quantite--;
+                    sauvegarderEtAfficher();
+                }
+            });
+
+            const quantite = creerElement(String(produit.quantite), "span");
+
+            const plus = creerElement("+", "button");
+            plus.type = "button";
+
+            plus.addEventListener("click", function () {
+                produit.quantite++;
+                sauvegarderEtAfficher();
+            });
+
+            zoneQuantite.append(moins, quantite, plus);
+
+            const sousTotalElement = creerElement(
+                t("Sous-total :") + " " + montant(sousTotal) + " DA"
+            );
+
+            const supprimer = creerElement(t("SUPPRIMER"), "button");
+            supprimer.type = "button";
+            supprimer.className = "supprimer-produit";
+
+            supprimer.addEventListener("click", function () {
+                panier.splice(index, 1);
+                sauvegarderEtAfficher();
+            });
+
+            details.append(
+                nom,
+                couleur,
+                taille,
+                prixElement,
+                zoneQuantite,
+                sousTotalElement
+            );
+
+            article.append(image, details, supprimer);
+            contenuPanier.appendChild(article);
         });
 
+        const totalElement = creerElement(
+            t("SOUS-TOTAL :") + " " + montant(sousTotalGeneral) + " DA",
+            "h3"
+        );
 
-        console.log("Nombre de wilayas :", wilayas.length);
+        contenuPanier.appendChild(totalElement);
 
-        console.log("Nombre de communes :", communes.length);
+        const recap = document.createElement("div");
+        recap.className = "recap-commande";
 
-    } catch (erreur) {
+        recap.appendChild(
+            creerElement(t("RÉCAPITULATIF DE COMMANDE"), "h3")
+        );
 
-        console.error("Erreur de chargement :", erreur);
+        const ligneSousTotal = creerElement(
+            t("Sous-total :") + " " + montant(sousTotalGeneral) + " DA"
+        );
 
-        selectWilaya.innerHTML =
-            '<option value="">Erreur de chargement des wilayas</option>';
+        const ligneLivraison = creerElement(
+            t("Livraison :") + " " + montant(FRAIS_LIVRAISON) + " DA"
+        );
 
-        selectCommune.innerHTML =
-            '<option value="">Communes indisponibles</option>';
+        const total = sousTotalGeneral + FRAIS_LIVRAISON;
 
+        const ligneTotal = document.createElement("div");
+        ligneTotal.className = "recap-total";
+
+        ligneTotal.append(
+            creerElement(t("TOTAL À PAYER :"), "strong"),
+            creerElement(montant(total) + " DA", "span")
+        );
+
+        recap.append(ligneSousTotal, ligneLivraison, ligneTotal);
+        contenuPanier.appendChild(recap);
+
+        const boutonCommande = creerElement(
+            t("PASSER LA COMMANDE"),
+            "button"
+        );
+
+        boutonCommande.type = "button";
+        boutonCommande.id = "bouton-passer-commande";
+
+        boutonCommande.addEventListener("click", function () {
+            if (!formulaireCommande) return;
+
+            formulaireCommande.style.display = "block";
+
+            formulaireCommande.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
+
+        contenuPanier.appendChild(boutonCommande);
+
+        actualiserCompteurPanier();
     }
 
-}
+    // =========================================
+    // MODE DE LIVRAISON
+    // =========================================
 
+    function actualiserModeLivraison() {
+        const mode = document.getElementById("mode-livraison");
+        const zoneAdresse = document.getElementById("zone-adresse");
+        const informationBureau = document.getElementById("information-bureau");
+        const adresse = document.getElementById("adresse-client");
 
-// CHARGER LES WILAYAS
-chargerWilayasCommunes();
+        if (!mode) return;
 
+        const domicile = mode.value === "À domicile";
+        const bureau = mode.value === "Au bureau";
 
-// =====================================
-// MODE DE LIVRAISON
-// =====================================
+        if (zoneAdresse) {
+            zoneAdresse.style.display = domicile ? "block" : "none";
+        }
 
-const selectModeLivraison =
-    document.getElementById("mode-livraison");
+        if (informationBureau) {
+            informationBureau.style.display = bureau ? "block" : "none";
+        }
 
-const zoneAdresse =
-    document.getElementById("zone-adresse");
+        if (adresse) {
+            adresse.required = domicile;
 
-const informationBureau =
-    document.getElementById("information-bureau");
-
-const adresseClient =
-    document.getElementById("adresse-client");
-
-
-function actualiserModeLivraison() {
-
-    if (
-        !selectModeLivraison ||
-        !zoneAdresse ||
-        !adresseClient ||
-        !informationBureau
-    ) {
-        return;
+            if (!domicile) {
+                adresse.value = "";
+            }
+        }
     }
 
-    if (selectModeLivraison.value === "Au bureau") {
+    function installerModeLivraison() {
+        const mode = document.getElementById("mode-livraison");
 
-        informationBureau.style.display = "block";
+        if (!mode || mode.dataset.ecouteurGHETTODZ === "oui") return;
 
-        zoneAdresse.style.display = "none";
+        mode.dataset.ecouteurGHETTODZ = "oui";
 
-        adresseClient.required = false;
+        mode.addEventListener("change", actualiserModeLivraison);
 
-        adresseClient.value = "";
+        actualiserModeLivraison();
+    }
 
-    } else if (selectModeLivraison.value === "À domicile") {
+    // =========================================
+    // WILAYAS ET COMMUNES
+    // =========================================
 
-        informationBureau.style.display = "none";
+    let listeWilayas = [];
+    let listeCommunes = [];
 
-        zoneAdresse.style.display = "block";
+    function codeNormalise(valeur) {
+        if (valeur === undefined || valeur === null) return "";
 
-        adresseClient.required = true;
+        const texte = String(valeur).trim();
 
+        return texte ? texte.padStart(2, "0") : "";
+    }
+
+    function nomFrancais(element) {
+        return element.nameFr ||
+            element.name_fr ||
+            element.name ||
+            "";
+    }
+
+    function nomLocalise(element) {
+        if (!element) return "";
+
+        if (langueActuelle === "ar") {
+            return element.nameAr ||
+                element.name_ar ||
+                element.nameArabe ||
+                element.name_arabic ||
+                element.ar_name ||
+                nomFrancais(element);
+        }
+
+        if (langueActuelle === "en") {
+            return element.nameEn ||
+                element.name_en ||
+                element.en_name ||
+                nomFrancais(element);
+        }
+
+        return nomFrancais(element);
+    }
+
+    function creerOption(valeur, texteOriginal, texteAffiche) {
+        const option = document.createElement("option");
+
+        option.value = valeur;
+        option.setAttribute("data-texte-original", texteOriginal);
+        option.textContent = texteAffiche;
+
+        return option;
+    }
+
+    function actualiserOptionsLocalisation() {
+        const selectWilaya = document.getElementById("wilaya-client");
+        const selectCommune = document.getElementById("commune-client");
+
+        if (!selectWilaya || !selectCommune || !listeWilayas.length) return;
+
+        const ancienneWilaya = selectWilaya.value;
+        const ancienneCommune = selectCommune.value;
+
+        selectWilaya.innerHTML = "";
+
+        selectWilaya.appendChild(
+            creerOption("", "Choisir votre wilaya", t("Choisir votre wilaya"))
+        );
+
+        listeWilayas.forEach(function (wilaya) {
+            const code = codeNormalise(wilaya.code ?? wilaya.id);
+            const nomFr = nomFrancais(wilaya);
+            const nomAffiche = nomLocalise(wilaya);
+
+            if (!code || !nomFr || !nomAffiche) return;
+
+            const option = creerOption(
+                code,
+                code + " - " + nomFr,
+                code + " - " + nomAffiche
+            );
+
+            selectWilaya.appendChild(option);
+        });
+
+        selectWilaya.value = ancienneWilaya;
+
+        if (selectWilaya.value) {
+            remplirCommunes(selectWilaya.value, ancienneCommune);
+        } else {
+            selectCommune.innerHTML = "";
+
+            selectCommune.appendChild(
+                creerOption(
+                    "",
+                    "Choisir votre commune",
+                    t("Choisir votre commune")
+                )
+            );
+
+            selectCommune.disabled = true;
+        }
+    }
+
+    function remplirCommunes(codeWilaya, ancienneCommune) {
+        const selectCommune = document.getElementById("commune-client");
+
+        if (!selectCommune) return;
+
+        selectCommune.innerHTML = "";
+
+        selectCommune.appendChild(
+            creerOption(
+                "",
+                "Choisir votre commune",
+                t("Choisir votre commune")
+            )
+        );
+
+        const communes = listeCommunes.filter(function (commune) {
+            const code =
+                commune.wilayaCode ??
+                commune.wilaya_code ??
+                commune.wilaya_id ??
+                commune.wilayaId ??
+                commune.wilaya;
+
+            return codeNormalise(code) === codeNormalise(codeWilaya);
+        });
+
+        communes.sort(function (a, b) {
+            return nomLocalise(a).localeCompare(nomLocalise(b));
+        });
+
+        communes.forEach(function (commune) {
+            const nomAffiche = nomLocalise(commune);
+            const nomStable = nomFrancais(commune);
+
+            if (!nomAffiche || !nomStable) return;
+
+            selectCommune.appendChild(
+                creerOption(nomStable, nomStable, nomAffiche)
+            );
+        });
+
+        selectCommune.disabled = false;
+
+        if (ancienneCommune) {
+            selectCommune.value = ancienneCommune;
+        }
+    }
+
+    async function chargerWilayas() {
+        const selectWilaya = document.getElementById("wilaya-client");
+        const selectCommune = document.getElementById("commune-client");
+
+        if (!selectWilaya || !selectCommune) return;
+
+        selectWilaya.innerHTML = "";
+
+        selectWilaya.appendChild(
+            creerOption(
+                "",
+                "Chargement des wilayas...",
+                t("Chargement des wilayas...")
+            )
+        );
+
+        selectCommune.innerHTML = "";
+
+        selectCommune.appendChild(
+            creerOption(
+                "",
+                "Choisir d'abord votre wilaya",
+                t("Choisir d'abord votre wilaya")
+            )
+        );
+
+        selectCommune.disabled = true;
+
+        try {
+            const reponses = await Promise.all([
+                fetch(API + "/wilayas.json"),
+                fetch(API + "/communes.json")
+            ]);
+
+            if (!reponses[0].ok || !reponses[1].ok) {
+                throw new Error("Erreur API");
+            }
+
+            const wilayas = await reponses[0].json();
+            const communes = await reponses[1].json();
+
+            if (!Array.isArray(wilayas) || !Array.isArray(communes)) {
+                throw new Error("Format API incorrect");
+            }
+
+            listeWilayas = wilayas;
+            listeCommunes = communes;
+
+            listeWilayas.sort(function (a, b) {
+                return Number(a.code ?? a.id) - Number(b.code ?? b.id);
+            });
+
+            actualiserOptionsLocalisation();
+
+            if (selectWilaya.dataset.ecouteurGHETTODZ !== "oui") {
+                selectWilaya.dataset.ecouteurGHETTODZ = "oui";
+
+                selectWilaya.addEventListener("change", function () {
+                    remplirCommunes(this.value, "");
+                });
+            }
+
+        } catch (erreur) {
+            console.error("Erreur de chargement des wilayas :", erreur);
+
+            selectWilaya.innerHTML = "";
+            selectCommune.innerHTML = "";
+
+            selectWilaya.appendChild(
+                creerOption(
+                    "",
+                    "Erreur de chargement des wilayas",
+                    t("Erreur de chargement des wilayas")
+                )
+            );
+
+            selectCommune.appendChild(
+                creerOption(
+                    "",
+                    "Communes indisponibles",
+                    t("Communes indisponibles")
+                )
+            );
+        }
+    }
+
+    // =========================================
+    // EMAILJS
+    // =========================================
+
+    if (typeof emailjs !== "undefined") {
+        emailjs.init({
+            publicKey: EMAILJS_PUBLIC_KEY
+        });
     } else {
-
-        informationBureau.style.display = "none";
-
-        zoneAdresse.style.display = "none";
-
-        adresseClient.required = false;
-
-        adresseClient.value = "";
-
+        console.error(
+            "EmailJS n'est pas chargé. Vérifie sa balise script dans le HTML."
+        );
     }
 
-}
+    // =========================================
+    // MESSAGES SELON LA LANGUE
+    // =========================================
 
+    const messages = {
+        fr: {
+            vide: "Votre panier est vide.",
+            champs: "Veuillez remplir toutes les informations obligatoires.",
+            telephone: "Le numéro doit contenir exactement 10 chiffres.",
+            succes: "Votre commande a été envoyée par email ! WhatsApp va s'ouvrir avec le récapitulatif. Appuyez sur ENVOYER dans WhatsApp.",
+            erreur: "L'envoi par email a échoué. Votre récapitulatif WhatsApp est prêt. Appuyez sur ENVOYER."
+        },
 
-if (selectModeLivraison) {
+        en: {
+            vide: "Your cart is empty.",
+            champs: "Please complete all required information.",
+            telephone: "The phone number must contain exactly 10 digits.",
+            succes: "Your order has been sent by email! WhatsApp will open with your order summary. Press SEND in WhatsApp.",
+            erreur: "Email sending failed. Your WhatsApp order summary is ready. Press SEND."
+        },
 
-    selectModeLivraison.addEventListener(
-        "change",
-        actualiserModeLivraison
-    );
+        ar: {
+            vide: "سلتك فارغة.",
+            champs: "يرجى ملء جميع المعلومات المطلوبة.",
+            telephone: "يجب أن يتكون رقم الهاتف من 10 أرقام بالضبط.",
+            succes: "تم إرسال طلبك عبر البريد الإلكتروني! سيتم فتح واتساب مع ملخص الطلب. اضغط على إرسال في واتساب.",
+            erreur: "تعذر إرسال البريد الإلكتروني. ملخص طلبك جاهز على واتساب. اضغط على إرسال."
+        }
+    };
 
-    actualiserModeLivraison();
+    // =========================================
+    // ENVOI DE LA COMMANDE
+    // =========================================
 
-}
-
-
-// =====================================
-// FORMULAIRE DE COMMANDE
-// =====================================
-
-const formulaireClient =
-    document.getElementById("formulaire-client");
-
-if (!formulaireClient) {
-
-    console.error("Formulaire client introuvable.");
-
-} else {
-
-    formulaireClient.addEventListener(
-        "submit",
-        async function(e) {
-
+    if (formulaireClient) {
+        formulaireClient.addEventListener("submit", async function (e) {
             e.preventDefault();
 
-
-            // =====================================
-            // VÉRIFIER LE PANIER
-            // =====================================
-
-            if (panier.length === 0) {
-
-                alert("Votre panier est vide.");
-
+            if (!panier.length) {
+                alert(messages[langueActuelle].vide);
                 return;
-
             }
 
+            const nom = document.getElementById("nom-client");
+            const telephone = document.getElementById("telephone-client");
+            const wilaya = document.getElementById("wilaya-client");
+            const commune = document.getElementById("commune-client");
+            const mode = document.getElementById("mode-livraison");
+            const adresse = document.getElementById("adresse-client");
 
-            // =====================================
-            // INFORMATIONS DU CLIENT
-            // =====================================
-
-            const nomClient =
-                document.getElementById("nom-client").value.trim();
-
-            const telephone =
-                document.getElementById("telephone-client").value.trim();
-
-
-            // TÉLÉPHONE : EXACTEMENT 10 CHIFFRES
-            if (!/^\d{10}$/.test(telephone)) {
-
-                alert(
-                    "Le numéro de téléphone doit contenir exactement 10 chiffres."
-                );
-
-                document.getElementById("telephone-client").focus();
-
+            if (!nom || !telephone || !wilaya || !commune || !mode || !adresse) {
+                console.error("Un champ du formulaire est introuvable.");
                 return;
-
             }
 
-
-            // =====================================
-            // WILAYA
-            // =====================================
-
-            const selectWilaya =
-                document.getElementById("wilaya-client");
-
-            const wilaya =
-                selectWilaya.options[selectWilaya.selectedIndex].text;
-
-
-            // =====================================
-            // COMMUNE
-            // =====================================
-
-            const commune =
-                document.getElementById("commune-client").value;
-
-
-            // =====================================
-            // MODE DE LIVRAISON
-            // =====================================
-
-            const modeLivraison =
-                document.getElementById("mode-livraison").value;
-
-
-            // =====================================
-            // ADRESSE
-            // =====================================
-
-            const adresse =
-                document.getElementById("adresse-client").value.trim();
-
-
-            // =====================================
-            // VÉRIFIER LES INFORMATIONS
-            // =====================================
+            const modeChoisi = mode.value;
+            const adresseNecessaire = modeChoisi === "À domicile";
 
             if (
-                !nomClient ||
-                !selectWilaya.value ||
-                !commune ||
-                !modeLivraison
+                !nom.value.trim() ||
+                !telephone.value.trim() ||
+                !wilaya.value ||
+                !commune.value ||
+                !modeChoisi ||
+                (adresseNecessaire && !adresse.value.trim())
             ) {
-
-                alert(
-                    "Veuillez remplir toutes les informations obligatoires."
-                );
-
+                alert(messages[langueActuelle].champs);
                 return;
-
             }
 
-
-            // =====================================
-            // VÉRIFIER LA LIVRAISON À DOMICILE
-            // =====================================
-
-            if (
-                modeLivraison === "À domicile" &&
-                !adresse
-            ) {
-
-                alert(
-                    "Veuillez saisir votre adresse de livraison."
-                );
-
-                document.getElementById("adresse-client").focus();
-
+            if (!/^[0-9]{10}$/.test(telephone.value.trim())) {
+                alert(messages[langueActuelle].telephone);
                 return;
-
             }
 
+            const nomClient = nom.value.trim();
+            const telephoneClient = telephone.value.trim();
 
-            // Le bureau est déterminé par GHETTODZ.
-            // Aucun champ bureau-client n'est nécessaire.
+            const wilayaTexte =
+                wilaya.options[wilaya.selectedIndex].text;
 
+            const communeTexte =
+                commune.options[commune.selectedIndex].text;
 
-            // =====================================
-            // DÉTAILS DES PRODUITS
-            // =====================================
+            const adresseTexte = adresseNecessaire
+                ? adresse.value.trim()
+                : (
+                    langueActuelle === "ar"
+                        ? "التوصيل إلى المكتب"
+                        : langueActuelle === "en"
+                            ? "Office delivery"
+                            : "Livraison au bureau"
+                );
 
             let sousTotal = 0;
 
-            const lignesCommande = panier.map(function(produit, index) {
+            const lignesCommande = panier.map(function (produit, index) {
+                const quantite = Math.max(1, Number(produit.quantite) || 1);
+                const prix = Number(produit.prix) || 0;
+                const totalProduit = quantite * prix;
 
-                const quantite =
-                    Number(produit.quantite) || 1;
-
-                const prix =
-                    Number(produit.prix) || 0;
-
-                const montant =
-                    quantite * prix;
-
-                sousTotal += montant;
+                sousTotal += totalProduit;
 
                 return (
-
-                    (index + 1) + ". " + produit.nom +
-
-                    " | Couleur : " +
-                    (produit.couleur || "Non précisée") +
-
-                    " | Taille : " +
-                    (produit.taille || "Non précisée") +
-
-                    " | Quantité : " +
-                    quantite +
-
-                    " | Prix : " +
-                    prix.toLocaleString("fr-FR") +
-                    " DA" +
-
-                    " | Sous-total : " +
-                    montant.toLocaleString("fr-FR") +
-                    " DA"
-
+                    (index + 1) + ". " +
+                    traduireNomProduit(produit.nom || "Produit") +
+                    " | " + t("Couleur :") + " " +
+                    traduireValeur(produit.couleur) +
+                    " | " + t("Taille :") + " " +
+                    (produit.taille || t("Non applicable")) +
+                    " | " + t("Quantité:") + " " + quantite +
+                    " | " + t("Prix unitaire :") + " " +
+                    montant(prix) + " DA" +
+                    " | " + t("Sous-total :") + " " +
+                    montant(totalProduit) + " DA"
                 );
-
             }).join("\n");
 
+            const total = sousTotal + FRAIS_LIVRAISON;
 
-            // =====================================
-            // CALCUL DU TOTAL
-            // =====================================
-
-            const livraison = 500;
-
-            const total = sousTotal + livraison;
-
-
-            // =====================================
-            // VARIABLES EMAILJS
-            // =====================================
+            const modeTraduit = modeChoisi === "À domicile"
+                ? (
+                    langueActuelle === "ar"
+                        ? "التوصيل إلى المنزل"
+                        : langueActuelle === "en"
+                            ? "Home delivery"
+                            : "Livraison à domicile"
+                )
+                : (
+                    langueActuelle === "ar"
+                        ? "التوصيل إلى المكتب"
+                        : langueActuelle === "en"
+                            ? "Office delivery"
+                            : "Livraison au bureau"
+                );
 
             const templateParams = {
-
                 nom_client: nomClient,
-
-                telephone: telephone,
-
-                wilaya: wilaya,
-
-                commune: commune,
-
-                adresse: modeLivraison === "À domicile"
-                    ? adresse
-                    : "Non applicable",
-
-                mode_livraison: modeLivraison,
-
-                bureau_livraison: modeLivraison === "Au bureau"
-                    ? "Bureau déterminé par GHETTODZ"
-                    : "Non applicable",
-
+                telephone: telephoneClient,
+                wilaya: wilayaTexte,
+                commune: communeTexte,
+                adresse: adresseTexte,
+                mode_livraison: modeTraduit,
+                transporteur: "Yalidine Express",
                 commande: lignesCommande,
-
-                // Le modèle EmailJS ajoute déjà "DA".
-                livraison: livraison.toLocaleString("fr-FR"),
-
-                total: total.toLocaleString("fr-FR")
-
+                livraison: montant(FRAIS_LIVRAISON) + " DA",
+                total: montant(total) + " DA"
             };
 
-
-            // =====================================
-            // MESSAGE WHATSAPP
-            // =====================================
-
             const messageWhatsApp =
-
-                "🛍️ *NOUVELLE COMMANDE GHETTODZ*\n\n" +
-
-                "*Client :* " +
-                nomClient + "\n" +
-
-                "*Téléphone :* " +
-                telephone + "\n" +
-
-                "*Wilaya :* " +
-                wilaya + "\n" +
-
-                "*Commune :* " +
-                commune + "\n" +
-
-                "*Mode de livraison :* " +
-                modeLivraison + "\n" +
-
-                (
-                    modeLivraison === "Au bureau"
-
-                    ? "*Transporteur :* Yalidine Express\n" +
-                      "*Bureau de livraison :* Déterminé par GHETTODZ\n"
-
-                    : "*Adresse :* " + adresse + "\n"
-
-                ) +
-
-                "\n" +
-
+                "🛍️ *GHETTODZ - NOUVELLE COMMANDE*\n\n" +
+                "*Client:* " + nomClient + "\n" +
+                "*Téléphone:* " + telephoneClient + "\n" +
+                "*Wilaya:* " + wilayaTexte + "\n" +
+                "*Commune:* " + communeTexte + "\n" +
+                "*Mode de livraison:* " + modeTraduit + "\n" +
+                "*Transporteur:* Yalidine Express\n" +
+                "*Adresse:* " + adresseTexte + "\n\n" +
                 "*DÉTAILS DE LA COMMANDE*\n" +
-
                 lignesCommande + "\n\n" +
-
-                "*Sous-total :* " +
-
-                sousTotal.toLocaleString("fr-FR") +
-                " DA\n" +
-
-                "*Livraison :* " +
-
-                livraison.toLocaleString("fr-FR") +
-                " DA\n" +
-
-                "*TOTAL À PAYER :* " +
-
-                total.toLocaleString("fr-FR") +
-                " DA";
-
-
-            // =====================================
-            // PRÉPARER WHATSAPP
-            // =====================================
+                "*Sous-total:* " + montant(sousTotal) + " DA\n" +
+                "*Livraison:* " + montant(FRAIS_LIVRAISON) + " DA\n" +
+                "*TOTAL:* " + montant(total) + " DA";
 
             const urlWhatsApp =
+                "https://wa.me/" + WHATSAPP_NUMBER +
+                "?text=" + encodeURIComponent(messageWhatsApp);
 
-                "https://wa.me/" +
+            const fenetreWhatsApp = window.open("about:blank", "_blank");
 
-                WHATSAPP_NUMBER +
+            const bouton = this.querySelector('button[type="submit"]');
+            const ancienTexte = bouton ? bouton.textContent : "";
 
-                "?text=" +
-
-                encodeURIComponent(messageWhatsApp);
-
-
-            // =====================================
-            // BOUTON DE CONFIRMATION
-            // =====================================
-
-            const boutonEnvoyer =
-                this.querySelector('button[type="submit"]');
-
-            if (!boutonEnvoyer) {
-
-                alert("Bouton de confirmation introuvable.");
-
-                return;
-
+            if (bouton) {
+                bouton.disabled = true;
+                bouton.textContent = t("ENVOI DE LA COMMANDE...");
             }
-
-            const texteBouton =
-                boutonEnvoyer.textContent;
-
-            boutonEnvoyer.disabled = true;
-
-            boutonEnvoyer.textContent =
-                "ENVOI DE LA COMMANDE...";
-
-
-            // OUVRIR WHATSAPP PENDANT L'ACTION DU CLIENT
-            const fenetreWhatsApp =
-                window.open("about:blank", "_blank");
-
-
-            // =====================================
-            // ENVOI EMAILJS
-            // =====================================
 
             try {
-
                 if (typeof emailjs === "undefined") {
-
-                    throw new Error(
-                        "La bibliothèque EmailJS n'est pas chargée."
-                    );
-
+                    throw new Error("EmailJS indisponible");
                 }
 
-
-                // ENVOYER L'EMAIL
                 await emailjs.send(
-
                     EMAILJS_SERVICE_ID,
-
                     EMAILJS_TEMPLATE_ID,
-
                     templateParams
-
                 );
 
-
-                // =====================================
-                // OUVRIR WHATSAPP
-                // =====================================
-
                 if (fenetreWhatsApp) {
-
                     fenetreWhatsApp.location.href = urlWhatsApp;
-
                 } else {
-
                     window.location.href = urlWhatsApp;
-
                 }
 
-
-                // =====================================
-                // VIDER LE PANIER APRÈS SUCCÈS EMAIL
-                // =====================================
+                alert(messages[langueActuelle].succes);
 
                 panier = [];
-
-                localStorage.removeItem("panierGHETTODZ");
+                localStorage.removeItem(CLE_PANIER);
 
                 afficherPanier();
-
-
-                // =====================================
-                // RÉINITIALISER LE FORMULAIRE
-                // =====================================
-
                 this.reset();
-
-                if (informationBureau) {
-
-                    informationBureau.style.display = "none";
-
-                }
-
-                if (zoneAdresse) {
-
-                    zoneAdresse.style.display = "none";
-
-                }
-
-                if (adresseClient) {
-
-                    adresseClient.required = false;
-
-                    adresseClient.value = "";
-
-                }
-
-                if (selectModeLivraison) {
-
-                    selectModeLivraison.value = "";
-
-                }
-
-
-                // =====================================
-                // CONFIRMATION
-                // =====================================
-
-                alert(
-
-                    "Votre commande a été envoyée par email !\n\n" +
-
-                    "WhatsApp va s'ouvrir avec votre commande.\n" +
-
-                    "Appuyez sur ENVOYER dans WhatsApp pour terminer."
-
-                );
-
+                actualiserModeLivraison();
 
             } catch (erreur) {
-
                 console.error("Erreur EmailJS :", erreur);
 
-
-                // =====================================
-                // WHATSAPP SI EMAIL ÉCHOUÉ
-                // =====================================
-
                 if (fenetreWhatsApp) {
-
                     fenetreWhatsApp.location.href = urlWhatsApp;
-
                 } else {
-
                     window.location.href = urlWhatsApp;
-
                 }
 
-
-                alert(
-
-                    "L'envoi par email a échoué.\n\n" +
-
-                    "Votre commande est préparée sur WhatsApp.\n" +
-
-                    "Appuyez sur ENVOYER pour nous la transmettre.\n\n" +
-
-                    "Votre panier est conservé."
-
-                );
-
+                alert(messages[langueActuelle].erreur);
 
             } finally {
-
-                boutonEnvoyer.disabled = false;
-
-                boutonEnvoyer.textContent = texteBouton;
-
+                if (bouton) {
+                    bouton.disabled = false;
+                    bouton.textContent = ancienTexte;
+                }
             }
+        });
+    }
 
-        }
+    // =========================================
+    // DÉMARRAGE
+    // =========================================
 
-    );
+    function demarrer() {
+        installerPublicite();
+        installerSelecteurLangue();
+        installerModeLivraison();
 
-}
+        traduirePage();
+        afficherPanier();
+        chargerWilayas();
+    }
 
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", demarrer);
+    } else {
+        demarrer();
+    }
 
-
+})();
 </script>
-    
+
+
+
+</body>
+</html>

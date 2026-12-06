@@ -931,8 +931,6 @@ html[dir="rtl"] .menu-pointure-fleche {
 
     <script>
 
-
-
 (function () {
     "use strict";
 
@@ -948,6 +946,7 @@ html[dir="rtl"] .menu-pointure-fleche {
             "🔥 Bienvenue chez GHETTODZ": "🔥 Bienvenue chez GHETTODZ",
             "🚚 Livraison disponible dans 68 wilayas": "🚚 Livraison disponible dans 68 wilayas",
             "🛍️ Découvrez nos nouvelles collections": "🛍️ Découvrez nos nouvelles collections",
+            "✨ COLLECTION HOMME": "✨ COLLECTION HOMME",
             "📞 0553 75 22 41": "📞 0553 75 22 41",
             "YOUR STYLE, YOUR IDENTITY": "YOUR STYLE, YOUR IDENTITY",
             "Rechercher": "Rechercher",
@@ -1022,6 +1021,7 @@ html[dir="rtl"] .menu-pointure-fleche {
             "🔥 Bienvenue chez GHETTODZ": "🔥 Welcome to GHETTODZ",
             "🚚 Livraison disponible dans 68 wilayas": "🚚 Delivery available in 68 provinces",
             "🛍️ Découvrez nos nouvelles collections": "🛍️ Discover our new collections",
+            "✨ COLLECTION HOMME": "✨ MEN'S COLLECTION",
             "📞 0553 75 22 41": "📞 0553 75 22 41",
             "YOUR STYLE, YOUR IDENTITY": "YOUR STYLE, YOUR IDENTITY",
             "Rechercher": "Search",
@@ -1096,6 +1096,7 @@ html[dir="rtl"] .menu-pointure-fleche {
             "🔥 Bienvenue chez GHETTODZ": "🔥 مرحباً بكم في GHETTODZ",
             "🚚 Livraison disponible dans 68 wilayas": "🚚 التوصيل متوفر إلى 68 ولاية",
             "🛍️ Découvrez nos nouvelles collections": "🛍️ اكتشفوا مجموعاتنا الجديدة",
+            "✨ COLLECTION HOMME": "✨ مجموعة الرجال",
             "📞 0553 75 22 41": "📞 0553 75 22 41",
             "YOUR STYLE, YOUR IDENTITY": "أسلوبك، هويتك",
             "Rechercher": "بحث",
@@ -1181,6 +1182,7 @@ html[dir="rtl"] .menu-pointure-fleche {
             ajoute: "ajouté au panier !",
             impossible: "Impossible d'enregistrer le panier."
         },
+
         en: {
             choisir: "Choose",
             taille: "Choose a size",
@@ -1190,6 +1192,7 @@ html[dir="rtl"] .menu-pointure-fleche {
             ajoute: "added to cart!",
             impossible: "Unable to save the cart."
         },
+
         ar: {
             choisir: "اختر",
             taille: "اختر المقاس",
@@ -1202,6 +1205,10 @@ html[dir="rtl"] .menu-pointure-fleche {
     };
 
     const textesOriginaux = new WeakMap();
+
+    // =========================================
+    // LANGUE ACTUELLE
+    // =========================================
 
     function langueActuelle() {
         try {
@@ -1216,13 +1223,12 @@ html[dir="rtl"] .menu-pointure-fleche {
         return messages[langueActuelle()][cle];
     }
 
-    // Normaliser les espaces et les retours à la ligne
     function normaliserTexte(chaine) {
         return chaine.replace(/\s+/g, " ").trim();
     }
 
     // =========================================
-    // PANIER
+    // GESTION DU PANIER
     // =========================================
 
     function recupererPanier() {
@@ -1230,7 +1236,9 @@ html[dir="rtl"] .menu-pointure-fleche {
             const donnees = JSON.parse(
                 localStorage.getItem(CLE_PANIER)
             );
+
             return Array.isArray(donnees) ? donnees : [];
+
         } catch (e) {
             return [];
         }
@@ -1242,7 +1250,9 @@ html[dir="rtl"] .menu-pointure-fleche {
                 CLE_PANIER,
                 JSON.stringify(panier)
             );
+
             return true;
+
         } catch (e) {
             alert(texte("impossible"));
             return false;
@@ -1251,6 +1261,7 @@ html[dir="rtl"] .menu-pointure-fleche {
 
     function actualiserCompteur() {
         const compteur = document.getElementById("compteur-panier");
+
         if (!compteur) return;
 
         const panier = recupererPanier();
@@ -1273,18 +1284,26 @@ html[dir="rtl"] .menu-pointure-fleche {
         const dictionnaire = traductions[langue] || traductions.fr;
 
         document.documentElement.lang = langue;
+
         document.documentElement.dir =
             langue === "ar" ? "rtl" : "ltr";
 
         const elements = document.querySelectorAll(
             "body *:not(script):not(style):not(select):not(option)"
         );
+elements.forEach(function (element) {
 
-        elements.forEach(function (element) {
-            Array.from(element.childNodes).forEach(function (noeud) {
+    // NE JAMAIS TRADUIRE LE LOGO NI SON SLOGAN
+    if (element.closest(".logo")) {
+        return;
+    }
+
+    Array.from(element.childNodes).forEach(function (noeud) {
+
                 if (noeud.nodeType !== Node.TEXT_NODE) return;
 
                 const originalTexte = noeud.textContent;
+
                 if (!originalTexte.trim()) return;
 
                 if (!textesOriginaux.has(noeud)) {
@@ -1294,14 +1313,21 @@ html[dir="rtl"] .menu-pointure-fleche {
                 const texteFrancais = textesOriginaux.get(noeud);
                 const cle = normaliserTexte(texteFrancais);
 
-                if (Object.prototype.hasOwnProperty.call(dictionnaire, cle)) {
+                if (
+                    Object.prototype.hasOwnProperty.call(
+                        dictionnaire,
+                        cle
+                    )
+                ) {
                     noeud.textContent = dictionnaire[cle];
                 }
+
             });
         });
 
-        // Traduction des options des menus
+        // Traduire les options des sélecteurs
         document.querySelectorAll("select option").forEach(function (option) {
+
             if (!option.dataset.texteFrancais) {
                 option.dataset.texteFrancais =
                     normaliserTexte(option.textContent);
@@ -1309,12 +1335,18 @@ html[dir="rtl"] .menu-pointure-fleche {
 
             const original = option.dataset.texteFrancais;
 
-            if (Object.prototype.hasOwnProperty.call(dictionnaire, original)) {
+            if (
+                Object.prototype.hasOwnProperty.call(
+                    dictionnaire,
+                    original
+                )
+            ) {
                 option.textContent = dictionnaire[original];
             }
+
         });
 
-        // Placeholder de recherche
+        // Traduire la recherche
         const recherche = document.getElementById("recherche-produit");
 
         if (recherche) {
@@ -1322,21 +1354,24 @@ html[dir="rtl"] .menu-pointure-fleche {
                 dictionnaire["Rechercher un produit..."];
         }
 
-        // Texte et accessibilité du bouton de recherche
         const boutonRecherche = document.querySelector(".recherche button");
 
         if (boutonRecherche) {
-            boutonRecherche.textContent = dictionnaire["Rechercher"];
+            boutonRecherche.textContent =
+                dictionnaire["Rechercher"];
+
             boutonRecherche.setAttribute(
                 "aria-label",
                 dictionnaire["Rechercher"]
             );
         }
 
-        // Mettre à jour les menus personnalisés
-        document.querySelectorAll(".menu-pointure").forEach(actualiserMenu);
+        // Actualiser tous les menus personnalisés
+        document.querySelectorAll(".menu-pointure").forEach(function (menu) {
+            actualiserMenu(menu);
+        });
 
-        // Sélecteur de langue
+        // Actualiser le sélecteur de langue
         const selecteur = document.getElementById("choix-langue");
 
         if (selecteur) {
@@ -1353,14 +1388,17 @@ html[dir="rtl"] .menu-pointure-fleche {
     const selecteurLangue = document.getElementById("choix-langue");
 
     if (selecteurLangue) {
+
         selecteurLangue.addEventListener("change", function () {
+
             const langue = this.value;
+
             if (!traductions[langue]) return;
 
             try {
                 localStorage.setItem(CLE_LANGUE, langue);
             } catch (e) {
-                console.error(e);
+                console.error("Erreur de sauvegarde de la langue :", e);
             }
 
             traduirePage(langue);
@@ -1368,15 +1406,17 @@ html[dir="rtl"] .menu-pointure-fleche {
             window.dispatchEvent(
                 new Event("langueGHETTODZChangee")
             );
+
         });
     }
 
     // =========================================
-    // MENUS PERSONNALISÉS
+    // TEXTES ORIGINAUX DES OPTIONS
     // =========================================
 
     function texteOriginal(option) {
         if (!option) return "";
+
         return option.dataset.texteFrancais ||
             normaliserTexte(option.textContent);
     }
@@ -1391,9 +1431,17 @@ html[dir="rtl"] .menu-pointure-fleche {
         return dictionnaire[original] || original;
     }
 
+    // =========================================
+    // ACTUALISER UN MENU PERSONNALISÉ
+    // =========================================
+
     function actualiserMenu(menu) {
+
         const select = menu.querySelector("select");
-        const texteMenu = menu.querySelector(".menu-pointure-texte");
+
+        const texteMenu = menu.querySelector(
+            ".menu-pointure-texte"
+        );
 
         if (!select || !texteMenu) return;
 
@@ -1402,20 +1450,26 @@ html[dir="rtl"] .menu-pointure-fleche {
         const optionActive = select.options[select.selectedIndex];
 
         if (!select.value) {
+
             texteMenu.textContent =
                 select.id.startsWith("taille-sneakers")
                     ? messages[langue].pointure
                     : select.id.startsWith("taille-")
                         ? messages[langue].taille
                         : messages[langue].choisir;
+
         } else if (optionActive) {
+
             texteMenu.textContent = traduireOption(
                 texteOriginal(optionActive),
                 langue
             );
         }
 
-        menu.querySelectorAll(".menu-pointure-option").forEach(function (bouton) {
+        menu.querySelectorAll(
+            ".menu-pointure-option"
+        ).forEach(function (bouton) {
+
             const option = Array.from(select.options).find(function (element) {
                 return element.value === bouton.dataset.valeur;
             });
@@ -1431,113 +1485,193 @@ html[dir="rtl"] .menu-pointure-fleche {
                 "selectionnee",
                 select.value === option.value
             );
+
         });
     }
 
+    // =========================================
+    // CRÉATION DES MENUS ANIMÉS
+    // =========================================
+
     function creerMenuAnime(select) {
+
         if (!select || select.dataset.menuAnime === "oui") {
             return null;
         }
 
+        // Conserver les textes français d'origine
         Array.from(select.options).forEach(function (option) {
+
             if (!option.dataset.texteFrancais) {
                 option.dataset.texteFrancais =
                     normaliserTexte(option.textContent);
             }
+
         });
 
         const menu = document.createElement("div");
+
         menu.className = "menu-pointure";
 
         if (select.id.startsWith("couleur-")) {
+
             menu.classList.add("menu-couleur");
+
         } else if (select.id.startsWith("taille-sneakers")) {
+
             menu.classList.add("menu-pointure-chaussure");
+
         } else {
+
             menu.classList.add("menu-taille");
         }
 
+        // Bouton principal
         const bouton = document.createElement("button");
+
         bouton.type = "button";
         bouton.className = "menu-pointure-trigger";
         bouton.setAttribute("aria-expanded", "false");
 
         const texteMenu = document.createElement("span");
+
         texteMenu.className = "menu-pointure-texte";
 
         const fleche = document.createElement("span");
+
         fleche.className = "menu-pointure-fleche";
         fleche.textContent = "⌄";
 
         bouton.append(texteMenu, fleche);
 
+        // Liste des options
         const liste = document.createElement("div");
+
         liste.className = "menu-pointure-options";
 
+        // Fermer le menu
         function fermerMenu() {
+
             menu.classList.remove("ouvert");
+
             bouton.setAttribute("aria-expanded", "false");
         }
 
+        // Ouvrir le menu
         function ouvrirMenu() {
-            document.querySelectorAll(".menu-pointure.ouvert").forEach(function (autre) {
+
+            document.querySelectorAll(
+                ".menu-pointure.ouvert"
+            ).forEach(function (autre) {
+
                 autre.classList.remove("ouvert");
 
-                const autreBouton = autre.querySelector(".menu-pointure-trigger");
+                const autreBouton = autre.querySelector(
+                    ".menu-pointure-trigger"
+                );
 
                 if (autreBouton) {
-                    autreBouton.setAttribute("aria-expanded", "false");
+                    autreBouton.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
                 }
+
             });
 
             menu.classList.add("ouvert");
+
             bouton.setAttribute("aria-expanded", "true");
         }
 
-        Array.from(select.options).forEach(function (option) {
-            if (option.value === "") return;
+        // Clic sur le bouton principal
+        bouton.addEventListener("click", function (event) {
 
-            const choix = document.createElement("button");
-            choix.type = "button";
-            choix.className = "menu-pointure-option";
-            choix.dataset.valeur = option.value;
+            event.preventDefault();
+            event.stopPropagation();
 
-            choix.addEventListener("click", function () {
-                select.value = option.value;
-
-                select.dispatchEvent(
-                    new Event("change", { bubbles: true })
-                );
-
-                actualiserMenu(menu);
-                fermerMenu();
-            });
-
-            liste.appendChild(choix);
-        });
-
-        bouton.addEventListener("click", function () {
             if (menu.classList.contains("ouvert")) {
                 fermerMenu();
             } else {
                 ouvrirMenu();
             }
+
         });
 
+        // Créer les boutons de chaque option
+        Array.from(select.options).forEach(function (option) {
+
+            // Ne pas afficher l'option vide de départ
+            if (!option.value) return;
+
+            const optionBouton = document.createElement("button");
+
+            optionBouton.type = "button";
+
+            optionBouton.className = "menu-pointure-option";
+
+            optionBouton.dataset.valeur = option.value;
+
+            optionBouton.textContent = option.dataset.texteFrancais;
+
+            if (option.disabled) {
+                optionBouton.disabled = true;
+            }
+
+            optionBouton.addEventListener("click", function (event) {
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                if (option.disabled) return;
+
+                // Mettre à jour le vrai select
+                select.value = option.value;
+
+                // Déclencher les événements de changement
+                select.dispatchEvent(
+                    new Event("change", { bubbles: true })
+                );
+
+                // Actualiser le menu
+                actualiserMenu(menu);
+
+                // Fermer le menu
+                fermerMenu();
+
+            });
+
+            liste.appendChild(optionBouton);
+
+        });
+
+        // Empêcher les clics dans le menu de le fermer
+        menu.addEventListener("click", function (event) {
+            event.stopPropagation();
+        });
+
+        // Insérer le menu autour du select original
         select.parentNode.insertBefore(menu, select);
+
         menu.append(bouton, liste, select);
 
         select.classList.add("menu-pointure-select-cache");
+
         select.dataset.menuAnime = "oui";
 
+        // Permettre aussi l'ouverture avec le label
         const label = document.querySelector(
             'label[for="' + select.id + '"]'
         );
 
         if (label) {
+
             label.addEventListener("click", function (event) {
+
                 event.preventDefault();
+
                 ouvrirMenu();
+
             });
         }
 
@@ -1554,8 +1688,11 @@ html[dir="rtl"] .menu-pointure-fleche {
     // =========================================
 
     function configurerProduit(config) {
+
         const bouton = document.getElementById(config.bouton);
+
         const selectTaille = document.getElementById(config.taille);
+
         const message = document.getElementById(config.message);
 
         const selectCouleur = config.couleur
@@ -1568,15 +1705,22 @@ html[dir="rtl"] .menu-pointure-fleche {
 
         if (!bouton || !selectTaille) return;
 
+        // Créer le menu de couleur
         if (selectCouleur) {
             creerMenuAnime(selectCouleur);
         }
 
+        // Créer le menu de taille ou pointure
         const menuTaille = creerMenuAnime(selectTaille);
 
-        // Changement de photo selon la couleur
+        // =====================================
+        // CHANGEMENT DE PHOTO SELON LA COULEUR
+        // =====================================
+
         if (selectCouleur && photo && config.images) {
+
             function changerPhoto() {
+
                 const image = config.images[selectCouleur.value];
 
                 if (image) {
@@ -1584,18 +1728,28 @@ html[dir="rtl"] .menu-pointure-fleche {
                 }
             }
 
-            selectCouleur.addEventListener("change", changerPhoto);
+            selectCouleur.addEventListener(
+                "change",
+                changerPhoto
+            );
+
             changerPhoto();
         }
 
-        // Ajout au panier
+        // =====================================
+        // AJOUT AU PANIER
+        // =====================================
+
         bouton.addEventListener("click", function (event) {
+
             event.preventDefault();
 
             const taille = selectTaille.value;
 
             if (!taille) {
+
                 if (message) {
+
                     message.textContent = config.pointure
                         ? texte("erreurPointure")
                         : texte("erreurTaille");
@@ -1610,11 +1764,15 @@ html[dir="rtl"] .menu-pointure-fleche {
                 return;
             }
 
+            // Récupérer la couleur
             let couleur = "Non applicable";
 
             if (selectCouleur) {
+
                 const optionCouleur =
-                    selectCouleur.options[selectCouleur.selectedIndex];
+                    selectCouleur.options[
+                        selectCouleur.selectedIndex
+                    ];
 
                 couleur = texteOriginal(optionCouleur);
 
@@ -1623,10 +1781,15 @@ html[dir="rtl"] .menu-pointure-fleche {
                 }
             }
 
+            // Récupérer l'image
             const image = selectCouleur && config.images
-                ? (config.images[selectCouleur.value] || config.image)
+                ? (
+                    config.images[selectCouleur.value] ||
+                    config.image
+                )
                 : config.image;
 
+            // Ajouter l'article au panier
             const panier = recupererPanier();
 
             panier.push({
@@ -1642,9 +1805,14 @@ html[dir="rtl"] .menu-pointure-fleche {
 
             actualiserCompteur();
 
+            // Message de confirmation
             if (message) {
+
                 const carte = bouton.closest(".ensemble-carte");
-                const titre = carte ? carte.querySelector("h3") : null;
+
+                const titre = carte
+                    ? carte.querySelector("h3")
+                    : null;
 
                 message.textContent =
                     (titre ? titre.textContent : config.nom) +
@@ -1653,14 +1821,17 @@ html[dir="rtl"] .menu-pointure-fleche {
 
                 message.style.color = "#d4af37";
             }
+
         });
     }
 
     // =========================================
-    // LES 15 PRODUITS
+    // LES 15 PRODUITS HOMME
     // =========================================
 
     const produits = [
+
+        // 1 - ENSEMBLE URBAN
         {
             nom: "Ensemble Urban",
             prix: 6500,
@@ -1676,6 +1847,8 @@ html[dir="rtl"] .menu-pointure-fleche {
                 beige: "IMAGE/ensemble-01-beige.JPG"
             }
         },
+
+        // 2 - ENSEMBLE STREET
         {
             nom: "Ensemble Street",
             prix: 4900,
@@ -1691,6 +1864,8 @@ html[dir="rtl"] .menu-pointure-fleche {
                 blanc: "IMAGE/ensemble-02 blanc.JPG"
             }
         },
+
+        // 3 - ENSEMBLE CLASSIC
         {
             nom: "Ensemble Classic",
             prix: 7500,
@@ -1706,6 +1881,8 @@ html[dir="rtl"] .menu-pointure-fleche {
                 blanc: "IMAGE/ensemble-03-blanc.JPG"
             }
         },
+
+        // 4 - ENSEMBLE PREMIUM
         {
             nom: "Ensemble Premium",
             prix: 5500,
@@ -1721,6 +1898,8 @@ html[dir="rtl"] .menu-pointure-fleche {
                 chocolat: "IMAGE/ensemble-04-chocolat.JPG"
             }
         },
+
+        // 5 - ENSEMBLE SPORT
         {
             nom: "Ensemble Sport",
             prix: 3900,
@@ -1736,6 +1915,8 @@ html[dir="rtl"] .menu-pointure-fleche {
                 blanc: "IMAGE/ensemble-05-blanc.JPG"
             }
         },
+
+        // 6 - T-SHIRT OVERSIZE
         {
             nom: "T-shirt Oversize",
             prix: 3000,
@@ -1744,6 +1925,8 @@ html[dir="rtl"] .menu-pointure-fleche {
             message: "message-oversize",
             image: "IMAGE/tshirt-01.jpg"
         },
+
+        // 7 - T-SHIRT BASIC
         {
             nom: "T-shirt Basic",
             prix: 2500,
@@ -1758,6 +1941,8 @@ html[dir="rtl"] .menu-pointure-fleche {
                 beige: "IMAGE/tshirt-02-beige.jpg"
             }
         },
+
+        // 8 - T-SHIRT PREMIUM
         {
             nom: "T-shirt Premium",
             prix: 3500,
@@ -1766,6 +1951,8 @@ html[dir="rtl"] .menu-pointure-fleche {
             message: "message-tshirt-premium",
             image: "IMAGE/tshirt-03.jpg"
         },
+
+        // 9 - CARGO URBAN
         {
             nom: "Cargo Urban",
             prix: 3500,
@@ -1780,6 +1967,8 @@ html[dir="rtl"] .menu-pointure-fleche {
                 beige: "IMAGE/cargo-01-beige.jpg"
             }
         },
+
+        // 10 - CARGO CLASSIC
         {
             nom: "Cargo Classic",
             prix: 4000,
@@ -1794,6 +1983,8 @@ html[dir="rtl"] .menu-pointure-fleche {
                 marron: "IMAGE/cargo-02-marron.jpg"
             }
         },
+
+        // 11 - CARGO PREMIUM
         {
             nom: "Cargo Premium",
             prix: 3500,
@@ -1807,6 +1998,8 @@ html[dir="rtl"] .menu-pointure-fleche {
                 original: "IMAGE/cargo-03.jpg"
             }
         },
+
+        // 12 - HOODIE OVERSIZE
         {
             nom: "Hoodie Oversize",
             prix: 3000,
@@ -1815,6 +2008,8 @@ html[dir="rtl"] .menu-pointure-fleche {
             message: "message-hoodie-oversize",
             image: "IMAGE/hoodie-01.jpg"
         },
+
+        // 13 - HOODIE PREMIUM
         {
             nom: "Hoodie Premium",
             prix: 3500,
@@ -1823,6 +2018,8 @@ html[dir="rtl"] .menu-pointure-fleche {
             message: "message-hoodie-premium",
             image: "IMAGE/hoodie-02.jpg"
         },
+
+        // 14 - SNEAKERS URBAN
         {
             nom: "Sneakers Urban",
             prix: 6000,
@@ -1832,6 +2029,8 @@ html[dir="rtl"] .menu-pointure-fleche {
             image: "IMAGE/sneakers-01.jpg",
             pointure: true
         },
+
+        // 15 - SNEAKERS PREMIUM
         {
             nom: "Sneakers Premium",
             prix: 6500,
@@ -1841,34 +2040,55 @@ html[dir="rtl"] .menu-pointure-fleche {
             image: "IMAGE/sneakers-02.jpg",
             pointure: true
         }
+
     ];
 
     // =========================================
-    // INITIALISATION
+    // INITIALISATION DES PRODUITS
     // =========================================
 
-    produits.forEach(configurerProduit);
+    produits.forEach(function (produit) {
+        configurerProduit(produit);
+    });
 
-    // Fermer les menus en cliquant à l'extérieur
+    // =========================================
+    // FERMER LES MENUS EN CLIQUANT À L'EXTÉRIEUR
+    // =========================================
+
     document.addEventListener("click", function (event) {
+
         if (
             event.target instanceof Element &&
             !event.target.closest(".menu-pointure")
         ) {
-            document.querySelectorAll(".menu-pointure.ouvert").forEach(function (menu) {
+
+            document.querySelectorAll(
+                ".menu-pointure.ouvert"
+            ).forEach(function (menu) {
+
                 menu.classList.remove("ouvert");
 
-                const bouton = menu.querySelector(".menu-pointure-trigger");
+                const bouton = menu.querySelector(
+                    ".menu-pointure-trigger"
+                );
 
                 if (bouton) {
-                    bouton.setAttribute("aria-expanded", "false");
+                    bouton.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
                 }
+
             });
         }
     });
 
-    // Synchronisation entre les onglets
+    // =========================================
+    // SYNCHRONISATION ENTRE LES ONGLETS
+    // =========================================
+
     window.addEventListener("storage", function (event) {
+
         if (event.key === CLE_PANIER) {
             actualiserCompteur();
         }
@@ -1876,14 +2096,30 @@ html[dir="rtl"] .menu-pointure-fleche {
         if (event.key === CLE_LANGUE) {
             traduirePage(langueActuelle());
         }
+
     });
 
-    window.addEventListener("langueGHETTODZChangee", function () {
-        document.querySelectorAll(".menu-pointure").forEach(actualiserMenu);
-    });
+    window.addEventListener(
+        "langueGHETTODZChangee",
+        function () {
 
-    // Chargement initial
+            document.querySelectorAll(
+                ".menu-pointure"
+            ).forEach(function (menu) {
+
+                actualiserMenu(menu);
+
+            });
+
+        }
+    );
+
+    // =========================================
+    // CHARGEMENT INITIAL
+    // =========================================
+
     traduirePage(langueActuelle());
+
     actualiserCompteur();
 
     console.log(
@@ -1891,6 +2127,8 @@ html[dir="rtl"] .menu-pointure-fleche {
     );
 
 })();
+
+
 </script>
 
 

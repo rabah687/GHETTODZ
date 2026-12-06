@@ -1,4 +1,4 @@
- 
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -9,11 +9,45 @@
     <title>GHETTODZ | Femme</title>
 
     <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* SELECTEUR DE LANGUE */
+
+        .langue-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #choix-langue {
+            background: #111;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+        }
+
+        #choix-langue option {
+            background: #111;
+            color: #d4af37;
+        }
+
+        #choix-langue:focus {
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
+    <!-- =====================================
+         HEADER GHETTODZ
+    ====================================== -->
+
     <header>
 
         <!-- PUBLICITE DYNAMIQUE -->
@@ -30,20 +64,39 @@
         <!-- BARRE PRINCIPALE -->
         <div class="header-principal">
 
+            <!-- LOGO -->
             <div class="logo">
                 <h1>GHETTODZ</h1>
                 <p>YOUR STYLE, YOUR IDENTITY</p>
             </div>
 
+            <!-- BARRE DE RECHERCHE -->
             <div class="recherche">
-                <input type="text"
-                       placeholder="Rechercher un produit...">
+                <input
+                    type="text"
+                    id="recherche-produit"
+                    placeholder="Rechercher un produit..."
+                    aria-label="Rechercher un produit"
+                >
 
-                <button type="button">
+                <button
+                    type="button"
+                    id="bouton-recherche"
+                >
                     Rechercher
                 </button>
             </div>
 
+            <!-- CHOIX DE LA LANGUE -->
+            <div class="langue-container">
+                <select id="choix-langue" aria-label="Choisir une langue">
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="ar">🇩🇿 العربية</option>
+                    <option value="en">🇬🇧 English</option>
+                </select>
+            </div>
+
+            <!-- PANIER -->
             <div class="panier">
                 <a href="./6panier.html">
                     🛒 Mon panier
@@ -52,18 +105,23 @@
             </div>
 
         </div>
-       
-<nav>
-    <a href="./1index.html">Accueil</a>
-    <a href="./2homme.html">Homme</a>
-    <a href="./3femme.html" class="active">Femme</a>
-    <a href="./4nouveautes.html">Nouveautés</a>
-    <a href="./5promotions.html">Promotions</a>
-</nav>
+
+        <!-- NAVIGATION -->
+        <nav>
+            <a href="./1index.html">Accueil</a>
+            <a href="./2homme.html">Homme</a>
+            <a href="./3femme.html" class="active">Femme</a>
+            <a href="./4nouveautes.html">Nouveautés</a>
+            <a href="./5promotions.html">Promotions</a>
+        </nav>
 
     </header>
 
-    <!-- CONTENU PRINCIPAL -->
+
+    <!-- =====================================
+         CONTENU PRINCIPAL
+    ====================================== -->
+
     <main>
 
         <!-- BANNIERE COLLECTION FEMME -->
@@ -77,6 +135,7 @@
             </p>
 
         </section>
+
 
         <!-- SECTION NOS ARTICLES -->
         <section class="ensembles">
@@ -93,689 +152,1269 @@
 
             </div>
 
-            <!-- LES 12 ARTICLES SERONT AJOUTES ICI -->
+
+            <!-- GRILLE DES 12 ARTICLES -->
             <div class="ensembles-grille" id="grille-femme">
-            
 
 
-<article class="ensemble-carte">
-    <img src="IMAGE/femme-ensemble-01.jpg" alt="Ensemble Urban Chic">
-    <h3>Ensemble Urban Chic</h3>
-    <span class="prix-produit">7 500 DA</span>
-    <p>Élégance urbaine au quotidien</p>
-    <label for="taille-femme-01">Choisir une taille :</label>
-    <select id="taille-femme-01">
-        <option value="">Choisir</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="XXL">XXL</option>
-    </select>
-    <button id="ajouter-femme-01">AJOUTER AU PANIER</button>
-    <p id="message-femme-01"></p>
-</article>
+                <!-- ARTICLE 1 -->
+                <article class="ensemble-carte">
+                    <img src="IMAGE/femme-ensemble-01.jpg" alt="Ensemble Urban Chic">
+                    <h3>Ensemble Urban Chic</h3>
+                    <span class="prix-produit">7 500 DA</span>
+                    <p>Élégance urbaine au quotidien</p>
+                    <label for="taille-femme-01">Choisir une taille :</label>
+                    <select id="taille-femme-01">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                    <button id="ajouter-femme-01">AJOUTER AU PANIER</button>
+                    <p id="message-femme-01"></p>
+                </article>
 
-<article class="ensemble-carte">
-    <img src="IMAGE/femme-ensemble-02.jpg" alt="Ensemble Élégance Chocolat">
-    <h3>Ensemble Élégance Chocolat</h3>
-    <span class="prix-produit">5 000 DA</span>
-    <p>Confort et raffinement</p>
-    <label for="taille-femme-02">Choisir une taille :</label>
-    <select id="taille-femme-02">
-        <option value="">Choisir</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="XXL">XXL</option>
-    </select>
-    <button id="ajouter-femme-02">AJOUTER AU PANIER</button>
-    <p id="message-femme-02"></p>
-</article>
 
-<article class="ensemble-carte">
-    <img src="IMAGE/femme-ensemble-03.jpg" alt="Ensemble Casual Comfort">
-    <h3>Ensemble Casual Comfort</h3>
-    <span class="prix-produit">4 500 DA</span>
-    <p>Le confort avec style</p>
-    <label for="taille-femme-03">Choisir une taille :</label>
-    <select id="taille-femme-03">
-        <option value="">Choisir</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="XXL">XXL</option>
-    </select>
-    <button id="ajouter-femme-03">AJOUTER AU PANIER</button>
-    <p id="message-femme-03"></p>
-</article>
+                <!-- ARTICLE 2 -->
+                <article class="ensemble-carte">
+                    <img src="IMAGE/femme-ensemble-02.jpg" alt="Ensemble Élégance Chocolat">
+                    <h3>Ensemble Élégance Chocolat</h3>
+                    <span class="prix-produit">5 000 DA</span>
+                    <p>Confort et raffinement</p>
+                    <label for="taille-femme-02">Choisir une taille :</label>
+                    <select id="taille-femme-02">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                    <button id="ajouter-femme-02">AJOUTER AU PANIER</button>
+                    <p id="message-femme-02"></p>
+                </article>
 
-<article class="ensemble-carte">
-    <img src="IMAGE/femme-ensemble-04.jpg" alt="Ensemble Pure White">
-    <h3>Ensemble Pure White</h3>
-    <span class="prix-produit">4 900 DA</span>
-    <p>Douceur et élégance</p>
-    <label for="taille-femme-04">Choisir une taille :</label>
-    <select id="taille-femme-04">
-        <option value="">Choisir</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="XXL">XXL</option>
-    </select>
-    <button id="ajouter-femme-04">AJOUTER AU PANIER</button>
-    <p id="message-femme-04"></p>
-</article>
 
-<article class="ensemble-carte">
-    <img src="IMAGE/femme-robe-05.jpg" alt="Robe Élégance Bordeaux">
-    <h3>Robe Élégance Bordeaux</h3>
-    <span class="prix-produit">5 800 DA</span>
-    <p>Une allure féminine et raffinée</p>
-    <label for="taille-femme-05">Choisir une taille :</label>
-    <select id="taille-femme-05">
-        <option value="">Choisir</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="XXL">XXL</option>
-    </select>
-    <button id="ajouter-femme-05">AJOUTER AU PANIER</button>
-    <p id="message-femme-05"></p>
-</article>
+                <!-- ARTICLE 3 -->
+                <article class="ensemble-carte">
+                    <img src="IMAGE/femme-ensemble-03.jpg" alt="Ensemble Casual Comfort">
+                    <h3>Ensemble Casual Comfort</h3>
+                    <span class="prix-produit">4 500 DA</span>
+                    <p>Le confort avec style</p>
+                    <label for="taille-femme-03">Choisir une taille :</label>
+                    <select id="taille-femme-03">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                    <button id="ajouter-femme-03">AJOUTER AU PANIER</button>
+                    <p id="message-femme-03"></p>
+                </article>
 
-<article class="ensemble-carte">
-    <img src="IMAGE/femme-robe-06.jpg" alt="Robe Pure Élégance">
-    <h3>Robe Pure Élégance</h3>
-    <span class="prix-produit">6 500 DA</span>
-    <p>Simplicité et charme</p>
-    <label for="taille-femme-06">Choisir une taille :</label>
-    <select id="taille-femme-06">
-        <option value="">Choisir</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="XXL">XXL</option>
-    </select>
-    <button id="ajouter-femme-06">AJOUTER AU PANIER</button>
-    <p id="message-femme-06"></p>
-</article>
 
-<article class="ensemble-carte">
-    <img src="IMAGE/femme-robe-07.jpg" alt="Robe Grace">
-    <h3>Robe Grace</h3>
-    <span class="prix-produit">6 500 DA</span>
-    <p>L’élégance en toute légèreté</p>
-    <label for="taille-femme-07">Choisir une taille :</label>
-    <select id="taille-femme-07">
-        <option value="">Choisir</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="XXL">XXL</option>
-    </select>
-    <button id="ajouter-femme-07">AJOUTER AU PANIER</button>
-    <p id="message-femme-07"></p>
-</article>
+                <!-- ARTICLE 4 -->
+                <article class="ensemble-carte">
+                    <img src="IMAGE/femme-ensemble-04.jpg" alt="Ensemble Pure White">
+                    <h3>Ensemble Pure White</h3>
+                    <span class="prix-produit">4 900 DA</span>
+                    <p>Douceur et élégance</p>
+                    <label for="taille-femme-04">Choisir une taille :</label>
+                    <select id="taille-femme-04">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                    <button id="ajouter-femme-04">AJOUTER AU PANIER</button>
+                    <p id="message-femme-04"></p>
+                </article>
 
-<article class="ensemble-carte">
-    <img src="IMAGE/femme-robe-08.jpg" alt="Look Beige Prestige">
-    <h3>Look Beige Prestige</h3>
-    <span class="prix-produit">6 800 DA</span>
-    <p>Chic et modernité</p>
-    <label for="taille-femme-08">Choisir une taille :</label>
-    <select id="taille-femme-08">
-        <option value="">Choisir</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="XXL">XXL</option>
-    </select>
-    <button id="ajouter-femme-08">AJOUTER AU PANIER</button>
-    <p id="message-femme-08"></p>
-</article>
 
-<article class="ensemble-carte">
-    <img src="IMAGE/femme-pantalon-09.jpg" alt="Pantalon Urban Style">
-    <h3>Pantalon Urban Style</h3>
-    <span class="prix-produit">4 500 DA</span>
-    <p>L’élégance décontractée</p>
-    <label for="taille-femme-09">Choisir une taille :</label>
-    <select id="taille-femme-09">
-        <option value="">Choisir</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="XXL">XXL</option>
-    </select>
-    <button id="ajouter-femme-09">AJOUTER AU PANIER</button>
-    <p id="message-femme-09"></p>
-</article>
+                <!-- ARTICLE 5 -->
+                <article class="ensemble-carte">
+                    <img src="IMAGE/femme-robe-05.jpg" alt="Robe Élégance Bordeaux">
+                    <h3>Robe Élégance Bordeaux</h3>
+                    <span class="prix-produit">5 800 DA</span>
+                    <p>Une allure féminine et raffinée</p>
+                    <label for="taille-femme-05">Choisir une taille :</label>
+                    <select id="taille-femme-05">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                    <button id="ajouter-femme-05">AJOUTER AU PANIER</button>
+                    <p id="message-femme-05"></p>
+                </article>
 
-<article class="ensemble-carte">
-    <img src="IMAGE/femme-pantalon-10.jpg" alt="Pantalon Wide Leg Chocolat">
-    <h3>Pantalon Wide Leg Chocolat</h3>
-    <span class="prix-produit">5 800 DA</span>
-    <p>Un style moderne et tendance</p>
-    <label for="taille-femme-10">Choisir une taille :</label>
-    <select id="taille-femme-10">
-        <option value="">Choisir</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="XXL">XXL</option>
-    </select>
-    <button id="ajouter-femme-10">AJOUTER AU PANIER</button>
-    <p id="message-femme-10"></p>
-</article>
 
-<article class="ensemble-carte">
-    <img src="IMAGE/femme-pantalon-11.jpg" alt="Ensemble Black Edition">
-    <h3>Ensemble Black Edition</h3>
-    <span class="prix-produit">6 500 DA</span>
-    <p>Le charme du total look noir</p>
-    <label for="taille-femme-11">Choisir une taille :</label>
-    <select id="taille-femme-11">
-        <option value="">Choisir</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="XXL">XXL</option>
-    </select>
-    <button id="ajouter-femme-11">AJOUTER AU PANIER</button>
-    <p id="message-femme-11"></p>
-</article>
+                <!-- ARTICLE 6 -->
+                <article class="ensemble-carte">
+                    <img src="IMAGE/femme-robe-06.jpg" alt="Robe Pure Élégance">
+                    <h3>Robe Pure Élégance</h3>
+                    <span class="prix-produit">6 500 DA</span>
+                    <p>Simplicité et charme</p>
+                    <label for="taille-femme-06">Choisir une taille :</label>
+                    <select id="taille-femme-06">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                    <button id="ajouter-femme-06">AJOUTER AU PANIER</button>
+                    <p id="message-femme-06"></p>
+                </article>
 
-<article class="ensemble-carte">
-    <img src="IMAGE/femme-pantalon-12.jpg" alt="Pantalon Blue Classic">
-    <h3>Pantalon Blue Classic</h3>
-    <span class="prix-produit">6 000 DA</span>
-    <p>Élégance et simplicité</p>
-    <label for="taille-femme-12">Choisir une taille :</label>
-    <select id="taille-femme-12">
-        <option value="">Choisir</option>
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
-        <option value="XL">XL</option>
-        <option value="XXL">XXL</option>
-    </select>
-    <button id="ajouter-femme-12">AJOUTER AU PANIER</button>
-    <p id="message-femme-12"></p>
-</article>
+
+                <!-- ARTICLE 7 -->
+                <article class="ensemble-carte">
+                    <img src="IMAGE/femme-robe-07.jpg" alt="Robe Grace">
+                    <h3>Robe Grace</h3>
+                    <span class="prix-produit">6 500 DA</span>
+                    <p>L’élégance en toute légèreté</p>
+                    <label for="taille-femme-07">Choisir une taille :</label>
+                    <select id="taille-femme-07">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                    <button id="ajouter-femme-07">AJOUTER AU PANIER</button>
+                    <p id="message-femme-07"></p>
+                </article>
+
+
+                <!-- ARTICLE 8 -->
+                <article class="ensemble-carte">
+                    <img src="IMAGE/femme-robe-08.jpg" alt="Look Beige Prestige">
+                    <h3>Look Beige Prestige</h3>
+                    <span class="prix-produit">6 800 DA</span>
+                    <p>Chic et modernité</p>
+                    <label for="taille-femme-08">Choisir une taille :</label>
+                    <select id="taille-femme-08">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                    <button id="ajouter-femme-08">AJOUTER AU PANIER</button>
+                    <p id="message-femme-08"></p>
+                </article>
+
+
+                <!-- ARTICLE 9 -->
+                <article class="ensemble-carte">
+                    <img src="IMAGE/femme-pantalon-09.jpg" alt="Pantalon Urban Style">
+                    <h3>Pantalon Urban Style</h3>
+                    <span class="prix-produit">4 500 DA</span>
+                    <p>L’élégance décontractée</p>
+                    <label for="taille-femme-09">Choisir une taille :</label>
+                    <select id="taille-femme-09">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                    <button id="ajouter-femme-09">AJOUTER AU PANIER</button>
+                    <p id="message-femme-09"></p>
+                </article>
+
+
+                <!-- ARTICLE 10 -->
+                <article class="ensemble-carte">
+                    <img src="IMAGE/femme-pantalon-10.jpg" alt="Pantalon Wide Leg Chocolat">
+                    <h3>Pantalon Wide Leg Chocolat</h3>
+                    <span class="prix-produit">5 800 DA</span>
+                    <p>Un style moderne et tendance</p>
+                    <label for="taille-femme-10">Choisir une taille :</label>
+                    <select id="taille-femme-10">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                    <button id="ajouter-femme-10">AJOUTER AU PANIER</button>
+                    <p id="message-femme-10"></p>
+                </article>
+
+
+                <!-- ARTICLE 11 -->
+                <article class="ensemble-carte">
+                    <img src="IMAGE/femme-pantalon-11.jpg" alt="Ensemble Black Edition">
+                    <h3>Ensemble Black Edition</h3>
+                    <span class="prix-produit">6 500 DA</span>
+                    <p>Le charme du total look noir</p>
+                    <label for="taille-femme-11">Choisir une taille :</label>
+                    <select id="taille-femme-11">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                    <button id="ajouter-femme-11">AJOUTER AU PANIER</button>
+                    <p id="message-femme-11"></p>
+                </article>
+
+
+                <!-- ARTICLE 12 -->
+                <article class="ensemble-carte">
+                    <img src="IMAGE/femme-pantalon-12.jpg" alt="Pantalon Blue Classic">
+                    <h3>Pantalon Blue Classic</h3>
+                    <span class="prix-produit">6 000 DA</span>
+                    <p>Élégance et simplicité</p>
+                    <label for="taille-femme-12">Choisir une taille :</label>
+                    <select id="taille-femme-12">
+                        <option value="">Choisir</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                    <button id="ajouter-femme-12">AJOUTER AU PANIER</button>
+                    <p id="message-femme-12"></p>
+                </article>
+
 
             </div>
-
         </section>
 
     </main>
 
-   <!-- FOOTER GHETTODZ -->
-<footer class="footer-ghettodz">
 
-    <div class="footer-contenu">
+    <!-- =====================================
+         FOOTER GHETTODZ
+    ====================================== -->
 
-        <!-- IDENTITE -->
-        <div class="footer-colonne footer-identite">
-            <h2>GHETTODZ</h2>
-            <p class="footer-slogan">YOUR STYLE, YOUR IDENTITY</p>
-            <p>
-                Découvrez votre style avec GHETTODZ.
-                Des collections sélectionnées pour affirmer votre identité.
-            </p>
+    <footer class="footer-ghettodz">
+
+        <div class="footer-contenu">
+
+            <!-- IDENTITE -->
+            <div class="footer-colonne footer-identite">
+                <h2>GHETTODZ</h2>
+                <p class="footer-slogan">YOUR STYLE, YOUR IDENTITY</p>
+                <p>
+                    Découvrez votre style avec GHETTODZ.
+                    Des collections sélectionnées pour affirmer votre identité.
+                </p>
+            </div>
+
+
+            <!-- LIENS RAPIDES -->
+            <div class="footer-colonne">
+                <h3>LIENS RAPIDES</h3>
+                <a href="./1index.html">Accueil</a>
+                <a href="./2homme.html">Collection Homme</a>
+                <a href="./3femme.html">Collection Femme</a>
+                <a href="./4nouveautes.html">Nouveautés</a>
+                <a href="./5promotions.html">Promotions</a>
+            </div>
+
+
+            <!-- SERVICE CLIENT -->
+            <div class="footer-colonne">
+                <h3>SERVICE CLIENT</h3>
+                <a href="./6panier.html">Mon panier</a>
+                <p>🚚 Livraison disponible dans les 69 wilayas</p>
+                <p>📦 Livraison à domicile ou au bureau</p>
+                <p>☎ 0553 75 22 41</p>
+            </div>
+
+
+            <!-- RESEAUX SOCIAUX -->
+            <div class="footer-colonne">
+
+                <h3>Le fondateur</h3>
+
+                <a
+                    href="https://www.facebook.com/share/1CaZS4HeXD/?mibextid=wwXIfr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Facebook
+                </a>
+
+                <a
+                    href="https://www.instagram.com/hadjaziii_r?bqrl=ZDVja2c2NDd1enNn&utm_source=qr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Instagram
+                </a>
+
+                <a
+                    href="https://wa.me/213553752241?s=p"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    WhatsApp
+                </a>
+
+            </div>
+
         </div>
 
-        <!-- LIENS RAPIDES -->
-        <div class="footer-colonne">
-            <h3>LIENS RAPIDES</h3>
-            <a href="./1index.html">Accueil</a>
-            <a href="./2homme.html">Collection Homme</a>
-            <a href="./3femme.html">Collection Femme</a>
-            <a href="./4nouveautes.html">Nouveautés</a>
-            <a href="./5promotions.html">Promotions</a>
+        <!-- BAS DU FOOTER -->
+        <div class="footer-bas">
+            <p>© 2026 GHETTODZ — Tous droits réservés.</p>
+            <p>YOUR STYLE, YOUR IDENTITY</p>
         </div>
 
-        <!-- SERVICE CLIENT -->
-        <div class="footer-colonne">
-            <h3>SERVICE CLIENT</h3>
-            <a href="./6panier.html">Mon panier</a>
-            <p>🚚 Livraison disponible dans les 69 wilayas</p>
-            <p>📦 Livraison à domicile ou au bureau</p>
-            <p>☎ 0553 75 22 41</p>
-        </div>
-
-       
-<!-- RESEAUX SOCIAUX -->
-<div class="footer-colonne">
-
-    <h3>Le fondateur</h3>
-
-    <!-- FACEBOOK -->
-    <a href="https://www.facebook.com/share/1CaZS4HeXD/?mibextid=wwXIfr"
-       target="_blank"
-       rel="noopener noreferrer">
-        Facebook
-    </a>
-
-    <!-- INSTAGRAM -->
-    <a href="https://www.instagram.com/hadjaziii_r?bqrl=ZDVja2c2NDd1enNn&utm_source=qr"
-       target="_blank"
-       rel="noopener noreferrer">
-        Instagram
-    </a>
-
-    <!-- WHATSAPP -->
-    <a href="https://wa.me/213553752241?s=p"
-       target="_blank"
-       rel="noopener noreferrer">
-        WhatsApp
-    </a>
-
-</div>
+    </footer>
 
 
-    <div class="footer-bas">
-        <p>© 2026 GHETTODZ — Tous droits réservés.</p>
-        <p>YOUR STYLE, YOUR IDENTITY</p>
-    </div>
+    <!-- =====================================
+         JAVASCRIPT : PANIER ET MENUS
+    ====================================== -->
 
-</footer>
-  
+    <script>
+    (function () {
 
+        "use strict";
 
-   
-<script>
+        const CLE_PANIER_FEMME = "panierGHETTODZ";
 
-(function () {
-
-    "use strict";
-
-    // =====================================
-    // GHETTODZ - COLLECTION FEMME
-    // =====================================
-
-    const CLE_PANIER_FEMME = "panierGHETTODZ";
-
-    const produitsFemme = [
-        { id: "01", nom: "Ensemble Urban Chic", description: "Élégance urbaine au quotidien", prix: 7500, couleur: "Originale", image: "IMAGE/femme-ensemble-01.jpg" },
-        { id: "02", nom: "Ensemble Élégance Chocolat", description: "Confort et raffinement", prix: 5000, couleur: "Originale", image: "IMAGE/femme-ensemble-02.jpg" },
-        { id: "03", nom: "Ensemble Casual Comfort", description: "Le confort avec style", prix: 4500, couleur: "Originale", image: "IMAGE/femme-ensemble-03.jpg" },
-        { id: "04", nom: "Ensemble Pure White", description: "Douceur et élégance", prix: 4900, couleur: "Originale", image: "IMAGE/femme-ensemble-04.jpg" },
-        { id: "05", nom: "Robe Élégance Bordeaux", description: "Une allure féminine et raffinée", prix: 5800, couleur: "Originale", image: "IMAGE/femme-robe-05.jpg" },
-        { id: "06", nom: "Robe Pure Élégance", description: "Simplicité et charme", prix: 6500, couleur: "Originale", image: "IMAGE/femme-robe-06.jpg" },
-        { id: "07", nom: "Robe Grace", description: "L’élégance en toute légèreté", prix: 6500, couleur: "Originale", image: "IMAGE/femme-robe-07.jpg" },
-        { id: "08", nom: "Look Beige Prestige", description: "Chic et modernité", prix: 6800, couleur: "Originale", image: "IMAGE/femme-robe-08.jpg" },
-        { id: "09", nom: "Pantalon Urban Style", description: "L’élégance décontractée", prix: 4500, couleur: "Originale", image: "IMAGE/femme-pantalon-09.jpg" },
-        { id: "10", nom: "Pantalon Wide Leg Chocolat", description: "Un style moderne et tendance", prix: 5800, couleur: "Originale", image: "IMAGE/femme-pantalon-10.jpg" },
-        { id: "11", nom: "Ensemble Black Edition", description: "Le charme du total look noir", prix: 6500, couleur: "Originale", image: "IMAGE/femme-pantalon-11.jpg" },
-        { id: "12", nom: "Pantalon Blue Classic", description: "Élégance et simplicité", prix: 6000, couleur: "Originale", image: "IMAGE/femme-pantalon-12.jpg" }
-    ];
+        const produitsFemme = [
+            { id: "01", nom: "Ensemble Urban Chic", description: "Élégance urbaine au quotidien", prix: 7500, couleur: "Originale", image: "IMAGE/femme-ensemble-01.jpg" },
+            { id: "02", nom: "Ensemble Élégance Chocolat", description: "Confort et raffinement", prix: 5000, couleur: "Originale", image: "IMAGE/femme-ensemble-02.jpg" },
+            { id: "03", nom: "Ensemble Casual Comfort", description: "Le confort avec style", prix: 4500, couleur: "Originale", image: "IMAGE/femme-ensemble-03.jpg" },
+            { id: "04", nom: "Ensemble Pure White", description: "Douceur et élégance", prix: 4900, couleur: "Originale", image: "IMAGE/femme-ensemble-04.jpg" },
+            { id: "05", nom: "Robe Élégance Bordeaux", description: "Une allure féminine et raffinée", prix: 5800, couleur: "Originale", image: "IMAGE/femme-robe-05.jpg" },
+            { id: "06", nom: "Robe Pure Élégance", description: "Simplicité et charme", prix: 6500, couleur: "Originale", image: "IMAGE/femme-robe-06.jpg" },
+            { id: "07", nom: "Robe Grace", description: "L’élégance en toute légèreté", prix: 6500, couleur: "Originale", image: "IMAGE/femme-robe-07.jpg" },
+            { id: "08", nom: "Look Beige Prestige", description: "Chic et modernité", prix: 6800, couleur: "Originale", image: "IMAGE/femme-robe-08.jpg" },
+            { id: "09", nom: "Pantalon Urban Style", description: "L’élégance décontractée", prix: 4500, couleur: "Originale", image: "IMAGE/femme-pantalon-09.jpg" },
+            { id: "10", nom: "Pantalon Wide Leg Chocolat", description: "Un style moderne et tendance", prix: 5800, couleur: "Originale", image: "IMAGE/femme-pantalon-10.jpg" },
+            { id: "11", nom: "Ensemble Black Edition", description: "Le charme du total look noir", prix: 6500, couleur: "Originale", image: "IMAGE/femme-pantalon-11.jpg" },
+            { id: "12", nom: "Pantalon Blue Classic", description: "Élégance et simplicité", prix: 6000, couleur: "Originale", image: "IMAGE/femme-pantalon-12.jpg" }
+        ];
 
 
-    // =====================================
-    // GESTION DU PANIER
-    // =====================================
+        // GESTION DU PANIER
 
-    function lirePanierFemme() {
-        try {
-            const panier = JSON.parse(
-                localStorage.getItem(CLE_PANIER_FEMME)
-            );
-
-            return Array.isArray(panier) ? panier : [];
-
-        } catch (erreur) {
-            console.error("Erreur panier :", erreur);
-            return [];
-        }
-    }
-
-    function sauvegarderPanierFemme(panier) {
-        try {
-            localStorage.setItem(
-                CLE_PANIER_FEMME,
-                JSON.stringify(panier)
-            );
-
-            return true;
-
-        } catch (erreur) {
-            console.error("Erreur sauvegarde :", erreur);
-            alert("Impossible d'enregistrer le panier.");
-            return false;
-        }
-    }
-
-    function actualiserCompteurFemme() {
-        const compteur = document.getElementById("compteur-panier");
-
-        if (!compteur) return;
-
-        const panier = lirePanierFemme();
-
-        const total = panier.reduce(function (somme, article) {
-            return somme + Math.max(
-                1,
-                Number(article.quantite) || 1
-            );
-        }, 0);
-
-        compteur.textContent = total;
-    }
-
-
-    // =====================================
-    // MENU ANIMÉ NOIR ET OR
-    // =====================================
-
-    function creerMenuAnime(select) {
-
-        if (!select || select.dataset.menuAnime === "oui") {
-            return null;
-        }
-
-        const menu = document.createElement("div");
-        menu.className = "menu-pointure";
-
-        const bouton = document.createElement("button");
-        bouton.type = "button";
-        bouton.className = "menu-pointure-trigger";
-        bouton.setAttribute("aria-expanded", "false");
-
-        const texte = document.createElement("span");
-        texte.className = "menu-pointure-texte";
-
-        const optionInitiale =
-            select.options[select.selectedIndex];
-
-        texte.textContent = optionInitiale
-            ? optionInitiale.textContent.trim()
-            : "Choisir une taille";
-
-        const fleche = document.createElement("span");
-        fleche.className = "menu-pointure-fleche";
-        fleche.textContent = "⌄";
-        fleche.setAttribute("aria-hidden", "true");
-
-        bouton.append(texte, fleche);
-
-        const liste = document.createElement("div");
-        liste.className = "menu-pointure-options";
-
-
-        function fermerMenu() {
-            menu.classList.remove("ouvert");
-            bouton.setAttribute("aria-expanded", "false");
-        }
-
-
-        function ouvrirMenu() {
-
-            document.querySelectorAll(
-                ".menu-pointure.ouvert"
-            ).forEach(function (autreMenu) {
-
-                autreMenu.classList.remove("ouvert");
-
-                const autreBouton =
-                    autreMenu.querySelector(
-                        ".menu-pointure-trigger"
-                    );
-
-                if (autreBouton) {
-                    autreBouton.setAttribute(
-                        "aria-expanded",
-                        "false"
-                    );
-                }
-            });
-
-            menu.classList.add("ouvert");
-            bouton.setAttribute("aria-expanded", "true");
-        }
-
-
-        // CRÉER LES CHOIX DE TAILLES
-
-        Array.from(select.options).forEach(function (option) {
-
-            if (option.value === "") return;
-
-            const choix = document.createElement("button");
-
-            choix.type = "button";
-            choix.className = "menu-pointure-option";
-            choix.textContent = option.textContent.trim();
-
-            if (option.selected) {
-                choix.classList.add("selectionnee");
-            }
-
-            choix.addEventListener("click", function () {
-
-                select.value = option.value;
-
-                texte.textContent = option.textContent.trim();
-
-                liste.querySelectorAll(
-                    ".menu-pointure-option"
-                ).forEach(function (element) {
-                    element.classList.remove("selectionnee");
-                });
-
-                choix.classList.add("selectionnee");
-
-                select.dispatchEvent(
-                    new Event("change", {
-                        bubbles: true
-                    })
+        function lirePanierFemme() {
+            try {
+                const panier = JSON.parse(
+                    localStorage.getItem(CLE_PANIER_FEMME)
                 );
 
-                fermerMenu();
-            });
+                return Array.isArray(panier) ? panier : [];
 
-            liste.appendChild(choix);
-        });
-
-
-        // OUVRIR ET FERMER
-
-        bouton.addEventListener("click", function () {
-
-            if (menu.classList.contains("ouvert")) {
-                fermerMenu();
-            } else {
-                ouvrirMenu();
+            } catch (erreur) {
+                console.error("Erreur panier :", erreur);
+                return [];
             }
-        });
-
-
-        // INSÉRER LE MENU
-
-        select.parentNode.insertBefore(menu, select);
-
-        menu.append(
-            bouton,
-            liste,
-            select
-        );
-
-        select.classList.add("menu-pointure-select-cache");
-        select.dataset.menuAnime = "oui";
-
-
-        // LE LABEL OUVRE AUSSI LE MENU
-
-        const label = Array.from(
-            document.querySelectorAll("label[for]")
-        ).find(function (element) {
-            return element.htmlFor === select.id;
-        });
-
-        if (label) {
-            label.addEventListener("click", function (e) {
-                e.preventDefault();
-                ouvrirMenu();
-            });
         }
 
-        return {
-            ouvrir: ouvrirMenu,
-            fermer: fermerMenu
-        };
-    }
+        function sauvegarderPanierFemme(panier) {
+            try {
+                localStorage.setItem(
+                    CLE_PANIER_FEMME,
+                    JSON.stringify(panier)
+                );
 
+                return true;
 
-    // =====================================
-    // CONFIGURER LES 12 PRODUITS
-    // =====================================
-
-    produitsFemme.forEach(function (produit) {
-
-        const bouton = document.getElementById(
-            "ajouter-femme-" + produit.id
-        );
-
-        const selectTaille = document.getElementById(
-            "taille-femme-" + produit.id
-        );
-
-        const message = document.getElementById(
-            "message-femme-" + produit.id
-        );
-
-        if (!bouton || !selectTaille || !message) {
-            console.warn(
-                "Éléments manquants pour le produit :",
-                produit.id
-            );
-            return;
+            } catch (erreur) {
+                console.error("Erreur sauvegarde :", erreur);
+                alert("Impossible d'enregistrer le panier.");
+                return false;
+            }
         }
 
-        bouton.type = "button";
+        function actualiserCompteurFemme() {
+            const compteur = document.getElementById("compteur-panier");
 
-        // ANIMER LE MENU DE TAILLE
-
-        const menuTaille = creerMenuAnime(selectTaille);
-
-
-        // AJOUTER AU PANIER
-
-        bouton.addEventListener("click", function (e) {
-
-            e.preventDefault();
-
-            const taille = selectTaille.value;
-
-            if (!taille) {
-
-                message.textContent =
-                    "⚠️ Veuillez choisir une taille.";
-
-                message.style.color = "#d4af37";
-
-                if (menuTaille) {
-                    menuTaille.ouvrir();
-                }
-
-                return;
-            }
-
-            if (!Number.isFinite(produit.prix) || produit.prix <= 0) {
-
-                message.textContent = "⚠️ Prix indisponible.";
-                message.style.color = "#d4af37";
-
-                return;
-            }
+            if (!compteur) return;
 
             const panier = lirePanierFemme();
 
-            panier.push({
-                nom: produit.nom,
-                prix: produit.prix,
-                couleur: produit.couleur,
-                taille: taille,
-                image: produit.image,
-                quantite: 1
+            const total = panier.reduce(function (somme, article) {
+                return somme + Math.max(
+                    1,
+                    Number(article.quantite) || 1
+                );
+            }, 0);
+
+            compteur.textContent = total;
+        }
+
+
+        // MENU ANIME NOIR ET OR
+
+        function creerMenuAnime(select) {
+
+            if (!select || select.dataset.menuAnime === "oui") {
+                return null;
+            }
+
+            const menu = document.createElement("div");
+            menu.className = "menu-pointure";
+
+            const bouton = document.createElement("button");
+            bouton.type = "button";
+            bouton.className = "menu-pointure-trigger";
+            bouton.setAttribute("aria-expanded", "false");
+
+            const texte = document.createElement("span");
+            texte.className = "menu-pointure-texte";
+
+            const optionInitiale =
+                select.options[select.selectedIndex];
+
+            texte.textContent = optionInitiale
+                ? optionInitiale.textContent.trim()
+                : "Choisir une taille";
+
+            const fleche = document.createElement("span");
+            fleche.className = "menu-pointure-fleche";
+            fleche.textContent = "⌄";
+            fleche.setAttribute("aria-hidden", "true");
+
+            bouton.append(texte, fleche);
+
+            const liste = document.createElement("div");
+            liste.className = "menu-pointure-options";
+
+
+            function fermerMenu() {
+                menu.classList.remove("ouvert");
+                bouton.setAttribute("aria-expanded", "false");
+            }
+
+
+            function ouvrirMenu() {
+
+                document.querySelectorAll(
+                    ".menu-pointure.ouvert"
+                ).forEach(function (autreMenu) {
+
+                    autreMenu.classList.remove("ouvert");
+
+                    const autreBouton =
+                        autreMenu.querySelector(
+                            ".menu-pointure-trigger"
+                        );
+
+                    if (autreBouton) {
+                        autreBouton.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+                    }
+                });
+
+                menu.classList.add("ouvert");
+                bouton.setAttribute("aria-expanded", "true");
+            }
+
+
+            Array.from(select.options).forEach(function (option) {
+
+                if (option.value === "") return;
+
+                const choix = document.createElement("button");
+
+                choix.type = "button";
+                choix.className = "menu-pointure-option";
+                choix.textContent = option.textContent.trim();
+
+                if (option.selected) {
+                    choix.classList.add("selectionnee");
+                }
+
+                choix.addEventListener("click", function () {
+
+                    select.value = option.value;
+
+                    texte.textContent = option.textContent.trim();
+
+                    liste.querySelectorAll(
+                        ".menu-pointure-option"
+                    ).forEach(function (element) {
+                        element.classList.remove("selectionnee");
+                    });
+
+                    choix.classList.add("selectionnee");
+
+                    select.dispatchEvent(
+                        new Event("change", {
+                            bubbles: true
+                        })
+                    );
+
+                    fermerMenu();
+                });
+
+                liste.appendChild(choix);
             });
 
-            if (!sauvegarderPanierFemme(panier)) {
+
+            bouton.addEventListener("click", function () {
+
+                if (menu.classList.contains("ouvert")) {
+                    fermerMenu();
+                } else {
+                    ouvrirMenu();
+                }
+            });
+
+
+            select.parentNode.insertBefore(menu, select);
+
+            menu.append(
+                bouton,
+                liste,
+                select
+            );
+
+            select.classList.add("menu-pointure-select-cache");
+            select.dataset.menuAnime = "oui";
+
+
+            const label = Array.from(
+                document.querySelectorAll("label[for]")
+            ).find(function (element) {
+                return element.htmlFor === select.id;
+            });
+
+            if (label) {
+                label.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    ouvrirMenu();
+                });
+            }
+
+            return {
+                ouvrir: ouvrirMenu,
+                fermer: fermerMenu
+            };
+        }
+
+
+        // CONFIGURER LES 12 PRODUITS
+
+        produitsFemme.forEach(function (produit) {
+
+            const bouton = document.getElementById(
+                "ajouter-femme-" + produit.id
+            );
+
+            const selectTaille = document.getElementById(
+                "taille-femme-" + produit.id
+            );
+
+            const message = document.getElementById(
+                "message-femme-" + produit.id
+            );
+
+            if (!bouton || !selectTaille || !message) {
+                console.warn(
+                    "Éléments manquants pour le produit :",
+                    produit.id
+                );
                 return;
             }
 
-            actualiserCompteurFemme();
+            bouton.type = "button";
 
-            message.textContent =
-                "✓ Article ajouté au panier !";
+            const menuTaille = creerMenuAnime(selectTaille);
 
-            message.style.color = "#d4af37";
+
+            bouton.addEventListener("click", function (e) {
+
+                e.preventDefault();
+
+                const taille = selectTaille.value;
+
+                if (!taille) {
+
+                    message.textContent =
+                        "⚠️ Veuillez choisir une taille.";
+
+                    message.style.color = "#d4af37";
+
+                    if (menuTaille) {
+                        menuTaille.ouvrir();
+                    }
+
+                    return;
+                }
+
+                if (!Number.isFinite(produit.prix) || produit.prix <= 0) {
+
+                    message.textContent = "⚠️ Prix indisponible.";
+                    message.style.color = "#d4af37";
+
+                    return;
+                }
+
+                const panier = lirePanierFemme();
+
+                panier.push({
+                    nom: produit.nom,
+                    prix: produit.prix,
+                    couleur: produit.couleur,
+                    taille: taille,
+                    image: produit.image,
+                    quantite: 1
+                });
+
+                if (!sauvegarderPanierFemme(panier)) {
+                    return;
+                }
+
+                actualiserCompteurFemme();
+
+                message.textContent =
+                    "✓ Article ajouté au panier !";
+
+                message.style.color = "#d4af37";
+            });
+
+
+            selectTaille.addEventListener("change", function () {
+                message.textContent = "";
+            });
+
         });
 
 
-        // EFFACER LE MESSAGE QUAND LA TAILLE CHANGE
+        // FERMER LES MENUS EN DEHORS
 
-        selectTaille.addEventListener("change", function () {
-            message.textContent = "";
+        document.addEventListener("click", function (event) {
+
+            if (!event.target.closest(".menu-pointure")) {
+
+                document.querySelectorAll(
+                    ".menu-pointure.ouvert"
+                ).forEach(function (menu) {
+
+                    menu.classList.remove("ouvert");
+
+                    const bouton =
+                        menu.querySelector(".menu-pointure-trigger");
+
+                    if (bouton) {
+                        bouton.setAttribute("aria-expanded", "false");
+                    }
+                });
+            }
         });
 
-    });
+
+        // COMPTEUR DU PANIER
+
+        actualiserCompteurFemme();
+
+        window.addEventListener("storage", function (event) {
+
+            if (event.key === CLE_PANIER_FEMME) {
+                actualiserCompteurFemme();
+            }
+        });
+
+        console.log(
+            "GHETTODZ FEMME : 12 menus de tailles animés activés."
+        );
+
+    })();
+    </script>
 
 
-    // =====================================
-    // FERMER LES MENUS EN DEHORS
-    // =====================================
+    <!-- =====================================
+         JAVASCRIPT : LANGUES ET RECHERCHE
+    ====================================== -->
 
-    document.addEventListener("click", function (event) {
+    <script>
+    (function () {
 
-        if (!event.target.closest(".menu-pointure")) {
+        "use strict";
 
-            document.querySelectorAll(
-                ".menu-pointure.ouvert"
-            ).forEach(function (menu) {
+        const CLE_LANGUE = "langueGHETTODZ";
 
-                menu.classList.remove("ouvert");
+        const selectLangue = document.getElementById("choix-langue");
 
-                const bouton =
-                    menu.querySelector(".menu-pointure-trigger");
+        if (!selectLangue) return;
 
-                if (bouton) {
-                    bouton.setAttribute("aria-expanded", "false");
+
+        const traductions = {
+
+            fr: {
+                titre: "GHETTODZ | Femme",
+                annonce: [
+                    "🔥 Bienvenue chez GHETTODZ",
+                    "🚚 Livraison disponible 68 wilayas",
+                    "🛍️ Découvrez nos nouvelles collections",
+                    "✨ COLLECTION FEMME",
+                    "📞 0553 75 22 41"
+                ],
+                recherche: "Rechercher un produit...",
+                boutonRecherche: "Rechercher",
+                panier: "🛒 Mon panier",
+                navigation: ["Accueil", "Homme", "Femme", "Nouveautés", "Promotions"],
+                bannieresTitre: "COLLECTION FEMME",
+                bannieresDescription: "Découvre notre sélection d'ensembles, de robes et de pantalons pour femme.",
+                sectionPetitTitre: "COLLECTION FEMME",
+                sectionTitre: "NOS ARTICLES",
+                sectionDescription: "Découvrez notre collection féminine GHETTODZ",
+                taille: "Choisir une taille :",
+                choix: "Choisir",
+                ajouter: "AJOUTER AU PANIER",
+                erreur: "⚠️ Veuillez choisir une taille.",
+                succes: "✓ Article ajouté au panier !",
+                prixErreur: "⚠️ Prix indisponible.",
+                produits: [
+                    ["Ensemble Urban Chic", "Élégance urbaine au quotidien"],
+                    ["Ensemble Élégance Chocolat", "Confort et raffinement"],
+                    ["Ensemble Casual Comfort", "Le confort avec style"],
+                    ["Ensemble Pure White", "Douceur et élégance"],
+                    ["Robe Élégance Bordeaux", "Une allure féminine et raffinée"],
+                    ["Robe Pure Élégance", "Simplicité et charme"],
+                    ["Robe Grace", "L’élégance en toute légèreté"],
+                    ["Look Beige Prestige", "Chic et modernité"],
+                    ["Pantalon Urban Style", "L’élégance décontractée"],
+                    ["Pantalon Wide Leg Chocolat", "Un style moderne et tendance"],
+                    ["Ensemble Black Edition", "Le charme du total look noir"],
+                    ["Pantalon Blue Classic", "Élégance et simplicité"]
+                ],
+                footerIdentite: "Découvrez votre style avec GHETTODZ. Des collections sélectionnées pour affirmer votre identité.",
+                liens: "LIENS RAPIDES",
+                service: "SERVICE CLIENT",
+                fondateur: "LE FONDATEUR",
+                panierFooter: "Mon panier",
+                livraison: "🚚 Livraison disponible dans les 69 wilayas",
+                livraisonBureau: "📦 Livraison à domicile ou au bureau",
+                droits: "© 2026 GHETTODZ — Tous droits réservés."
+            },
+
+            en: {
+                titre: "GHETTODZ | Women",
+                annonce: [
+                    "🔥 Welcome to GHETTODZ",
+                    "🚚 Delivery available in 68 wilayas",
+                    "🛍️ Discover our new collections",
+                    "✨ WOMEN'S COLLECTION",
+                    "📞 0553 75 22 41"
+                ],
+                recherche: "Search for a product...",
+                boutonRecherche: "Search",
+                panier: "🛒 My cart",
+                navigation: ["Home", "Men", "Women", "New Arrivals", "Sales"],
+                bannieresTitre: "WOMEN'S COLLECTION",
+                bannieresDescription: "Discover our selection of women's sets, dresses and trousers.",
+                sectionPetitTitre: "WOMEN'S COLLECTION",
+                sectionTitre: "OUR PRODUCTS",
+                sectionDescription: "Discover the GHETTODZ women's collection",
+                taille: "Choose a size:",
+                choix: "Choose",
+                ajouter: "ADD TO CART",
+                erreur: "⚠️ Please choose a size.",
+                succes: "✓ Product added to cart!",
+                prixErreur: "⚠️ Price unavailable.",
+                produits: [
+                    ["Urban Chic Set", "Everyday urban elegance"],
+                    ["Chocolate Elegance Set", "Comfort and refinement"],
+                    ["Casual Comfort Set", "Comfort with style"],
+                    ["Pure White Set", "Softness and elegance"],
+                    ["Bordeaux Elegance Dress", "A feminine and refined look"],
+                    ["Pure Elegance Dress", "Simplicity and charm"],
+                    ["Grace Dress", "Elegance with a touch of lightness"],
+                    ["Beige Prestige Look", "Chic and modernity"],
+                    ["Urban Style Trousers", "Casual elegance"],
+                    ["Chocolate Wide Leg Trousers", "A modern and trendy style"],
+                    ["Black Edition Set", "The charm of an all-black look"],
+                    ["Blue Classic Trousers", "Elegance and simplicity"]
+                ],
+                footerIdentite: "Discover your style with GHETTODZ. Carefully selected collections to express your identity.",
+                liens: "QUICK LINKS",
+                service: "CUSTOMER SERVICE",
+                fondateur: "THE FOUNDER",
+                panierFooter: "My cart",
+                livraison: "🚚 Delivery available in all 69 wilayas",
+                livraisonBureau: "📦 Home or office delivery",
+                droits: "© 2026 GHETTODZ — All rights reserved."
+            },
+
+            ar: {
+                titre: "GHETTODZ | نساء",
+                annonce: [
+                    "🔥 مرحباً بكم في GHETTODZ",
+                    "🚚 التوصيل متوفر في 68 ولاية",
+                    "🛍️ اكتشفوا مجموعاتنا الجديدة",
+                    "✨ مجموعة النساء",
+                    "📞 0553 75 22 41"
+                ],
+                recherche: "ابحث عن منتج...",
+                boutonRecherche: "بحث",
+                panier: "🛒 سلتي",
+                navigation: ["الرئيسية", "رجال", "نساء", "وصل حديثاً", "تخفيضات"],
+                bannieresTitre: "مجموعة النساء",
+                bannieresDescription: "اكتشفي تشكيلتنا من الأطقم والفساتين والسراويل النسائية.",
+                sectionPetitTitre: "مجموعة النساء",
+                sectionTitre: "منتجاتنا",
+                sectionDescription: "اكتشفي مجموعة النساء من GHETTODZ",
+                taille: "اختاري المقاس:",
+                choix: "اختيار",
+                ajouter: "أضف إلى السلة",
+                erreur: "⚠️ يرجى اختيار المقاس.",
+                succes: "✓ تمت إضافة المنتج إلى السلة!",
+                prixErreur: "⚠️ السعر غير متوفر.",
+                produits: [
+                    ["طقم أوربان شيك", "أناقة حضرية كل يوم"],
+                    ["طقم أناقة الشوكولاتة", "راحة ورقي"],
+                    ["طقم كاجوال كومفورت", "الراحة مع الأناقة"],
+                    ["طقم بيور وايت", "نعومة وأناقة"],
+                    ["فستان أناقة بورغندي", "إطلالة أنثوية راقية"],
+                    ["فستان بيور إليغانس", "بساطة وسحر"],
+                    ["فستان غريس", "أناقة وخفة"],
+                    ["إطلالة بيج بريستيج", "أناقة وعصرية"],
+                    ["سروال أوربان ستايل", "أناقة يومية"],
+                    ["سروال وايد ليغ شوكولاتة", "أسلوب عصري ومميز"],
+                    ["طقم بلاك إيديشن", "سحر الإطلالة السوداء الكاملة"],
+                    ["سروال بلو كلاسيك", "أناقة وبساطة"]
+                ],
+                footerIdentite: "اكتشفي أسلوبك مع GHETTODZ. مجموعات مختارة لتعبري عن هويتك.",
+                liens: "روابط سريعة",
+                service: "خدمة الزبائن",
+                fondateur: "المؤسس",
+                panierFooter: "سلتي",
+                livraison: "🚚 التوصيل متوفر في الولايات الـ69",
+                livraisonBureau: "📦 التوصيل إلى المنزل أو المكتب",
+                droits: "© 2026 GHETTODZ — جميع الحقوق محفوظة."
+            }
+        };
+
+
+        const cartes = Array.from(
+            document.querySelectorAll("#grille-femme .ensemble-carte")
+        );
+
+
+        // =====================================
+        // FONCTION DE RECHERCHE
+        // =====================================
+
+        const champRecherche = document.getElementById("recherche-produit");
+        const boutonRecherche = document.getElementById("bouton-recherche");
+
+        function normaliserTexte(texte) {
+            return String(texte || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
+        }
+
+        function rechercherProduits() {
+
+            if (!champRecherche) return;
+
+            const recherche = normaliserTexte(champRecherche.value);
+
+            cartes.forEach(function (carte) {
+
+                const titre = carte.querySelector("h3");
+                const description = carte.querySelector("h3 + span + p");
+
+                const texteCarte = normaliserTexte(
+                    (titre ? titre.textContent : "") + " " +
+                    (description ? description.textContent : "")
+                );
+
+                carte.style.display =
+                    texteCarte.includes(recherche) ? "" : "none";
+            });
+        }
+
+        if (boutonRecherche) {
+            boutonRecherche.addEventListener("click", rechercherProduits);
+        }
+
+        if (champRecherche) {
+
+            champRecherche.addEventListener("input", rechercherProduits);
+
+            champRecherche.addEventListener("keydown", function (event) {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    rechercherProduits();
                 }
             });
         }
-    });
 
 
-    // =====================================
-    // COMPTEUR DU PANIER
-    // =====================================
+        // =====================================
+        // TRADUCTION DE LA PAGE
+        // =====================================
 
-    actualiserCompteurFemme();
+        function traduirePage(langue) {
 
-    window.addEventListener("storage", function (event) {
+            // =========================================
+// TRADUCTION DES BOUTONS AJOUTER AU PANIER
+// =========================================
 
-        if (event.key === CLE_PANIER_FEMME) {
-            actualiserCompteurFemme();
+let texteAjouter = "Ajouter au panier";
+
+if (langue === "en") {
+    texteAjouter = "Add to cart";
+}
+
+if (langue === "ar") {
+    texteAjouter = "أضف إلى السلة";
+}
+
+// Traduire les 12 boutons de la page Femme
+document.querySelectorAll('[id^="ajouter-femme-"]').forEach(function(bouton) {
+    bouton.textContent = texteAjouter;
+});
+
+            const t = traductions[langue] || traductions.fr;
+
+            document.documentElement.lang = langue;
+            document.documentElement.dir = langue === "ar" ? "rtl" : "ltr";
+            document.title = t.titre;
+
+
+            // PUBLICITE
+
+            document.querySelectorAll(".annonce-texte span")
+                .forEach((element, i) => {
+                    if (t.annonce[i]) {
+                        element.textContent = t.annonce[i];
+                    }
+                });
+
+
+            // RECHERCHE
+
+            if (champRecherche) {
+                champRecherche.placeholder = t.recherche;
+            }
+
+            if (boutonRecherche) {
+                boutonRecherche.textContent = t.boutonRecherche;
+            }
+
+
+            // PANIER
+
+            const lienPanier = document.querySelector(
+                ".header-principal .panier a"
+            );
+
+            if (lienPanier) {
+                const compteur = document.getElementById("compteur-panier");
+
+                lienPanier.textContent = t.panier + " ";
+
+                if (compteur) {
+                    lienPanier.appendChild(compteur);
+                }
+            }
+
+
+            // NAVIGATION
+
+            document.querySelectorAll("header nav a")
+                .forEach((element, i) => {
+                    if (t.navigation[i]) {
+                        element.textContent = t.navigation[i];
+                    }
+                });
+
+
+            // BANNIERE
+
+            const titreBanniere = document.querySelector(
+                ".collection-homme h2"
+            );
+
+            const descriptionBanniere = document.querySelector(
+                ".collection-homme p"
+            );
+
+            if (titreBanniere) {
+                titreBanniere.textContent = t.bannieresTitre;
+            }
+
+            if (descriptionBanniere) {
+                descriptionBanniere.textContent = t.bannieresDescription;
+            }
+
+
+            // TITRE DE LA COLLECTION
+
+            const petitTitre = document.querySelector(
+                ".ensembles-titre p"
+            );
+
+            const grandTitre = document.querySelector(
+                ".ensembles-titre h2"
+            );
+
+            const descriptionSection = document.querySelector(
+                ".ensembles-titre span"
+            );
+
+            if (petitTitre) petitTitre.textContent = t.sectionPetitTitre;
+            if (grandTitre) grandTitre.textContent = t.sectionTitre;
+
+            if (descriptionSection) {
+                descriptionSection.textContent = t.sectionDescription;
+            }
+
+
+            // PRODUITS ET MENUS DE TAILLES
+
+            cartes.forEach((carte, i) => {
+
+                const produit = t.produits[i];
+
+                if (!produit) return;
+
+                const titre = carte.querySelector("h3");
+                const description = carte.querySelector("h3 + span + p");
+                const label = carte.querySelector("label");
+                const select = carte.querySelector("select");
+
+                const bouton = carte.querySelector(
+                    "button:not(.menu-pointure-trigger)"
+                );
+
+                const menuTexte = carte.querySelector(
+                    ".menu-pointure-texte"
+                );
+
+                if (titre) titre.textContent = produit[0];
+                if (description) description.textContent = produit[1];
+                if (label) label.textContent = t.taille;
+                if (bouton) bouton.textContent = t.ajouter;
+
+                if (select) {
+
+                    select.options[0].textContent = t.choix;
+
+                    if (menuTexte && !select.value) {
+                        menuTexte.textContent = t.choix;
+                    }
+
+                    const optionsMenu = carte.querySelectorAll(
+                        ".menu-pointure-option"
+                    );
+
+                    optionsMenu.forEach((optionMenu, index) => {
+
+                        if (select.options[index + 1]) {
+                            optionMenu.textContent =
+                                select.options[index + 1].textContent;
+                        }
+                    });
+                }
+
+
+                const message = carte.querySelector(
+                    "p[id^='message-femme-']"
+                );
+
+                if (message) {
+
+                    if (message.dataset.typeMessage === "erreur") {
+                        message.textContent = t.erreur;
+
+                    } else if (message.dataset.typeMessage === "succes") {
+                        message.textContent = t.succes;
+
+                    } else if (message.dataset.typeMessage === "prix") {
+                        message.textContent = t.prixErreur;
+                    }
+                }
+            });
+
+
+            // FOOTER
+
+            const identite = document.querySelector(
+                ".footer-identite > p:not(.footer-slogan)"
+            );
+
+            if (identite) {
+                identite.textContent = t.footerIdentite;
+            }
+
+            const colonnes = document.querySelectorAll(
+                ".footer-contenu .footer-colonne"
+            );
+
+            if (colonnes[1]) {
+                const titre = colonnes[1].querySelector("h3");
+
+                if (titre) titre.textContent = t.liens;
+            }
+
+            if (colonnes[2]) {
+
+                const titre = colonnes[2].querySelector("h3");
+                const lien = colonnes[2].querySelector("a");
+                const paragraphes = colonnes[2].querySelectorAll("p");
+
+                if (titre) titre.textContent = t.service;
+                if (lien) lien.textContent = t.panierFooter;
+
+                if (paragraphes[0]) {
+                    paragraphes[0].textContent = t.livraison;
+                }
+
+                if (paragraphes[1]) {
+                    paragraphes[1].textContent = t.livraisonBureau;
+                }
+            }
+
+            if (colonnes[3]) {
+
+                const titre = colonnes[3].querySelector("h3");
+
+                if (titre) {
+                    titre.textContent = t.fondateur;
+                }
+            }
+
+            const droits = document.querySelector(
+                ".footer-bas p:first-child"
+            );
+
+            if (droits) {
+                droits.textContent = t.droits;
+            }
+
+
+            // MEMORISER LA LANGUE
+
+            try {
+                localStorage.setItem(CLE_LANGUE, langue);
+            } catch (erreur) {
+                console.warn("Impossible de mémoriser la langue :", erreur);
+            }
+
+            selectLangue.value = langue;
         }
-    });
 
-    console.log(
-        "GHETTODZ FEMME : 12 menus de tailles animés activés."
-    );
 
-})();
+        // =====================================
+        // TRADUCTION DES MESSAGES DU PANIER
+        // =====================================
 
-</script>
+        const observateur = new MutationObserver(() => {
+
+            const langue = localStorage.getItem(CLE_LANGUE) || "fr";
+            const t = traductions[langue] || traductions.fr;
+
+            cartes.forEach(carte => {
+
+                const message = carte.querySelector(
+                    "p[id^='message-femme-']"
+                );
+
+                if (!message) return;
+
+                const texte = message.textContent;
+
+                if (texte.includes("Veuillez choisir")) {
+
+                    message.dataset.typeMessage = "erreur";
+                    message.textContent = t.erreur;
+
+                } else if (texte.includes("Article ajouté")) {
+
+                    message.dataset.typeMessage = "succes";
+                    message.textContent = t.succes;
+
+                } else if (texte.includes("Prix indisponible")) {
+
+                    message.dataset.typeMessage = "prix";
+                    message.textContent = t.prixErreur;
+
+                } else if (!texte.trim()) {
+
+                    message.dataset.typeMessage = "";
+                }
+            });
+        });
+
+
+        cartes.forEach(carte => {
+
+            const message = carte.querySelector(
+                "p[id^='message-femme-']"
+            );
+
+            if (message) {
+                observateur.observe(message, {
+                    childList: true,
+                    characterData: true,
+                    subtree: true
+                });
+            }
+        });
+
+
+        // =====================================
+        // CHANGEMENT DE LANGUE
+        // =====================================
+
+        selectLangue.addEventListener("change", function () {
+            traduirePage(this.value);
+        });
+
+
+        // =====================================
+        // RESTAURER LA LANGUE ENREGISTREE
+        // =====================================
+
+        let langueEnregistree = "fr";
+
+        try {
+            langueEnregistree =
+                localStorage.getItem(CLE_LANGUE) || "fr";
+        } catch (erreur) {
+            console.warn("Lecture de la langue impossible :", erreur);
+        }
+
+        traduirePage(
+            traductions[langueEnregistree]
+                ? langueEnregistree
+                : "fr"
+        );
+
+        console.log(
+            "GHETTODZ FEMME : langues et recherche activées."
+        );
+
+    })();
+    </script>
+
 </body>
 </html>
+

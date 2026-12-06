@@ -1,6 +1,6 @@
   
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 
 <head>
     <meta charset="UTF-8">
@@ -8,113 +8,140 @@
 
     <title>GHETTODZ | Promotions</title>
 
-    <!-- CSS GÉNÉRAL GHETTODZ -->
     <link rel="stylesheet" href="css/style.css">
 
-    
-<!-- CSS SPÉCIFIQUE PROMOTIONS -->
-<style>
-    /* BADGES DE RÉDUCTION */
-    .promotion-carte {
-        position: relative !important;
-    }
+    <style>
+        /* BADGES DE RÉDUCTION */
+        .promotion-carte {
+            position: relative !important;
+        }
 
-    .promotion-carte .promotion-badge {
-        position: absolute !important;
-        top: 2px !important;
-        right: 12px !important;
+        .promotion-carte .promotion-badge {
+            position: absolute !important;
+            top: 2px !important;
+            right: 12px !important;
+            display: inline-block !important;
+            width: auto !important;
+            min-width: 0 !important;
+            padding: 5px 8px !important;
+            margin: 0 !important;
+            background: linear-gradient(135deg, #d4af37, #a77b16);
+            color: #111;
+            font-weight: bold;
+            font-size: 12px !important;
+            line-height: 1.2 !important;
+            border-radius: 20px !important;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+            z-index: 5 !important;
+        }
 
-        display: inline-block !important;
-        width: auto !important;
-        min-width: 0 !important;
+        /* ANCIEN PRIX */
+        .promotion-carte .ancien-prix {
+            color: #999;
+            text-decoration: line-through;
+            margin: 8px 0;
+        }
 
-        padding: 5px 8px !important;
-        margin: 0 !important;
+        /* NOUVEAU PRIX */
+        .promotion-carte .nouveau-prix {
+            color: #d4af37;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 8px 0 18px;
+        }
 
-        background: linear-gradient(135deg, #d4af37, #a77b16);
-        color: #111;
-        font-weight: bold;
-        font-size: 12px !important;
-        line-height: 1.2 !important;
+        /* CHOIX DE LA TAILLE */
+        .promotion-choix {
+            width: 85%;
+            max-width: 280px;
+            margin: 18px auto;
+            text-align: left;
+        }
 
-        border-radius: 20px !important;
-        box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
-        z-index: 5 !important;
-    }
+        .promotion-choix label {
+            display: block;
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
 
-    /* ANCIEN PRIX */
-    .promotion-carte .ancien-prix {
-        color: #999;
-        text-decoration: line-through;
-        margin: 8px 0;
-    }
+        .promotion-choix select {
+            width: 100%;
+        }
 
-    /* NOUVEAU PRIX */
-    .promotion-carte .nouveau-prix {
-        color: #d4af37;
-        font-size: 24px;
-        font-weight: bold;
-        margin: 8px 0 18px;
-    }
+        /* BOUTON AJOUTER */
+        .promotion-ajouter {
+            width: 85%;
+            max-width: 280px;
+            padding: 14px;
+            border: 1px solid #d4af37;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #d4af37, #a77b16);
+            color: #111;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
 
-    /* CHOIX DE LA TAILLE */
-    .promotion-choix {
-        width: 85%;
-        max-width: 280px;
-        margin: 18px auto;
-        text-align: left;
-    }
+        .promotion-ajouter:hover {
+            background: #111;
+            color: #d4af37;
+            box-shadow: 0 0 15px #d4af37;
+            transform: translateY(-3px);
+        }
 
-    .promotion-choix label {
-        display: block;
-        color: #d4af37;
-        font-weight: bold;
-        margin-bottom: 8px;
-    }
+        /* MESSAGE */
+        .promotion-message {
+            min-height: 22px;
+            margin-top: 12px;
+            color: #d4af37;
+            font-size: 14px;
+        }
 
-    .promotion-choix select {
-        width: 100%;
-    }
+        /* SÉLECTEUR DE LANGUE */
+        .langue-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-    /* BOUTON AJOUTER */
-    .promotion-ajouter {
-        width: 85%;
-        max-width: 280px;
-        padding: 14px;
-        border: 1px solid #d4af37;
-        border-radius: 8px;
-        background: linear-gradient(135deg, #d4af37, #a77b16);
-        color: #111;
-        font-weight: bold;
-        cursor: pointer;
-        transition: 0.3s;
-    }
+        #choix-langue {
+            background: #111;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+        }
 
-    .promotion-ajouter:hover {
-        background: #111;
-        color: #d4af37;
-        box-shadow: 0 0 15px #d4af37;
-        transform: translateY(-3px);
-    }
+        #choix-langue option {
+            background: #111;
+            color: #d4af37;
+        }
 
-    /* MESSAGE */
-    .promotion-message {
-        min-height: 22px;
-        margin-top: 12px;
-        color: #d4af37;
-        font-size: 14px;
-    }
-</style>
+        #choix-langue:focus {
+            box-shadow: 0 0 10px rgba(212, 175, 55, .4);
+        }
 
+        /* ALIGNEMENT DU MENU EN ARABE */
+        html[dir="rtl"] .promotion-choix {
+            text-align: right;
+        }
+
+        html[dir="rtl"] .promotion-carte .promotion-badge {
+            right: auto !important;
+            left: 12px !important;
+        }
+    </style>
 
 </head>
 
 <body>
 
-    <!-- =====================================
-         HEADER GHETTODZ
-    ===================================== -->
-
+    <!-- HEADER GHETTODZ -->
     <header>
 
         <div class="annonce">
@@ -135,13 +162,28 @@
             </div>
 
             <div class="recherche">
-                <input type="text" placeholder="Rechercher un produit...">
-                <button type="button">Rechercher</button>
+                <input
+                    type="text"
+                    id="recherche-produit"
+                    placeholder="Rechercher un produit..."
+                    aria-label="Rechercher un produit"
+                >
+                <button type="button" id="bouton-recherche">
+                    Rechercher
+                </button>
+            </div>
+
+            <div class="langue-container">
+                <select id="choix-langue" aria-label="Choisir la langue">
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="ar">🇩🇿 العربية</option>
+                    <option value="en">🇬🇧 English</option>
+                </select>
             </div>
 
             <div class="panier">
                 <a href="./6panier.html">
-                    🛒 Mon panier
+                    🛒 <span id="texte-panier">Mon panier</span>
                     <span id="compteur-panier">0</span>
                 </a>
             </div>
@@ -159,19 +201,14 @@
     </header>
 
 
-    <!-- =====================================
-         CONTENU PRINCIPAL
-    ===================================== -->
-
+    <!-- CONTENU PRINCIPAL -->
     <main>
-
-        <!-- PRÉSENTATION IDENTIQUE À NOUVEAUTÉS -->
 
         <section class="collection-homme">
 
-            <h2>COLLECTION PROMOTIONS</h2>
+            <h2 id="titre-banniere">COLLECTION PROMOTIONS</h2>
 
-            <p>
+            <p id="texte-banniere">
                 Découvrez nos offres exclusives GHETTODZ.
                 Profitez de nos meilleurs prix pour affirmer votre identité.
             </p>
@@ -179,17 +216,15 @@
         </section>
 
 
-        <!-- SECTION DES SIX PRODUITS -->
-
         <section class="ensembles">
 
             <div class="ensembles-titre">
 
-                <p>OFFRES SPÉCIALES GHETTODZ</p>
+                <p id="titre-exclusivite">OFFRES SPÉCIALES GHETTODZ</p>
 
-                <h2>NOS PROMOTIONS</h2>
+                <h2 id="titre-collection">NOS PROMOTIONS</h2>
 
-                <span>
+                <span id="sous-titre-collection">
                     Des pièces sélectionnées à des prix exceptionnels.
                 </span>
 
@@ -200,7 +235,6 @@
 
 
                 <!-- ARTICLE 01 : T-SHIRT HOMME -->
-
                 <article class="ensemble-carte promotion-carte">
 
                     <img src="IMAGE/promo-tshirt.jpg"
@@ -242,7 +276,6 @@
 
 
                 <!-- ARTICLE 02 : HOODIE HOMME -->
-
                 <article class="ensemble-carte promotion-carte">
 
                     <img src="IMAGE/promo-hoodie.jpg"
@@ -284,7 +317,6 @@
 
 
                 <!-- ARTICLE 03 : CARGO HOMME -->
-
                 <article class="ensemble-carte promotion-carte">
 
                     <img src="IMAGE/promo-cargo.jpg"
@@ -326,7 +358,6 @@
 
 
                 <!-- ARTICLE 04 : T-SHIRT FEMME -->
-
                 <article class="ensemble-carte promotion-carte promotion-tshirt-femme">
 
                     <img src="IMAGE/promo-tshirt-femme.jpg"
@@ -368,7 +399,6 @@
 
 
                 <!-- ARTICLE 05 : HOODIE FEMME -->
-
                 <article class="ensemble-carte promotion-carte">
 
                     <img src="IMAGE/promo-hoodie-femme.jpg"
@@ -410,7 +440,6 @@
 
 
                 <!-- ARTICLE 06 : CARGO FEMME -->
-
                 <article class="ensemble-carte promotion-carte">
 
                     <img src="IMAGE/promo-cargo-femme.jpg"
@@ -457,10 +486,7 @@
     </main>
 
 
-    <!-- =====================================
-         FOOTER IDENTIQUE À NOUVEAUTÉS
-    ===================================== -->
-
+    <!-- FOOTER GHETTODZ -->
     <footer class="footer-ghettodz">
 
         <div class="footer-contenu">
@@ -473,7 +499,7 @@
                     YOUR STYLE, YOUR IDENTITY
                 </p>
 
-                <p>
+                <p id="footer-description">
                     Découvrez votre style avec GHETTODZ.
                     Des collections sélectionnées pour affirmer
                     votre identité.
@@ -484,25 +510,25 @@
 
             <div class="footer-colonne">
 
-                <h3>LIENS RAPIDES</h3>
+                <h3 id="footer-liens-titre">LIENS RAPIDES</h3>
 
-                <a href="./1index.html">Accueil</a>
-                <a href="./2homme.html">Collection Homme</a>
-                <a href="./3femme.html">Collection Femme</a>
-                <a href="./4nouveautes.html">Nouveautés</a>
-                <a href="./5promotions.html">Promotions</a>
+                <a href="./1index.html" id="footer-accueil">Accueil</a>
+                <a href="./2homme.html" id="footer-homme">Collection Homme</a>
+                <a href="./3femme.html" id="footer-femme">Collection Femme</a>
+                <a href="./4nouveautes.html" id="footer-nouveautes">Nouveautés</a>
+                <a href="./5promotions.html" id="footer-promotions">Promotions</a>
 
             </div>
 
 
             <div class="footer-colonne">
 
-                <h3>SERVICE CLIENT</h3>
+                <h3 id="footer-service-titre">SERVICE CLIENT</h3>
 
-                <a href="./6panier.html">Mon panier</a>
+                <a href="./6panier.html" id="footer-panier">Mon panier</a>
 
-                <p>🚚 Livraison disponible dans les 69 wilayas</p>
-                <p>📦 Livraison à domicile ou au bureau</p>
+                <p id="footer-livraison">🚚 Livraison disponible dans les 69 wilayas</p>
+                <p id="footer-domicile">📦 Livraison à domicile ou au bureau</p>
                 <p>☎ 0553 75 22 41</p>
 
             </div>
@@ -510,7 +536,7 @@
 
             <div class="footer-colonne">
 
-                <h3>LE FONDATEUR</h3>
+                <h3 id="footer-fondateur">LE FONDATEUR</h3>
 
                 <a href="https://www.facebook.com/share/1CaZS4HeXD/?mibextid=wwXIfr"
                    target="_blank"
@@ -537,7 +563,9 @@
 
         <div class="footer-bas">
 
-            <p>© 2026 GHETTODZ — Tous droits réservés.</p>
+            <p id="footer-copyright">
+                © 2026 GHETTODZ — Tous droits réservés.
+            </p>
 
             <p>YOUR STYLE, YOUR IDENTITY</p>
 
@@ -546,72 +574,292 @@
     </footer>
 
 
-    <!-- =====================================
-         JAVASCRIPT PROMOTIONS
-         UN SEUL SCRIPT
-    ===================================== -->
-
+    <!-- JAVASCRIPT PROMOTIONS -->
     <script>
     (function () {
 
         "use strict";
 
         const CLE_PANIER = "panierGHETTODZ";
+        const CLE_LANGUE = "langueGHETTODZ";
+
+        let langueActuelle = "fr";
+
+
+        // =====================================
+        // PRODUITS
+        // =====================================
 
         const produits = [
 
             {
+                id: "01",
                 nom: "T-SHIRT STREETWEAR HOMME",
                 prix: 2000,
                 taille: "taille-promo-tshirt-homme",
                 bouton: "ajouter-promo-tshirt-homme",
-                message: "message-promo-tshirt-homme"
+                message: "message-promo-tshirt-homme",
+                image: "IMAGE/promo-tshirt.jpg"
             },
 
             {
+                id: "02",
                 nom: "HOODIE PREMIUM HOMME",
                 prix: 3500,
                 taille: "taille-promo-hoodie-homme",
                 bouton: "ajouter-promo-hoodie-homme",
-                message: "message-promo-hoodie-homme"
+                message: "message-promo-hoodie-homme",
+                image: "IMAGE/promo-hoodie.jpg"
             },
 
             {
+                id: "03",
                 nom: "CARGO STREET HOMME",
                 prix: 3400,
                 taille: "taille-promo-cargo-homme",
                 bouton: "ajouter-promo-cargo-homme",
-                message: "message-promo-cargo-homme"
+                message: "message-promo-cargo-homme",
+                image: "IMAGE/promo-cargo.jpg"
             },
 
             {
+                id: "04",
                 nom: "T-SHIRT STREETWEAR FEMME",
                 prix: 2800,
                 taille: "taille-promo-tshirt-femme",
                 bouton: "ajouter-promo-tshirt-femme",
-                message: "message-promo-tshirt-femme"
+                message: "message-promo-tshirt-femme",
+                image: "IMAGE/promo-tshirt-femme.jpg"
             },
 
             {
+                id: "05",
                 nom: "HOODIE PREMIUM FEMME",
                 prix: 3200,
                 taille: "taille-promo-hoodie-femme",
                 bouton: "ajouter-promo-hoodie-femme",
-                message: "message-promo-hoodie-femme"
+                message: "message-promo-hoodie-femme",
+                image: "IMAGE/promo-hoodie-femme.jpg"
             },
 
             {
+                id: "06",
                 nom: "CARGO STREET FEMME",
                 prix: 3500,
                 taille: "taille-promo-cargo-femme",
                 bouton: "ajouter-promo-cargo-femme",
-                message: "message-promo-cargo-femme"
+                message: "message-promo-cargo-femme",
+                image: "IMAGE/promo-cargo-femme.jpg"
             }
 
         ];
 
 
+        // =====================================
+        // TRADUCTIONS
+        // =====================================
+
+        const traductions = {
+
+            fr: {
+
+                recherche: "Rechercher un produit...",
+                boutonRecherche: "Rechercher",
+                panier: "Mon panier",
+
+                accueil: "Accueil",
+                homme: "Homme",
+                femme: "Femme",
+                nouveautes: "Nouveautés",
+                promotions: "Promotions",
+
+                annonce: [
+                    "🔥 Bienvenue chez GHETTODZ",
+                    "🚚 Livraison disponible 68 wilaya",
+                    "🛍️ Découvrez nos nouvelles collections",
+                    "✨ COLLECTION PROMOTIONS",
+                    "📞 0553 75 22 41"
+                ],
+
+                titreBanniere: "COLLECTION PROMOTIONS",
+                texteBanniere: "Découvrez nos offres exclusives GHETTODZ. Profitez de nos meilleurs prix pour affirmer votre identité.",
+
+                exclusivite: "OFFRES SPÉCIALES GHETTODZ",
+                titreCollection: "NOS PROMOTIONS",
+                sousTitre: "Des pièces sélectionnées à des prix exceptionnels.",
+
+                choisirTaille: "Choisir une taille :",
+                choisir: "Choisir une taille",
+                ajouter: "AJOUTER AU PANIER",
+
+                erreurTaille: "⚠️ Veuillez choisir une taille.",
+                ajoute: "✓ Article ajouté au panier !",
+
+                produits: [
+                    "T-SHIRT STREETWEAR HOMME",
+                    "HOODIE PREMIUM HOMME",
+                    "CARGO STREET HOMME",
+                    "T-SHIRT STREETWEAR FEMME",
+                    "HOODIE PREMIUM FEMME",
+                    "CARGO STREET FEMME"
+                ],
+
+                footerDescription: "Découvrez votre style avec GHETTODZ. Des collections sélectionnées pour affirmer votre identité.",
+                footerLiens: "LIENS RAPIDES",
+                footerAccueil: "Accueil",
+                footerHomme: "Collection Homme",
+                footerFemme: "Collection Femme",
+                footerNouveautes: "Nouveautés",
+                footerPromotions: "Promotions",
+                footerService: "SERVICE CLIENT",
+                footerPanier: "Mon panier",
+                footerLivraison: "🚚 Livraison disponible dans les 69 wilayas",
+                footerDomicile: "📦 Livraison à domicile ou au bureau",
+                footerFondateur: "LE FONDATEUR",
+                copyright: "© 2026 GHETTODZ — Tous droits réservés."
+
+            },
+
+
+            en: {
+
+                recherche: "Search for a product...",
+                boutonRecherche: "Search",
+                panier: "My cart",
+
+                accueil: "Home",
+                homme: "Men",
+                femme: "Women",
+                nouveautes: "New arrivals",
+                promotions: "Promotions",
+
+                annonce: [
+                    "🔥 Welcome to GHETTODZ",
+                    "🚚 Delivery available in 68 wilayas",
+                    "🛍️ Discover our new collections",
+                    "✨ PROMOTIONS COLLECTION",
+                    "📞 0553 75 22 41"
+                ],
+
+                titreBanniere: "PROMOTIONS COLLECTION",
+                texteBanniere: "Discover our exclusive GHETTODZ offers. Enjoy our best prices and express your identity.",
+
+                exclusivite: "GHETTODZ SPECIAL OFFERS",
+                titreCollection: "OUR PROMOTIONS",
+                sousTitre: "Selected pieces at exceptional prices.",
+
+                choisirTaille: "Choose a size:",
+                choisir: "Choose a size",
+                ajouter: "ADD TO CART",
+
+                erreurTaille: "⚠️ Please choose a size.",
+                ajoute: "✓ Item added to cart!",
+
+                produits: [
+                    "MEN'S STREETWEAR T-SHIRT",
+                    "MEN'S PREMIUM HOODIE",
+                    "MEN'S STREET CARGO",
+                    "WOMEN'S STREETWEAR T-SHIRT",
+                    "WOMEN'S PREMIUM HOODIE",
+                    "WOMEN'S STREET CARGO"
+                ],
+
+                footerDescription: "Discover your style with GHETTODZ. Collections selected to express your identity.",
+                footerLiens: "QUICK LINKS",
+                footerAccueil: "Home",
+                footerHomme: "Men's Collection",
+                footerFemme: "Women's Collection",
+                footerNouveautes: "New arrivals",
+                footerPromotions: "Promotions",
+                footerService: "CUSTOMER SERVICE",
+                footerPanier: "My cart",
+                footerLivraison: "🚚 Delivery available in all 69 wilayas",
+                footerDomicile: "📦 Home or office delivery",
+                footerFondateur: "THE FOUNDER",
+                copyright: "© 2026 GHETTODZ — All rights reserved."
+
+            },
+
+
+            ar: {
+
+                recherche: "ابحث عن منتج...",
+                boutonRecherche: "بحث",
+                panier: "سلتي",
+
+                accueil: "الرئيسية",
+                homme: "رجال",
+                femme: "نساء",
+                nouveautes: "وصل حديثاً",
+                promotions: "التخفيضات",
+
+                annonce: [
+                    "🔥 مرحباً بكم في GHETTODZ",
+                    "🚚 التوصيل متوفر إلى 68 ولاية",
+                    "🛍️ اكتشفوا مجموعاتنا الجديدة",
+                    "✨ مجموعة التخفيضات",
+                    "📞 0553 75 22 41"
+                ],
+
+                titreBanniere: "مجموعة التخفيضات",
+                texteBanniere: "اكتشفوا عروض GHETTODZ الحصرية واستفيدوا من أفضل الأسعار للتعبير عن هويتكم.",
+
+                exclusivite: "عروض خاصة من GHETTODZ",
+                titreCollection: "تخفيضاتنا",
+                sousTitre: "قطع مختارة بأسعار استثنائية.",
+
+                choisirTaille: "اختر المقاس:",
+                choisir: "اختر المقاس",
+                ajouter: "أضف إلى السلة",
+
+                erreurTaille: "⚠️ يرجى اختيار المقاس.",
+                ajoute: "✓ تمت إضافة المنتج إلى السلة!",
+
+                produits: [
+                    "قميص رجالي ستريت وير",
+                    "هودي رجالي فاخر",
+                    "بنطال كارغو رجالي",
+                    "قميص نسائي ستريت وير",
+                    "هودي نسائي فاخر",
+                    "بنطال كارغو نسائي"
+                ],
+
+                footerDescription: "اكتشف أسلوبك مع GHETTODZ. مجموعات مختارة للتعبير عن هويتك.",
+                footerLiens: "روابط سريعة",
+                footerAccueil: "الرئيسية",
+                footerHomme: "مجموعة الرجال",
+                footerFemme: "مجموعة النساء",
+                footerNouveautes: "وصل حديثاً",
+                footerPromotions: "التخفيضات",
+                footerService: "خدمة العملاء",
+                footerPanier: "سلتي",
+                footerLivraison: "🚚 التوصيل متوفر إلى 69 ولاية",
+                footerDomicile: "📦 التوصيل إلى المنزل أو المكتب",
+                footerFondateur: "المؤسس",
+                copyright: "© 2026 GHETTODZ — جميع الحقوق محفوظة."
+
+            }
+
+        };
+
+
+        // =====================================
+        // ÉLÉMENTS DE LA PAGE
+        // =====================================
+
+        const selectLangue = document.getElementById("choix-langue");
+
+        const champRecherche = document.getElementById("recherche-produit");
+        const boutonRecherche = document.getElementById("bouton-recherche");
+
+        const cartes = Array.from(
+            document.querySelectorAll("#grille-promotions .promotion-carte")
+        );
+
+
+        // =====================================
         // RÉCUPÉRER LE PANIER
+        // =====================================
 
         function recupererPanier() {
 
@@ -633,7 +881,9 @@
         }
 
 
+        // =====================================
         // SAUVEGARDER LE PANIER
+        // =====================================
 
         function sauvegarderPanier(panier) {
 
@@ -659,7 +909,9 @@
         }
 
 
+        // =====================================
         // ACTUALISER LE COMPTEUR
+        // =====================================
 
         function actualiserCompteur() {
 
@@ -686,12 +938,14 @@
         }
 
 
-        // CRÉER LES MENUS DE TAILLES ANIMÉS
+        // =====================================
+        // CRÉER LES MENUS ANIMÉS
+        // =====================================
 
         function creerMenuAnime(select) {
 
             if (!select || select.dataset.menuAnime === "oui") {
-                return;
+                return null;
             }
 
             const menu = document.createElement("div");
@@ -704,11 +958,11 @@
 
             const texte = document.createElement("span");
             texte.className = "menu-pointure-texte";
-            texte.textContent = "Choisir une taille";
 
             const fleche = document.createElement("span");
             fleche.className = "menu-pointure-fleche";
             fleche.textContent = "⌄";
+            fleche.setAttribute("aria-hidden", "true");
 
             bouton.append(texte, fleche);
 
@@ -720,10 +974,7 @@
 
                 menu.classList.remove("ouvert");
 
-                bouton.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
+                bouton.setAttribute("aria-expanded", "false");
 
             }
 
@@ -741,20 +992,14 @@
                     );
 
                     if (autreBouton) {
-                        autreBouton.setAttribute(
-                            "aria-expanded",
-                            "false"
-                        );
+                        autreBouton.setAttribute("aria-expanded", "false");
                     }
 
                 });
 
                 menu.classList.add("ouvert");
 
-                bouton.setAttribute(
-                    "aria-expanded",
-                    "true"
-                );
+                bouton.setAttribute("aria-expanded", "true");
 
             }
 
@@ -772,8 +1017,7 @@
                 choix.addEventListener("click", function () {
 
                     select.value = option.value;
-
-                    texte.textContent = option.textContent.trim();
+                    texte.textContent = option.value;
 
                     liste.querySelectorAll(
                         ".menu-pointure-option"
@@ -831,13 +1075,230 @@
             }
 
             return {
-                ouvrir: ouvrirMenu
+                ouvrir: ouvrirMenu,
+                fermer: fermerMenu,
+                texte: texte,
+                liste: liste,
+                select: select
             };
 
         }
 
 
-        // ACTIVER LES SIX PRODUITS
+        // =====================================
+        // CRÉER LES MENUS DES SIX PRODUITS
+        // =====================================
+
+        const menusTailles = {};
+
+        produits.forEach(function (produit) {
+
+            const selectTaille = document.getElementById(
+                produit.taille
+            );
+
+            if (selectTaille) {
+                menusTailles[produit.id] = creerMenuAnime(selectTaille);
+            }
+
+        });
+
+
+        // =====================================
+        // TRADUIRE LA PAGE
+        // =====================================
+
+        function traduirePage(langue) {
+
+            if (!traductions[langue]) {
+                langue = "fr";
+            }
+
+            langueActuelle = langue;
+
+            const t = traductions[langue];
+
+            document.documentElement.lang = langue;
+            document.documentElement.dir =
+                langue === "ar" ? "rtl" : "ltr";
+
+            document.title =
+                langue === "fr"
+                    ? "GHETTODZ | Promotions"
+                    : langue === "en"
+                        ? "GHETTODZ | Promotions"
+                        : "GHETTODZ | التخفيضات";
+
+
+            // ANNONCE
+
+            document.querySelectorAll(".annonce-texte span").forEach(
+                function (element, index) {
+
+                    if (t.annonce[index]) {
+                        element.textContent = t.annonce[index];
+                    }
+
+                }
+            );
+
+
+            // RECHERCHE
+
+            if (champRecherche) {
+                champRecherche.placeholder = t.recherche;
+                champRecherche.setAttribute("aria-label", t.recherche);
+            }
+
+            if (boutonRecherche) {
+                boutonRecherche.textContent = t.boutonRecherche;
+            }
+
+
+            // PANIER
+
+            document.getElementById("texte-panier").textContent =
+                t.panier;
+
+
+            // NAVIGATION
+
+            const liensNav = document.querySelectorAll("header nav a");
+
+            if (liensNav.length >= 5) {
+
+                liensNav[0].textContent = t.accueil;
+                liensNav[1].textContent = t.homme;
+                liensNav[2].textContent = t.femme;
+                liensNav[3].textContent = t.nouveautes;
+                liensNav[4].textContent = t.promotions;
+
+            }
+
+
+            // BANNIÈRE
+
+            document.getElementById("titre-banniere").textContent =
+                t.titreBanniere;
+
+            document.getElementById("texte-banniere").textContent =
+                t.texteBanniere;
+
+
+            // TITRES DE LA SECTION
+
+            document.getElementById("titre-exclusivite").textContent =
+                t.exclusivite;
+
+            document.getElementById("titre-collection").textContent =
+                t.titreCollection;
+
+            document.getElementById("sous-titre-collection").textContent =
+                t.sousTitre;
+
+
+            // PRODUITS ET MENUS
+
+            produits.forEach(function (produit, index) {
+
+                const carte = document.getElementById(
+                    produit.bouton
+                )?.closest(".promotion-carte");
+
+                if (!carte) return;
+
+                const titre = carte.querySelector("h3");
+                const label = carte.querySelector("label");
+                const bouton = document.getElementById(produit.bouton);
+                const select = document.getElementById(produit.taille);
+                const menu = menusTailles[produit.id];
+
+                if (titre) {
+                    titre.textContent = t.produits[index];
+                }
+
+                if (label) {
+                    label.textContent = t.choisirTaille;
+                }
+
+                if (bouton) {
+                    bouton.textContent = t.ajouter;
+                }
+
+                if (select && select.options.length > 0) {
+                    select.options[0].textContent = t.choisir;
+                }
+
+                if (menu) {
+
+                    if (select.value) {
+                        menu.texte.textContent = select.value;
+                    } else {
+                        menu.texte.textContent =
+                            t.choisirTaille.replace(":", "");
+                    }
+
+                }
+
+            });
+
+
+            // FOOTER
+
+            document.getElementById("footer-description").textContent =
+                t.footerDescription;
+
+            document.getElementById("footer-liens-titre").textContent =
+                t.footerLiens;
+
+            document.getElementById("footer-accueil").textContent =
+                t.footerAccueil;
+
+            document.getElementById("footer-homme").textContent =
+                t.footerHomme;
+
+            document.getElementById("footer-femme").textContent =
+                t.footerFemme;
+
+            document.getElementById("footer-nouveautes").textContent =
+                t.footerNouveautes;
+
+            document.getElementById("footer-promotions").textContent =
+                t.footerPromotions;
+
+            document.getElementById("footer-service-titre").textContent =
+                t.footerService;
+
+            document.getElementById("footer-panier").textContent =
+                t.footerPanier;
+
+            document.getElementById("footer-livraison").textContent =
+                t.footerLivraison;
+
+            document.getElementById("footer-domicile").textContent =
+                t.footerDomicile;
+
+            document.getElementById("footer-fondateur").textContent =
+                t.footerFondateur;
+
+            document.getElementById("footer-copyright").textContent =
+                t.copyright;
+
+
+            // MÉMORISER LA LANGUE
+
+            localStorage.setItem(CLE_LANGUE, langue);
+
+            if (selectLangue) {
+                selectLangue.value = langue;
+            }
+
+        }
+
+
+        // =====================================
+        // AJOUTER LES PRODUITS AU PANIER
+        // =====================================
 
         produits.forEach(function (produit) {
 
@@ -860,7 +1321,7 @@
 
             }
 
-            const menuTaille = creerMenuAnime(selectTaille);
+            const menuTaille = menusTailles[produit.id];
 
 
             bouton.addEventListener("click", function (event) {
@@ -868,11 +1329,12 @@
                 event.preventDefault();
 
                 const taille = selectTaille.value;
+                const t = traductions[langueActuelle];
 
                 if (!taille) {
 
-                    message.textContent =
-                        "⚠️ Veuillez choisir une taille.";
+                    message.textContent = t.erreurTaille;
+                    message.style.color = "#d4af37";
 
                     if (menuTaille) {
                         menuTaille.ouvrir();
@@ -883,14 +1345,6 @@
                 }
 
 
-                const carte = bouton.closest(".promotion-carte");
-                const imageElement = carte.querySelector("img");
-
-                const image = imageElement
-                    ? imageElement.getAttribute("src")
-                    : "";
-
-
                 const panier = recupererPanier();
 
                 panier.push({
@@ -899,7 +1353,7 @@
                     prix: produit.prix,
                     couleur: "Non applicable",
                     taille: taille,
-                    image: image,
+                    image: produit.image,
                     quantite: 1
 
                 });
@@ -911,24 +1365,29 @@
 
                 actualiserCompteur();
 
-                message.textContent =
-                    "✓ Article ajouté au panier !";
+                message.textContent = t.ajoute;
+                message.style.color = "#d4af37";
+
+
+                // RÉINITIALISER LE CHOIX DE TAILLE
 
                 selectTaille.value = "";
 
-                const texteMenu = carte.querySelector(
-                    ".menu-pointure-texte"
-                );
+                if (menuTaille) {
 
-                if (texteMenu) {
-                    texteMenu.textContent = "Choisir une taille";
+                    menuTaille.texte.textContent =
+                        traductions[langueActuelle].choisirTaille.replace(":", "");
+
+                    menuTaille.liste.querySelectorAll(
+                        ".menu-pointure-option"
+                    ).forEach(function (option) {
+                        option.classList.remove("selectionnee");
+                    });
+
                 }
 
-                carte.querySelectorAll(
-                    ".menu-pointure-option"
-                ).forEach(function (option) {
-                    option.classList.remove("selectionnee");
-                });
+
+                // EFFACER LE MESSAGE APRÈS 3 SECONDES
 
                 setTimeout(function () {
                     message.textContent = "";
@@ -944,7 +1403,81 @@
         });
 
 
+        // =====================================
+        // CHANGER DE LANGUE
+        // =====================================
+
+        if (selectLangue) {
+
+            selectLangue.addEventListener("change", function () {
+                traduirePage(this.value);
+            });
+
+        }
+
+
+        // =====================================
+        // RECHERCHE DES PRODUITS
+        // =====================================
+
+        function normaliserTexte(texte) {
+
+            return String(texte || "")
+                .toLocaleLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
+
+        }
+
+
+        function rechercherProduits() {
+
+            const terme = normaliserTexte(
+                champRecherche ? champRecherche.value : ""
+            );
+
+            cartes.forEach(function (carte) {
+
+                const titre = carte.querySelector("h3")?.textContent || "";
+
+                const contenu = normaliserTexte(titre);
+
+                carte.style.display =
+                    (!terme || contenu.includes(terme)) ? "" : "none";
+
+            });
+
+        }
+
+
+        if (champRecherche) {
+
+            champRecherche.addEventListener(
+                "input",
+                rechercherProduits
+            );
+
+            champRecherche.addEventListener("keydown", function (event) {
+
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    rechercherProduits();
+                }
+
+            });
+
+        }
+
+
+        if (boutonRecherche) {
+            boutonRecherche.addEventListener("click", rechercherProduits);
+        }
+
+
+        // =====================================
         // FERMER LES MENUS EN CLIQUANT AILLEURS
+        // =====================================
 
         document.addEventListener("click", function (event) {
 
@@ -963,10 +1496,7 @@
                     );
 
                     if (bouton) {
-                        bouton.setAttribute(
-                            "aria-expanded",
-                            "false"
-                        );
+                        bouton.setAttribute("aria-expanded", "false");
                     }
 
                 });
@@ -976,9 +1506,19 @@
         });
 
 
+        // =====================================
         // INITIALISATION
+        // =====================================
 
         actualiserCompteur();
+
+        const langueEnregistree = localStorage.getItem(CLE_LANGUE);
+
+        const langueInitiale =
+            traductions[langueEnregistree] ? langueEnregistree : "fr";
+
+        traduirePage(langueInitiale);
+
 
         window.addEventListener("storage", function (event) {
 
@@ -988,7 +1528,9 @@
 
         });
 
+
         console.log("GHETTODZ PROMOTIONS : 6 produits activés.");
+        console.log("Traduction FR / EN / AR activée.");
 
     })();
     </script>

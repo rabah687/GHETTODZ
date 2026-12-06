@@ -56,67 +56,82 @@
     <!-- =====================================
          HEADER
     ====================================== -->
-    <header>
+   
+        
 
-        <!-- PUBLICITE DYNAMIQUE -->
-        <div class="annonce">
-            <div class="annonce-texte">
-                <span data-i18n="annonce1">🔥 Bienvenue chez GHETTODZ</span>
-                <span data-i18n="annonce2">🚚 Livraison disponible 68 wilaya</span>
-                <span data-i18n="annonce3">🛍️ Découvrez nos nouvelles collections</span>
-                <span data-i18n="annonce1">🔥 Bienvenue chez GHETTODZ</span>
-                <span>📞0553 75 22 41</span>
-            </div>
+<header>
+
+    <!-- BANDEAU PUBLICITAIRE -->
+    <div class="annonce">
+        <div class="annonce-texte">
+            <span data-i18n="annonce1">🔥 Bienvenue chez GHETTODZ</span>
+            <span data-i18n="annonce2">🚚 Livraison disponible 68 wilaya</span>
+            <span data-i18n="annonce3">🛍️ Découvrez nos nouvelles collections</span>
+            <span data-i18n="annonce1">🔥 Bienvenue chez GHETTODZ</span>
+            <span>📞 0553 75 22 41</span>
+        </div>
+    </div>
+
+    <!-- HEADER PRINCIPAL -->
+    <div class="header-principal">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <h1>GHETTODZ</h1>
+            <p>YOUR STYLE, YOUR IDENTITY</p>
         </div>
 
-        <!-- BARRE PRINCIPALE -->
-        <div class="header-principal">
+        <!-- RECHERCHE -->
+        <div class="recherche">
+            <input
+                type="text"
+                id="recherche-produit"
+                placeholder="Rechercher un produit..."
+                data-i18n-placeholder="recherche"
+                autocomplete="off"
+            >
 
-            <div class="logo">
-                <h1>GHETTODZ</h1>
-                <p>YOUR STYLE, YOUR IDENTITY</p>
-            </div>
-
-            <div class="recherche">
-                <input
-                    type="text"
-                    placeholder="Rechercher un produit..."
-                    data-i18n-placeholder="recherche"
-                >
-                <button type="button" data-i18n="boutonRecherche">
-                    Rechercher
-                </button>
-            </div>
-
-            <!-- PANIER -->
-            <div class="panier">
-                <a href="./6panier.html">
-                    🛒 <span data-i18n="monPanier">Mon panier</span>
-                    <span id="compteur-panier">0</span>
-                </a>
-            </div>
-
+            <button
+                type="button"
+                id="bouton-recherche"
+                data-i18n="boutonRecherche"
+            >
+                Rechercher
+            </button>
         </div>
 
-        <!-- MENU DE NAVIGATION -->
-        <nav>
-            <a href="./1index.html" class="active" data-i18n="accueil">Accueil</a>
-            <a href="./2homme.html" data-i18n="homme">Homme</a>
-            <a href="./3femme.html" data-i18n="femme">Femme</a>
-            <a href="./4nouveautes.html" data-i18n="nouveautes">Nouveautés</a>
-            <a href="./5promotions.html" data-i18n="promotions">Promotions</a>
+        <!-- PANIER -->
+        <div class="panier">
+            <a href="./6panier.html">
+                <span class="panier-icone">🛒</span>
+                <span class="panier-texte" data-i18n="monPanier">
+                    Mon panier
+                </span>
+                <span class="panier-compteur" id="compteur-panier">0</span>
+            </a>
+        </div>
 
-            <!-- SÉLECTEUR DE LANGUE -->
-            <div class="selecteur-langue">
-                <select id="choix-langue" aria-label="Choisir la langue">
-                    <option value="fr">🇫🇷 Français</option>
-                    <option value="ar">🇩🇿 العربية</option>
-                    <option value="en">🇬🇧 English</option>
-                </select>
-            </div>
-        </nav>
+    </div>
 
-    </header>
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="./1index.html" class="active" data-i18n="accueil">Accueil</a>
+        <a href="./2homme.html" data-i18n="homme">Homme</a>
+        <a href="./3femme.html" data-i18n="femme">Femme</a>
+        <a href="./4nouveautes.html" data-i18n="nouveautes">Nouveautés</a>
+        <a href="./5promotions.html" data-i18n="promotions">Promotions</a>
+
+        <div class="selecteur-langue">
+            <select id="choix-langue" aria-label="Choisir la langue">
+                <option value="fr">🇫🇷 Français</option>
+                <option value="ar">🇩🇿 العربية</option>
+                <option value="en">🇬🇧 English</option>
+            </select>
+        </div>
+    </nav>
+
+</header>
+
 
 
     <!-- =====================================

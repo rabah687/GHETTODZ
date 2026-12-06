@@ -1,18 +1,41 @@
- <!DOCTYPE html>
-<html lang="fr">
+ 
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>GHETTODZ | Nouveautés</title>
-
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-        
+        .langue-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-</style>
+        #choix-langue {
+            background: #111;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+        }
+
+        #choix-langue option {
+            background: #111;
+            color: #d4af37;
+        }
+
+        #choix-langue:focus {
+            box-shadow: 0 0 10px rgba(212, 175, 55, .4);
+        }
+    </style>
 </head>
 
 <body>
@@ -38,28 +61,42 @@
             </div>
 
             <div class="recherche">
-                <input type="text" placeholder="Rechercher un produit...">
-                <button type="button">Rechercher</button>
+                <input
+                    type="text"
+                    id="recherche-produit"
+                    placeholder="Rechercher un produit..."
+                    aria-label="Rechercher un produit"
+                >
+                <button type="button" id="bouton-recherche">
+                    Rechercher
+                </button>
+            </div>
+
+            <div class="langue-container">
+                <select id="choix-langue" aria-label="Choisir la langue">
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="ar">🇩🇿 العربية</option>
+                    <option value="en">🇬🇧 English</option>
+                </select>
             </div>
 
             <div class="panier">
                 <a href="./6panier.html">
-                    🛒 Mon panier
+                    🛒 <span id="texte-panier">Mon panier</span>
                     <span id="compteur-panier">0</span>
                 </a>
             </div>
 
         </div>
 
-     
-<nav>
-    <a href="./1index.html">Accueil</a>
-    <a href="./2homme.html">Homme</a>
-    <a href="./3femme.html">Femme</a>
-    <a href="./4nouveautes.html" class="active">Nouveautés</a>
-    <a href="./5promotions.html">Promotions</a>
-</nav>
-  
+        <nav>
+            <a href="./1index.html">Accueil</a>
+            <a href="./2homme.html">Homme</a>
+            <a href="./3femme.html">Femme</a>
+            <a href="./4nouveautes.html" class="active">Nouveautés</a>
+            <a href="./5promotions.html">Promotions</a>
+        </nav>
+
     </header>
 
 
@@ -68,9 +105,9 @@
 
         <section class="collection-homme">
 
-            <h2>COLLECTION NOUVEAUTÉS</h2>
+            <h2 id="titre-banniere">COLLECTION NOUVEAUTÉS</h2>
 
-            <p>
+            <p id="texte-banniere">
                 Découvrez les dernières nouveautés GHETTODZ.
                 Des pièces sélectionnées pour affirmer votre identité.
             </p>
@@ -78,16 +115,15 @@
         </section>
 
 
-        <!-- SECTION NOS ARTICLES -->
         <section class="ensembles">
 
             <div class="ensembles-titre">
 
-                <p>EXCLUSIVITÉ GHETTODZ</p>
+                <p id="titre-exclusivite">EXCLUSIVITÉ GHETTODZ</p>
 
-                <h2>NOUVELLES COLLECTIONS</h2>
+                <h2 id="titre-collection">NOUVELLES COLLECTIONS</h2>
 
-                <span>
+                <span id="sous-titre-collection">
                     Découvrez nos dernières pièces et adoptez votre style.
                 </span>
 
@@ -110,9 +146,7 @@
 
                     <span class="prix-produit">6 500 DA</span>
 
-                    <p>
-                        Un style moderne pour affirmer votre identité.
-                    </p>
+                    <p>Un style moderne pour affirmer votre identité.</p>
 
                     <label for="taille-nouveaute-01">
                         Choisir une taille :
@@ -148,9 +182,7 @@
 
                     <span class="prix-produit">7 800 DA</span>
 
-                    <p>
-                        Élégance et raffinement pour un look unique.
-                    </p>
+                    <p>Élégance et raffinement pour un look unique.</p>
 
                     <label for="taille-nouveaute-02">
                         Choisir une taille :
@@ -186,9 +218,7 @@
 
                     <span class="prix-produit">5 000 DA</span>
 
-                    <p>
-                        Une pièce tendance avec une finition élégante.
-                    </p>
+                    <p>Une pièce tendance avec une finition élégante.</p>
 
                     <label for="taille-nouveaute-03">
                         Choisir une taille :
@@ -224,9 +254,7 @@
 
                     <span class="prix-produit">4 900 DA</span>
 
-                    <p>
-                        Un look streetwear confortable et moderne.
-                    </p>
+                    <p>Un look streetwear confortable et moderne.</p>
 
                     <label for="taille-nouveaute-04">
                         Choisir une taille :
@@ -269,7 +297,7 @@
                     YOUR STYLE, YOUR IDENTITY
                 </p>
 
-                <p>
+                <p id="footer-description">
                     Découvrez votre style avec GHETTODZ.
                     Des collections sélectionnées pour affirmer
                     votre identité.
@@ -280,25 +308,25 @@
 
             <div class="footer-colonne">
 
-                <h3>LIENS RAPIDES</h3>
+                <h3 id="footer-liens-titre">LIENS RAPIDES</h3>
 
-                <a href="./1index.html">Accueil</a>
-                <a href="./2homme.html">Collection Homme</a>
-                <a href="./3femme.html">Collection Femme</a>
-                <a href="./4nouveautes.html">Nouveautés</a>
-                <a href="./5promotions.html">Promotions</a>
+                <a href="./1index.html" id="footer-accueil">Accueil</a>
+                <a href="./2homme.html" id="footer-homme">Collection Homme</a>
+                <a href="./3femme.html" id="footer-femme">Collection Femme</a>
+                <a href="./4nouveautes.html" id="footer-nouveautes">Nouveautés</a>
+                <a href="./5promotions.html" id="footer-promotions">Promotions</a>
 
             </div>
 
 
             <div class="footer-colonne">
 
-                <h3>SERVICE CLIENT</h3>
+                <h3 id="footer-service-titre">SERVICE CLIENT</h3>
 
-                <a href="./6panier.html">Mon panier</a>
+                <a href="./6panier.html" id="footer-panier">Mon panier</a>
 
-                <p>🚚 Livraison disponible dans les 69 wilayas</p>
-                <p>📦 Livraison à domicile ou au bureau</p>
+                <p id="footer-livraison">🚚 Livraison disponible dans les 69 wilayas</p>
+                <p id="footer-domicile">📦 Livraison à domicile ou au bureau</p>
                 <p>☎ 0553 75 22 41</p>
 
             </div>
@@ -306,7 +334,7 @@
 
             <div class="footer-colonne">
 
-                <h3>LE FONDATEUR</h3>
+                <h3 id="footer-fondateur">LE FONDATEUR</h3>
 
                 <a
                     href="https://www.facebook.com/share/1CaZS4HeXD/?mibextid=wwXIfr"
@@ -339,7 +367,9 @@
 
         <div class="footer-bas">
 
-            <p>© 2026 GHETTODZ — Tous droits réservés.</p>
+            <p id="footer-copyright">
+                © 2026 GHETTODZ — Tous droits réservés.
+            </p>
 
             <p>YOUR STYLE, YOUR IDENTITY</p>
 
@@ -348,13 +378,16 @@
     </footer>
 
 
-    <!-- JAVASCRIPT NOUVEAUTÉS -->
+    <!-- JAVASCRIPT GHETTODZ NOUVEAUTÉS -->
     <script>
     (function () {
 
         "use strict";
 
         const CLE_PANIER = "panierGHETTODZ";
+        const CLE_LANGUE = "langueGHETTODZ";
+
+        let langueActuelle = "fr";
 
         const produitsNouveautes = [
 
@@ -391,6 +424,232 @@
             }
 
         ];
+
+
+        // =====================================
+        // TRADUCTIONS
+        // =====================================
+
+        const traductions = {
+
+            fr: {
+                recherche: "Rechercher un produit...",
+                boutonRecherche: "Rechercher",
+                panier: "Mon panier",
+
+                accueil: "Accueil",
+                homme: "Homme",
+                femme: "Femme",
+                nouveautes: "Nouveautés",
+                promotions: "Promotions",
+
+                annonce: [
+                    "🔥 Bienvenue chez GHETTODZ",
+                    "🚚 Livraison disponible 68 wilaya",
+                    "🛍️ Découvrez nos nouvelles collections",
+                    "✨ COLLECTION NOUVEAUTÉS",
+                    "📞 0553 75 22 41"
+                ],
+
+                titreBanniere: "COLLECTION NOUVEAUTÉS",
+                texteBanniere: "Découvrez les dernières nouveautés GHETTODZ. Des pièces sélectionnées pour affirmer votre identité.",
+
+                exclusivite: "EXCLUSIVITÉ GHETTODZ",
+                titreCollection: "NOUVELLES COLLECTIONS",
+                sousTitre: "Découvrez nos dernières pièces et adoptez votre style.",
+
+                choisirTaille: "Choisir une taille :",
+                choisir: "Choisir",
+                ajouter: "AJOUTER AU PANIER",
+
+                erreurTaille: "⚠️ Veuillez choisir une taille.",
+                ajoute: "✓ Article ajouté au panier !",
+
+                produits: [
+                    {
+                        nom: "Nouvel Ensemble",
+                        description: "Un style moderne pour affirmer votre identité."
+                    },
+                    {
+                        nom: "Nouvelle Robe",
+                        description: "Élégance et raffinement pour un look unique."
+                    },
+                    {
+                        nom: "Nouvelle Veste",
+                        description: "Une pièce tendance avec une finition élégante."
+                    },
+                    {
+                        nom: "Nouveau Cargo",
+                        description: "Un look streetwear confortable et moderne."
+                    }
+                ],
+
+                footerDescription: "Découvrez votre style avec GHETTODZ. Des collections sélectionnées pour affirmer votre identité.",
+                footerLiens: "LIENS RAPIDES",
+                footerAccueil: "Accueil",
+                footerHomme: "Collection Homme",
+                footerFemme: "Collection Femme",
+                footerNouveautes: "Nouveautés",
+                footerPromotions: "Promotions",
+                footerService: "SERVICE CLIENT",
+                footerPanier: "Mon panier",
+                footerLivraison: "🚚 Livraison disponible dans les 69 wilayas",
+                footerDomicile: "📦 Livraison à domicile ou au bureau",
+                footerFondateur: "LE FONDATEUR",
+                copyright: "© 2026 GHETTODZ — Tous droits réservés."
+            },
+
+
+            en: {
+                recherche: "Search for a product...",
+                boutonRecherche: "Search",
+                panier: "My cart",
+
+                accueil: "Home",
+                homme: "Men",
+                femme: "Women",
+                nouveautes: "New arrivals",
+                promotions: "Promotions",
+
+                annonce: [
+                    "🔥 Welcome to GHETTODZ",
+                    "🚚 Delivery available in 68 wilayas",
+                    "🛍️ Discover our new collections",
+                    "✨ NEW ARRIVALS COLLECTION",
+                    "📞 0553 75 22 41"
+                ],
+
+                titreBanniere: "NEW ARRIVALS COLLECTION",
+                texteBanniere: "Discover the latest GHETTODZ arrivals. Selected pieces to express your identity.",
+
+                exclusivite: "GHETTODZ EXCLUSIVE",
+                titreCollection: "NEW COLLECTIONS",
+                sousTitre: "Discover our latest pieces and embrace your style.",
+
+                choisirTaille: "Choose a size:",
+                choisir: "Choose",
+                ajouter: "ADD TO CART",
+
+                erreurTaille: "⚠️ Please choose a size.",
+                ajoute: "✓ Item added to cart!",
+
+                produits: [
+                    {
+                        nom: "New Outfit",
+                        description: "A modern style to express your identity."
+                    },
+                    {
+                        nom: "New Dress",
+                        description: "Elegance and refinement for a unique look."
+                    },
+                    {
+                        nom: "New Jacket",
+                        description: "A trendy piece with an elegant finish."
+                    },
+                    {
+                        nom: "New Cargo Pants",
+                        description: "A comfortable and modern streetwear look."
+                    }
+                ],
+
+                footerDescription: "Discover your style with GHETTODZ. Collections selected to express your identity.",
+                footerLiens: "QUICK LINKS",
+                footerAccueil: "Home",
+                footerHomme: "Men's Collection",
+                footerFemme: "Women's Collection",
+                footerNouveautes: "New arrivals",
+                footerPromotions: "Promotions",
+                footerService: "CUSTOMER SERVICE",
+                footerPanier: "My cart",
+                footerLivraison: "🚚 Delivery available in all 69 wilayas",
+                footerDomicile: "📦 Home or office delivery",
+                footerFondateur: "THE FOUNDER",
+                copyright: "© 2026 GHETTODZ — All rights reserved."
+            },
+
+
+            ar: {
+                recherche: "ابحث عن منتج...",
+                boutonRecherche: "بحث",
+                panier: "سلتي",
+
+                accueil: "الرئيسية",
+                homme: "رجال",
+                femme: "نساء",
+                nouveautes: "وصل حديثاً",
+                promotions: "التخفيضات",
+
+                annonce: [
+                    "🔥 مرحباً بكم في GHETTODZ",
+                    "🚚 التوصيل متوفر إلى 68 ولاية",
+                    "🛍️ اكتشفوا مجموعاتنا الجديدة",
+                    "✨ مجموعة المنتجات الجديدة",
+                    "📞 0553 75 22 41"
+                ],
+
+                titreBanniere: "مجموعة المنتجات الجديدة",
+                texteBanniere: "اكتشفوا أحدث منتجات GHETTODZ. قطع مختارة للتعبير عن هويتكم.",
+
+                exclusivite: "حصرياً لدى GHETTODZ",
+                titreCollection: "المجموعات الجديدة",
+                sousTitre: "اكتشفوا أحدث قطعنا واختاروا أسلوبكم.",
+
+                choisirTaille: "اختر المقاس:",
+                choisir: "اختر",
+                ajouter: "أضف إلى السلة",
+
+                erreurTaille: "⚠️ يرجى اختيار المقاس.",
+                ajoute: "✓ تمت إضافة المنتج إلى السلة!",
+
+                produits: [
+                    {
+                        nom: "طقم جديد",
+                        description: "أسلوب عصري للتعبير عن هويتك."
+                    },
+                    {
+                        nom: "فستان جديد",
+                        description: "الأناقة والرقي لإطلالة مميزة."
+                    },
+                    {
+                        nom: "سترة جديدة",
+                        description: "قطعة عصرية بلمسة نهائية أنيقة."
+                    },
+                    {
+                        nom: "بنطال كارغو جديد",
+                        description: "إطلالة ستريت وير مريحة وعصرية."
+                    }
+                ],
+
+                footerDescription: "اكتشف أسلوبك مع GHETTODZ. مجموعات مختارة للتعبير عن هويتك.",
+                footerLiens: "روابط سريعة",
+                footerAccueil: "الرئيسية",
+                footerHomme: "مجموعة الرجال",
+                footerFemme: "مجموعة النساء",
+                footerNouveautes: "وصل حديثاً",
+                footerPromotions: "التخفيضات",
+                footerService: "خدمة العملاء",
+                footerPanier: "سلتي",
+                footerLivraison: "🚚 التوصيل متوفر إلى 69 ولاية",
+                footerDomicile: "📦 التوصيل إلى المنزل أو المكتب",
+                footerFondateur: "المؤسس",
+                copyright: "© 2026 GHETTODZ — جميع الحقوق محفوظة."
+            }
+
+        };
+
+
+        // =====================================
+        // ÉLÉMENTS DE LA PAGE
+        // =====================================
+
+        const selectLangue = document.getElementById("choix-langue");
+
+        const champRecherche = document.getElementById("recherche-produit");
+        const boutonRecherche = document.getElementById("bouton-recherche");
+
+        const cartes = Array.from(
+            document.querySelectorAll("#grille-nouveautes .ensemble-carte")
+        );
 
 
         // =====================================
@@ -491,17 +750,15 @@
             const bouton = document.createElement("button");
             bouton.type = "button";
             bouton.className = "menu-pointure-trigger";
-
             bouton.setAttribute("aria-expanded", "false");
 
             const texte = document.createElement("span");
             texte.className = "menu-pointure-texte";
-            texte.textContent = "Choisir une taille";
+            texte.textContent = traductions[langueActuelle].choisirTaille.replace(":", "");
 
             const fleche = document.createElement("span");
             fleche.className = "menu-pointure-fleche";
             fleche.textContent = "⌄";
-
             fleche.setAttribute("aria-hidden", "true");
 
             bouton.append(texte, fleche);
@@ -510,21 +767,14 @@
             liste.className = "menu-pointure-options";
 
 
-            // FERMER LE MENU
-
             function fermerMenu() {
 
                 menu.classList.remove("ouvert");
 
-                bouton.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
+                bouton.setAttribute("aria-expanded", "false");
 
             }
 
-
-            // OUVRIR LE MENU
 
             function ouvrirMenu() {
 
@@ -539,97 +789,67 @@
                     );
 
                     if (autreBouton) {
-
-                        autreBouton.setAttribute(
-                            "aria-expanded",
-                            "false"
-                        );
-
+                        autreBouton.setAttribute("aria-expanded", "false");
                     }
 
                 });
 
                 menu.classList.add("ouvert");
-
-                bouton.setAttribute(
-                    "aria-expanded",
-                    "true"
-                );
+                bouton.setAttribute("aria-expanded", "true");
 
             }
 
 
-            // CRÉER LES OPTIONS DE TAILLES
+            Array.from(select.options).forEach(function (option) {
 
-            Array.from(select.options).forEach(
-                function (option) {
+                if (!option.value) return;
 
-                    if (!option.value) return;
+                const choix = document.createElement("button");
 
-                    const choix = document.createElement("button");
+                choix.type = "button";
+                choix.className = "menu-pointure-option";
+                choix.textContent = option.textContent.trim();
 
-                    choix.type = "button";
-                    choix.className = "menu-pointure-option";
-                    choix.textContent = option.textContent.trim();
+                choix.addEventListener("click", function () {
 
-                    choix.addEventListener(
-                        "click",
-                        function () {
+                    select.value = option.value;
+                    texte.textContent = option.value;
 
-                            select.value = option.value;
+                    liste.querySelectorAll(
+                        ".menu-pointure-option"
+                    ).forEach(function (element) {
+                        element.classList.remove("selectionnee");
+                    });
 
-                            texte.textContent = option.textContent.trim();
+                    choix.classList.add("selectionnee");
 
-                            liste.querySelectorAll(
-                                ".menu-pointure-option"
-                            ).forEach(function (element) {
-
-                                element.classList.remove("selectionnee");
-
-                            });
-
-                            choix.classList.add("selectionnee");
-
-                            select.dispatchEvent(
-                                new Event("change", {
-                                    bubbles: true
-                                })
-                            );
-
-                            fermerMenu();
-
-                        }
+                    select.dispatchEvent(
+                        new Event("change", { bubbles: true })
                     );
 
-                    liste.appendChild(choix);
+                    fermerMenu();
 
+                });
+
+                liste.appendChild(choix);
+
+            });
+
+
+            bouton.addEventListener("click", function () {
+
+                if (menu.classList.contains("ouvert")) {
+                    fermerMenu();
+                } else {
+                    ouvrirMenu();
                 }
-            );
 
-
-            // CLIC SUR LE BOUTON
-
-            bouton.addEventListener(
-                "click",
-                function () {
-
-                    if (menu.classList.contains("ouvert")) {
-                        fermerMenu();
-                    } else {
-                        ouvrirMenu();
-                    }
-
-                }
-            );
+            });
 
 
             select.parentNode.insertBefore(menu, select);
 
-            menu.append(
-                bouton,
-                liste,
-                select
-            );
+            menu.append(bouton, liste, select);
 
             select.classList.add("menu-pointure-select-cache");
             select.dataset.menuAnime = "oui";
@@ -641,200 +861,457 @@
 
             if (label) {
 
-                label.addEventListener(
-                    "click",
-                    function (event) {
+                label.addEventListener("click", function (event) {
 
-                        event.preventDefault();
-                        ouvrirMenu();
+                    event.preventDefault();
+                    ouvrirMenu();
 
-                    }
-                );
+                });
 
             }
 
             return {
                 ouvrir: ouvrirMenu,
-                fermer: fermerMenu
+                fermer: fermerMenu,
+                texte: texte,
+                select: select
             };
 
         }
 
 
         // =====================================
-        // ACTIVER LES 4 PRODUITS
+        // CRÉER LES MENUS DES 4 PRODUITS
         // =====================================
 
-        produitsNouveautes.forEach(
-            function (produit) {
+        const menusTailles = {};
 
+        produitsNouveautes.forEach(function (produit) {
+
+            const selectTaille = document.getElementById(
+                "taille-nouveaute-" + produit.id
+            );
+
+            if (selectTaille) {
+                menusTailles[produit.id] = creerMenuAnime(selectTaille);
+            }
+
+        });
+
+
+        // =====================================
+        // TRADUIRE LA PAGE
+        // =====================================
+
+        function traduirePage(langue) {
+
+            if (!traductions[langue]) {
+                langue = "fr";
+            }
+
+            langueActuelle = langue;
+
+            const t = traductions[langue];
+
+            document.documentElement.lang = langue;
+            document.documentElement.dir = langue === "ar" ? "rtl" : "ltr";
+
+            document.title = langue === "fr"
+                ? "GHETTODZ | Nouveautés"
+                : langue === "en"
+                    ? "GHETTODZ | New Arrivals"
+                    : "GHETTODZ | وصل حديثاً";
+
+
+            // HEADER ET ANNONCE
+
+            document.querySelectorAll(".annonce-texte span").forEach(
+                function (element, index) {
+                    if (t.annonce[index]) {
+                        element.textContent = t.annonce[index];
+                    }
+                }
+            );
+
+
+            // RECHERCHE
+
+            if (champRecherche) {
+                champRecherche.placeholder = t.recherche;
+                champRecherche.setAttribute("aria-label", t.recherche);
+            }
+
+            if (boutonRecherche) {
+                boutonRecherche.textContent = t.boutonRecherche;
+            }
+
+
+            // PANIER
+
+            document.getElementById("texte-panier").textContent = t.panier;
+
+
+            // NAVIGATION
+
+            const liensNav = document.querySelectorAll("header nav a");
+
+            if (liensNav.length >= 5) {
+                liensNav[0].textContent = t.accueil;
+                liensNav[1].textContent = t.homme;
+                liensNav[2].textContent = t.femme;
+                liensNav[3].textContent = t.nouveautes;
+                liensNav[4].textContent = t.promotions;
+            }
+
+
+            // BANNIÈRE
+
+            document.getElementById("titre-banniere").textContent =
+                t.titreBanniere;
+
+            document.getElementById("texte-banniere").textContent =
+                t.texteBanniere;
+
+
+            // TITRES DE LA COLLECTION
+
+            document.getElementById("titre-exclusivite").textContent =
+                t.exclusivite;
+
+            document.getElementById("titre-collection").textContent =
+                t.titreCollection;
+
+            document.getElementById("sous-titre-collection").textContent =
+                t.sousTitre;
+
+
+            // PRODUITS
+
+            produitsNouveautes.forEach(function (produit, index) {
+
+                const carte = document.querySelector(
+                    "#ajouter-nouveaute-" + produit.id
+                )?.closest(".ensemble-carte");
+
+                if (!carte) return;
+
+                const traductionProduit = t.produits[index];
+
+                const titre = carte.querySelector("h3");
+                const description = carte.querySelector("h3 + span + p");
+                const label = carte.querySelector("label");
+                const select = carte.querySelector("select");
                 const bouton = document.getElementById(
                     "ajouter-nouveaute-" + produit.id
                 );
 
-                const selectTaille = document.getElementById(
-                    "taille-nouveaute-" + produit.id
+                if (titre) {
+                    titre.textContent = traductionProduit.nom;
+                }
+
+                if (description) {
+                    description.textContent = traductionProduit.description;
+                }
+
+                if (label) {
+                    label.textContent = t.choisirTaille;
+                }
+
+                if (select && select.options.length > 0) {
+                    select.options[0].textContent = t.choisir;
+                }
+
+                if (bouton) {
+                    bouton.textContent = t.ajouter;
+                }
+
+                const menu = menusTailles[produit.id];
+
+                if (menu) {
+
+                    if (select.value) {
+                        menu.texte.textContent = select.value;
+                    } else {
+                        menu.texte.textContent =
+                            t.choisirTaille.replace(":", "");
+                    }
+
+                }
+
+            });
+
+
+            // FOOTER
+
+            document.getElementById("footer-description").textContent =
+                t.footerDescription;
+
+            document.getElementById("footer-liens-titre").textContent =
+                t.footerLiens;
+
+            document.getElementById("footer-accueil").textContent =
+                t.footerAccueil;
+
+            document.getElementById("footer-homme").textContent =
+                t.footerHomme;
+
+            document.getElementById("footer-femme").textContent =
+                t.footerFemme;
+
+            document.getElementById("footer-nouveautes").textContent =
+                t.footerNouveautes;
+
+            document.getElementById("footer-promotions").textContent =
+                t.footerPromotions;
+
+            document.getElementById("footer-service-titre").textContent =
+                t.footerService;
+
+            document.getElementById("footer-panier").textContent =
+                t.footerPanier;
+
+            document.getElementById("footer-livraison").textContent =
+                t.footerLivraison;
+
+            document.getElementById("footer-domicile").textContent =
+                t.footerDomicile;
+
+            document.getElementById("footer-fondateur").textContent =
+                t.footerFondateur;
+
+            document.getElementById("footer-copyright").textContent =
+                t.copyright;
+
+
+            // MÉMORISER LA LANGUE
+
+            localStorage.setItem(CLE_LANGUE, langue);
+
+            if (selectLangue) {
+                selectLangue.value = langue;
+            }
+
+        }
+
+
+        // =====================================
+        // ACTIVER LES BOUTONS AJOUTER AU PANIER
+        // =====================================
+
+        produitsNouveautes.forEach(function (produit) {
+
+            const bouton = document.getElementById(
+                "ajouter-nouveaute-" + produit.id
+            );
+
+            const selectTaille = document.getElementById(
+                "taille-nouveaute-" + produit.id
+            );
+
+            const message = document.getElementById(
+                "message-nouveaute-" + produit.id
+            );
+
+            if (!bouton || !selectTaille || !message) {
+
+                console.error(
+                    "Éléments manquants pour :",
+                    produit.nom
                 );
 
-                const message = document.getElementById(
-                    "message-nouveaute-" + produit.id
-                );
+                return;
+
+            }
 
 
-                if (!bouton || !selectTaille || !message) {
+            const menuTaille = menusTailles[produit.id];
 
-                    console.error(
-                        "Éléments manquants pour :",
-                        produit.nom
-                    );
+
+            bouton.addEventListener("click", function (event) {
+
+                event.preventDefault();
+
+                const taille = selectTaille.value;
+                const t = traductions[langueActuelle];
+
+                if (!taille) {
+
+                    message.textContent = t.erreurTaille;
+                    message.style.color = "#d4af37";
+
+                    if (menuTaille) {
+                        menuTaille.ouvrir();
+                    }
 
                     return;
 
                 }
 
 
-                const menuTaille = creerMenuAnime(selectTaille);
+                const panier = lirePanier();
+
+                panier.push({
+
+                    nom: produit.nom,
+                    prix: produit.prix,
+                    couleur: produit.couleur,
+                    taille: taille,
+                    image: produit.image,
+                    quantite: 1
+
+                });
 
 
-                // AJOUTER AU PANIER
+                if (!sauvegarderPanier(panier)) {
+                    return;
+                }
 
-                bouton.addEventListener(
-                    "click",
-                    function (event) {
+                actualiserCompteur();
 
-                        event.preventDefault();
+                message.textContent = t.ajoute;
+                message.style.color = "#d4af37";
 
-                        const taille = selectTaille.value;
-
-                        if (!taille) {
-
-                            message.textContent =
-                                "⚠️ Veuillez choisir une taille.";
-
-                            message.style.color = "#d4af37";
-
-                            if (menuTaille) {
-                                menuTaille.ouvrir();
-                            }
-
-                            return;
-
-                        }
+            });
 
 
-                        const panier = lirePanier();
+            selectTaille.addEventListener("change", function () {
+                message.textContent = "";
+            });
 
-                        panier.push({
-
-                            nom: produit.nom,
-                            prix: produit.prix,
-                            couleur: produit.couleur,
-                            taille: taille,
-                            image: produit.image,
-                            quantite: 1
-
-                        });
+        });
 
 
-                        if (!sauvegarderPanier(panier)) {
-                            return;
-                        }
+        // =====================================
+        // CHANGEMENT DE LANGUE
+        // =====================================
 
-                        actualiserCompteur();
+        if (selectLangue) {
 
-                        message.textContent =
-                            "✓ Article ajouté au panier !";
+            selectLangue.addEventListener("change", function () {
+                traduirePage(this.value);
+            });
 
-                        message.style.color = "#d4af37";
-
-                    }
-                );
+        }
 
 
-                // EFFACER LE MESSAGE APRÈS LE CHOIX
+        // =====================================
+        // RECHERCHE DES PRODUITS
+        // =====================================
 
-                selectTaille.addEventListener(
-                    "change",
-                    function () {
+        function normaliserTexte(texte) {
 
-                        message.textContent = "";
+            return String(texte || "")
+                .toLocaleLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
 
-                    }
-                );
+        }
 
-            }
-        );
+
+        function rechercherProduits() {
+
+            const terme = normaliserTexte(
+                champRecherche ? champRecherche.value : ""
+            );
+
+            cartes.forEach(function (carte) {
+
+                const titre = carte.querySelector("h3")?.textContent || "";
+                const description = carte.querySelector("h3 + span + p")?.textContent || "";
+
+                const contenu = normaliserTexte(titre + " " + description);
+
+                carte.style.display =
+                    (!terme || contenu.includes(terme)) ? "" : "none";
+
+            });
+
+        }
+
+
+        if (champRecherche) {
+
+            champRecherche.addEventListener(
+                "input",
+                rechercherProduits
+            );
+
+            champRecherche.addEventListener("keydown", function (event) {
+
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    rechercherProduits();
+                }
+
+            });
+
+        }
+
+
+        if (boutonRecherche) {
+            boutonRecherche.addEventListener("click", rechercherProduits);
+        }
 
 
         // =====================================
         // FERMER LES MENUS EN CLIQUANT AILLEURS
         // =====================================
 
-        document.addEventListener(
-            "click",
-            function (event) {
+        document.addEventListener("click", function (event) {
 
-                if (
-                    !event.target.closest(
-                        "#grille-nouveautes .menu-pointure"
-                    )
-                ) {
+            if (
+                !event.target.closest(
+                    "#grille-nouveautes .menu-pointure"
+                )
+            ) {
 
-                    document.querySelectorAll(
-                        "#grille-nouveautes .menu-pointure.ouvert"
-                    ).forEach(function (menu) {
+                document.querySelectorAll(
+                    "#grille-nouveautes .menu-pointure.ouvert"
+                ).forEach(function (menu) {
 
-                        menu.classList.remove("ouvert");
+                    menu.classList.remove("ouvert");
 
-                        const bouton = menu.querySelector(
-                            ".menu-pointure-trigger"
-                        );
+                    const bouton = menu.querySelector(
+                        ".menu-pointure-trigger"
+                    );
 
-                        if (bouton) {
+                    if (bouton) {
+                        bouton.setAttribute("aria-expanded", "false");
+                    }
 
-                            bouton.setAttribute(
-                                "aria-expanded",
-                                "false"
-                            );
-
-                        }
-
-                    });
-
-                }
+                });
 
             }
-        );
+
+        });
 
 
         // =====================================
-        // INITIALISATION DU COMPTEUR
+        // INITIALISATION
         // =====================================
 
         actualiserCompteur();
 
-        window.addEventListener(
-            "storage",
-            function (event) {
+        const langueEnregistree = localStorage.getItem(CLE_LANGUE);
 
-                if (event.key === CLE_PANIER) {
-                    actualiserCompteur();
-                }
+        const langueInitiale =
+            traductions[langueEnregistree] ? langueEnregistree : "fr";
 
+        traduirePage(langueInitiale);
+
+
+        window.addEventListener("storage", function (event) {
+
+            if (event.key === CLE_PANIER) {
+                actualiserCompteur();
             }
-        );
+
+        });
 
 
-        console.log(
-            "GHETTODZ NOUVEAUTES : 4 produits activés."
-        );
-
-        console.log(
-            "Menus de tailles créés :",
-            document.querySelectorAll(
-                "#grille-nouveautes .menu-pointure"
-            ).length
-        );
+        console.log("GHETTODZ NOUVEAUTÉS : 4 produits activés.");
+        console.log("Traduction FR / EN / AR activée.");
 
     })();
     </script>

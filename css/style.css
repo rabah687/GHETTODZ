@@ -9147,3 +9147,189 @@ main {
         font-size: 11px;
     }
 }
+
+/* =====================================
+   SÉLECTEUR DE LANGUE GHETTODZ
+===================================== */
+
+.langue-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#choix-langue {
+    background: #111;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    outline: none;
+}
+
+#choix-langue option {
+    background: #111;
+    color: #d4af37;
+}
+
+#choix-langue:focus {
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+/* Direction arabe */
+html[dir="rtl"] {
+    direction: rtl;
+}
+
+html[dir="rtl"] body {
+    text-align: right;
+}
+
+
+
+/* =========================================
+   FOOTER GHETTODZ — PREMIUM
+========================================= */
+
+.footer-ghettodz {
+    width: 100%;
+    background: linear-gradient(135deg, #080808, #151515);
+    color: #ddd;
+    border-top: 1px solid rgba(198, 164, 92, 0.4);
+    padding: 45px 6% 0;
+    box-sizing: border-box;
+}
+
+.footer-contenu {
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 35px;
+    padding-bottom: 35px;
+}
+
+.footer-colonne {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    min-width: 0;
+}
+
+.footer-identite h2 {
+    color: #c6a45c;
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.footer-slogan {
+    color: #c6a45c !important;
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: isolate;
+    letter-spacing: 1px;
+}
+
+.footer-colonne h3 {
+    color: #c6a45c;
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin: 0 0 7px;
+}
+
+.footer-colonne p {
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.footer-colonne a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.footer-colonne a:hover {
+    color: #c6a45c;
+    transform: translateX(4px);
+}
+
+.footer-bas {
+    max-width: 1400px;
+    margin: auto;
+    padding: 20px 0;
+    border-top: 1px solid rgba(198, 164, 92, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-bas p {
+    color: #999;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* =========================================
+   LANGUE ARABE
+========================================= */
+
+.langue-arabe .footer-ghettodz {
+    direction: rtl;
+    text-align: right;
+}
+
+.langue-arabe .footer-colonne {
+    align-items: flex-start;
+}
+
+.langue-arabe .footer-colonne a:hover {
+    transform: translateX(-4px);
+}
+
+.langue-arabe .footer-bas {
+    direction: rtl;
+}
+
+/* =========================================
+   TABLETTES
+========================================= */
+
+@media (max-width: 900px) {
+    .footer-contenu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+}
+
+/* =========================================
+   TELEPHONES
+========================================= */
+
+@media (max-width: 600px) {
+    .footer-ghettodz {
+        padding: 35px 22px 0;
+    }
+
+    .footer-contenu {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .footer-identite h2 {
+        font-size: 26px;
+    }
+
+    .footer-bas {
+        flex-direction: column;
+        text-align: center;
+    }
+}
