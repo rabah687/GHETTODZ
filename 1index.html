@@ -12,92 +12,155 @@
     <!-- CSS GÉNÉRAL -->
     <link rel="stylesheet" href="css/style.css">
 
-    <style>
-        /* =====================================
-           SÉLECTEUR DE LANGUE GHETTODZ
-        ====================================== */
+    
+<style>
+    /* =====================================
+       GHETTODZ — SÉLECTEUR DE LANGUE
+    ====================================== */
 
-        .selecteur-langue {
-            position: relative;
-            z-index: 1000;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            height: 34px;
-            padding: 0 9px;
-            background: linear-gradient(145deg, #1b1b1b, #080808);
-            border: 1px solid #b89645;
-            border-radius: 20px;
-            flex-shrink: 0;
-            transition: 0.3s ease;
+    .selecteur-langue {
+        position: relative;
+        z-index: 1000;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: row !important;
+        direction: ltr !important;
+        gap: 12px;
+
+        width: 156px !important;
+        min-width: 156px !important;
+        height: 64px !important;
+
+        margin: 0 8px !important;
+        padding: 0 12px !important;
+
+        background: linear-gradient(
+            145deg,
+            #30270b,
+            #17140b,
+            #493908
+        ) !important;
+
+        border: 1px solid #e0c000 !important;
+        border-radius: 20px !important;
+
+        box-shadow: inset 0 0 15px rgba(212,175,0,.25);
+        box-sizing: border-box;
+        flex-shrink: 0;
+        transition: all .3s ease;
+    }
+
+    /* ORDRE DES ÉLÉMENTS */
+    .selecteur-langue .icone-langue {
+        order: 1 !important;
+        font-size: 27px !important;
+        line-height: 1;
+        transition: transform .4s ease;
+    }
+
+    .selecteur-langue select {
+        order: 2 !important;
+
+        width: 55px !important;
+        min-width: 55px !important;
+        height: 42px !important;
+        padding: 0 !important;
+
+        color: #d4af37 !important;
+        background: transparent !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+
+        font-family: Arial, sans-serif;
+        font-size: 19px !important;
+        font-weight: 800 !important;
+        text-align: center;
+
+        appearance: none;
+        -webkit-appearance: none;
+        cursor: pointer;
+    }
+
+    .selecteur-langue select option {
+        color: #d4af37 !important;
+        background: #111 !important;
+        font-weight: bold;
+    }
+
+    /* SURVOL */
+    .selecteur-langue:hover {
+        background: linear-gradient(
+            145deg,
+            #51400b,
+            #17130a,
+            #6b520c
+        ) !important;
+
+        border-color: #ffe000 !important;
+        box-shadow: inset 0 0 20px rgba(255,215,0,.4);
+    }
+
+    .selecteur-langue:hover .icone-langue {
+        transform: rotate(25deg) scale(1.15);
+    }
+
+    /* CLIC */
+    .selecteur-langue:active {
+        transform: scale(.97);
+        box-shadow: inset 0 0 24px rgba(255,215,0,.5);
+    }
+
+    /* CADRE DU PANIER HOMME : CONSERVÉ */
+    .page-homme .header-principal .panier {
+        border: 1px solid #d4af37 !important;
+        border-radius: 15px !important;
+        overflow: hidden;
+    }
+
+    /* =====================================
+       VERSION MOBILE
+    ====================================== */
+
+    @media screen and (max-width: 768px) {
+
+        .header-principal .selecteur-langue {
+            width: 105px !important;
+            min-width: 105px !important;
+            height: 42px !important;
+            gap: 6px;
+            padding: 0 6px !important;
+            margin: 0 5px !important;
+
+            flex-direction: row !important;
+            direction: ltr !important;
         }
 
-        .selecteur-langue:hover {
-            border-color: #e5c76b;
-            box-shadow: 0 0 9px rgba(212, 175, 55, 0.2);
+        .header-principal .selecteur-langue .icone-langue {
+            font-size: 19px !important;
         }
 
-        .icone-langue {
-            font-size: 15px;
-            line-height: 1;
+        .header-principal .selecteur-langue select {
+            width: 40px !important;
+            min-width: 40px !important;
+            height: 32px !important;
+            font-size: 13px !important;
         }
-
-        .selecteur-langue select {
-            width: 55px;
-            height: 36px;
-            padding: 0;
-            background: transparent;
-            color: #d4af37;
-            border: none;
-            outline: none;
-            font-family: Arial, sans-serif;
-            font-size: 14px;
-            font-weight: 800;
-            cursor: pointer;
-            text-align: center;
-            appearance: none;
-            -webkit-appearance: none;
-        }
-
-        .selecteur-langue select option {
-            background: #111;
-            color: #d4af37;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        @media (max-width: 768px) {
-            .selecteur-langue {
-                height: 31px;
-                padding: 0 7px;
-            }
-
-            .selecteur-langue select {
-                height: 26px;
-                font-size: 12px;
-            }
-        }
-
-        /* Positionnement du sélecteur dans le header */
-        .header-principal {
-            position: relative;
-        }
-
-        .selecteur-langue {
-            margin-left: 8px;
-        }
+    }
+    
 
 /* ==========================================
-   GHETTODZ — GLOBE OFFICIEL
-   STYLE IDENTIQUE SUR TOUTES LES PAGES
+   GHETTODZ — EN-TÊTE SPÉCIAL HOMME
+   GLOBE IDENTIQUE À LA PAGE FEMME
 ========================================== */
 
-.header-principal .selecteur-langue {
+.page-homme .header-principal .selecteur-langue {
     display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    flex-direction: row-reverse;
-    gap: 12px;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-direction: row-reverse !important;
+    gap: 12px !important;
 
     width: 156px !important;
     min-width: 156px !important;
@@ -107,10 +170,7 @@
     padding: 0 12px !important;
 
     background: linear-gradient(
-        145deg,
-        #30270b,
-        #17140b,
-        #493908
+        145deg, #30270b, #17140b, #493908
     ) !important;
 
     border: 1px solid #e0c000 !important;
@@ -122,38 +182,17 @@
     transition: all .3s ease;
 }
 
-/* SURVOL LUMINEUX */
-.header-principal .selecteur-langue:hover {
-    background: linear-gradient(
-        145deg,
-        #51400b,
-        #17130a,
-        #6b520c
-    ) !important;
-
+.page-homme .header-principal .selecteur-langue:hover {
     border-color: #ffe000 !important;
     box-shadow: inset 0 0 20px rgba(255,215,0,.4);
 }
 
-/* CLIC */
-.header-principal .selecteur-langue:active {
-    transform: scale(.97);
-    box-shadow: inset 0 0 24px rgba(255,215,0,.5);
-}
-
-/* GLOBE */
-.header-principal .selecteur-langue .icone-langue {
+.page-homme .header-principal .icone-langue {
     font-size: 27px !important;
     line-height: 1;
-    transition: transform .4s ease;
 }
 
-.header-principal .selecteur-langue:hover .icone-langue {
-    transform: rotate(25deg) scale(1.15);
-}
-
-/* LANGUES */
-.header-principal .selecteur-langue select {
+.page-homme .header-principal .selecteur-langue select {
     width: 55px !important;
     min-width: 55px !important;
     height: 42px !important;
@@ -167,40 +206,33 @@
     font-size: 19px !important;
     font-weight: 800 !important;
     text-align: center;
-
     appearance: none;
-    -webkit-appearance: none;
     cursor: pointer;
 }
 
-.header-principal .selecteur-langue select option {
-    color: #d4af37 !important;
-    background: #111 !important;
-}
-
-/* CADRE DU PANIER : CONSERVÉ */
+/* CADRE DU PANIER */
 .page-homme .header-principal .panier {
     border: 1px solid #d4af37 !important;
     border-radius: 15px !important;
     overflow: hidden;
 }
 
-/* VERSION MOBILE */
+/* MOBILE */
 @media screen and (max-width: 768px) {
-    .header-principal .selecteur-langue {
+    .page-homme .header-principal .selecteur-langue {
         width: 105px !important;
         min-width: 105px !important;
         height: 42px !important;
-        gap: 6px;
+        gap: 6px !important;
         padding: 0 6px !important;
         margin: 0 5px !important;
     }
 
-    .header-principal .selecteur-langue .icone-langue {
+    .page-homme .header-principal .icone-langue {
         font-size: 19px !important;
     }
 
-    .header-principal .selecteur-langue select {
+    .page-homme .header-principal .selecteur-langue select {
         width: 40px !important;
         min-width: 40px !important;
         height: 32px !important;
@@ -208,7 +240,15 @@
     }
 }
 
-    </style>
+.selecteur-langue {
+    border: 2px solid #d4af37 !important;
+    border-radius: 12px !important;
+    padding: 5px 12px !important;
+    background: linear-gradient(145deg, #30270b, #111, #493908) !important;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+}
+</style>
+
 </head>
 
 <body>
