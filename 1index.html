@@ -12,131 +12,296 @@
     <!-- CSS GÉNÉRAL -->
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- STYLE DU SÉLECTEUR DE LANGUE -->
     <style>
+        /* =====================================
+           SÉLECTEUR DE LANGUE GHETTODZ
+        ====================================== */
+
         .selecteur-langue {
+            position: relative;
+            z-index: 1000;
             display: inline-flex;
             align-items: center;
-            margin-left: 12px;
+            gap: 5px;
+            height: 34px;
+            padding: 0 9px;
+            background: linear-gradient(145deg, #1b1b1b, #080808);
+            border: 1px solid #b89645;
+            border-radius: 20px;
+            flex-shrink: 0;
+            transition: 0.3s ease;
+        }
+
+        .selecteur-langue:hover {
+            border-color: #e5c76b;
+            box-shadow: 0 0 9px rgba(212, 175, 55, 0.2);
+        }
+
+        .icone-langue {
+            font-size: 15px;
+            line-height: 1;
         }
 
         .selecteur-langue select {
-            background: #111;
+            width: 55px;
+            height: 36px;
+            padding: 0;
+            background: transparent;
             color: #d4af37;
-            border: 1px solid #d4af37;
-            border-radius: 5px;
-            padding: 7px 10px;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
+            border: none;
             outline: none;
-            max-width: 110px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            appearance: none;
+            -webkit-appearance: none;
         }
 
         .selecteur-langue select option {
             background: #111;
-            color: #fff;
+            color: #d4af37;
+            font-size: 14px;
+            font-weight: bold;
         }
 
         @media (max-width: 768px) {
             .selecteur-langue {
-                margin: 5px;
+                height: 31px;
+                padding: 0 7px;
             }
 
             .selecteur-langue select {
-                padding: 6px 7px;
+                height: 26px;
                 font-size: 12px;
             }
         }
+
+        /* Positionnement du sélecteur dans le header */
+        .header-principal {
+            position: relative;
+        }
+
+        .selecteur-langue {
+            margin-left: 8px;
+        }
+
+/* ==========================================
+   GHETTODZ — GLOBE OFFICIEL
+   STYLE IDENTIQUE SUR TOUTES LES PAGES
+========================================== */
+
+.header-principal .selecteur-langue {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row-reverse;
+    gap: 12px;
+
+    width: 156px !important;
+    min-width: 156px !important;
+    height: 64px !important;
+
+    margin: 0 8px !important;
+    padding: 0 12px !important;
+
+    background: linear-gradient(
+        145deg,
+        #30270b,
+        #17140b,
+        #493908
+    ) !important;
+
+    border: 1px solid #e0c000 !important;
+    border-radius: 10px !important;
+
+    box-shadow: inset 0 0 15px rgba(212,175,0,.25);
+    box-sizing: border-box;
+    flex-shrink: 0;
+    transition: all .3s ease;
+}
+
+/* SURVOL LUMINEUX */
+.header-principal .selecteur-langue:hover {
+    background: linear-gradient(
+        145deg,
+        #51400b,
+        #17130a,
+        #6b520c
+    ) !important;
+
+    border-color: #ffe000 !important;
+    box-shadow: inset 0 0 20px rgba(255,215,0,.4);
+}
+
+/* CLIC */
+.header-principal .selecteur-langue:active {
+    transform: scale(.97);
+    box-shadow: inset 0 0 24px rgba(255,215,0,.5);
+}
+
+/* GLOBE */
+.header-principal .selecteur-langue .icone-langue {
+    font-size: 27px !important;
+    line-height: 1;
+    transition: transform .4s ease;
+}
+
+.header-principal .selecteur-langue:hover .icone-langue {
+    transform: rotate(25deg) scale(1.15);
+}
+
+/* LANGUES */
+.header-principal .selecteur-langue select {
+    width: 55px !important;
+    min-width: 55px !important;
+    height: 42px !important;
+    padding: 0 !important;
+
+    color: #d4af37 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    text-align: center;
+
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.header-principal .selecteur-langue select option {
+    color: #d4af37 !important;
+    background: #111 !important;
+}
+
+/* CADRE DU PANIER : CONSERVÉ */
+.page-homme .header-principal .panier {
+    border: 1px solid #d4af37 !important;
+    border-radius: 15px !important;
+    overflow: hidden;
+}
+
+/* VERSION MOBILE */
+@media screen and (max-width: 768px) {
+    .header-principal .selecteur-langue {
+        width: 105px !important;
+        min-width: 105px !important;
+        height: 42px !important;
+        gap: 6px;
+        padding: 0 6px !important;
+        margin: 0 5px !important;
+    }
+
+    .header-principal .selecteur-langue .icone-langue {
+        font-size: 19px !important;
+    }
+
+    .header-principal .selecteur-langue select {
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 32px !important;
+        font-size: 13px !important;
+    }
+}
+
     </style>
 </head>
 
 <body>
 
     <!-- =====================================
-         HEADER
+         HEADER GHETTODZ
     ====================================== -->
-   
-        
 
-<header>
+    <header>
 
-    <!-- BANDEAU PUBLICITAIRE -->
-    <div class="annonce">
-        <div class="annonce-texte">
-            <span data-i18n="annonce1">🔥 Bienvenue chez GHETTODZ</span>
-            <span data-i18n="annonce2">🚚 Livraison disponible 68 wilaya</span>
-            <span data-i18n="annonce3">🛍️ Découvrez nos nouvelles collections</span>
-            <span data-i18n="annonce1">🔥 Bienvenue chez GHETTODZ</span>
-            <span>📞 0553 75 22 41</span>
+        <!-- BANDEAU PUBLICITAIRE -->
+        <div class="annonce">
+            <div class="annonce-texte">
+                <span data-i18n="annonce1">🔥 Bienvenue chez GHETTODZ</span>
+                <span data-i18n="annonce2">🚚 Livraison disponible 68 wilaya</span>
+                <span data-i18n="annonce3">🛍️ Découvrez nos nouvelles collections</span>
+                <span data-i18n="annonce1">🔥 Bienvenue chez GHETTODZ</span>
+                <span>📞 0553 75 22 41</span>
+            </div>
         </div>
+
+        <!-- HEADER PRINCIPAL -->
+        <div class="header-principal">
+
+            <!-- LOGO -->
+            <div class="logo">
+                <h1>GHETTODZ</h1>
+                <p>YOUR STYLE, YOUR IDENTITY</p>
+            </div>
+
+            <!-- RECHERCHE -->
+            <div class="recherche">
+                <input
+                    type="text"
+                    id="recherche-produit"
+                    placeholder="Rechercher un produit..."
+                    data-i18n-placeholder="recherche"
+                    autocomplete="off"
+                >
+
+                <button
+                    type="button"
+                    id="bouton-recherche"
+                    data-i18n="boutonRecherche"
+                >
+                    Rechercher
+                </button>
+            </div>
+
+          <!-- PANIER -->
+<div class="panier">
+    <a href="./6panier.html">
+        <span class="panier-icone">🛒</span>
+        <span class="panier-texte" data-i18n="monPanier">
+            Mon panier
+        </span>
+        <span class="panier-compteur" id="compteur-panier">0</span>
+    </a>
+</div>
+
+<!-- LANGUE IDENTIQUE À ACCUEIL -->
+    <div class="selecteur-langue">
+        <span class="icone-langue" aria-hidden="true">🌐</span>
+
+        <select
+            id="choix-langue"
+            aria-label="Changer de langue"
+            title="Changer de langue"
+        >
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+            <option value="en">EN</option>
+        </select>
     </div>
 
-    <!-- HEADER PRINCIPAL -->
-    <div class="header-principal">
 
-        <!-- LOGO -->
-        <div class="logo">
-            <h1>GHETTODZ</h1>
-            <p>YOUR STYLE, YOUR IDENTITY</p>
-        </div>
+</div>
 
-        <!-- RECHERCHE -->
-        <div class="recherche">
-            <input
-                type="text"
-                id="recherche-produit"
-                placeholder="Rechercher un produit..."
-                data-i18n-placeholder="recherche"
-                autocomplete="off"
-            >
+        <!-- NAVIGATION -->
+        <nav>
+            <a href="./1index.html" class="active" data-i18n="accueil">Accueil</a>
+            <a href="./2homme.html" data-i18n="homme">Homme</a>
+            <a href="./3femme.html" data-i18n="femme">Femme</a>
+            <a href="./4nouveautes.html" data-i18n="nouveautes">Nouveautés</a>
+            <a href="./5promotions.html" data-i18n="promotions">Promotions</a>
+        </nav>
 
-            <button
-                type="button"
-                id="bouton-recherche"
-                data-i18n="boutonRecherche"
-            >
-                Rechercher
-            </button>
-        </div>
-
-        <!-- PANIER -->
-        <div class="panier">
-            <a href="./6panier.html">
-                <span class="panier-icone">🛒</span>
-                <span class="panier-texte" data-i18n="monPanier">
-                    Mon panier
-                </span>
-                <span class="panier-compteur" id="compteur-panier">0</span>
-            </a>
-        </div>
-
-    </div>
-
-    <!-- NAVIGATION -->
-    <nav>
-        <a href="./1index.html" class="active" data-i18n="accueil">Accueil</a>
-        <a href="./2homme.html" data-i18n="homme">Homme</a>
-        <a href="./3femme.html" data-i18n="femme">Femme</a>
-        <a href="./4nouveautes.html" data-i18n="nouveautes">Nouveautés</a>
-        <a href="./5promotions.html" data-i18n="promotions">Promotions</a>
-
-        <div class="selecteur-langue">
-            <select id="choix-langue" aria-label="Choisir la langue">
-                <option value="fr">🇫🇷 Français</option>
-                <option value="ar">🇩🇿 العربية</option>
-                <option value="en">🇬🇧 English</option>
-            </select>
-        </div>
-    </nav>
-
-</header>
-
-
+    </header>
 
     <!-- =====================================
          CONTENU PRINCIPAL
     ====================================== -->
+
     <main>
 
         <!-- BANNIÈRE PRINCIPALE -->
@@ -173,10 +338,10 @@
 
         </section>
 
-
         <!-- =====================================
              SECTION COLLECTIONS
         ====================================== -->
+
         <section id="collections" class="collections">
 
             <div class="collections-titre">
@@ -225,10 +390,10 @@
 
         </section>
 
-
         <!-- =====================================
              SECTION NOUVEAUTÉS
         ====================================== -->
+
         <section class="nouveautes" id="nouveautes">
 
             <div class="nouveautes-titre">
@@ -277,10 +442,10 @@
 
         </section>
 
-
         <!-- =====================================
              SECTION PROMOTIONS
         ====================================== -->
+
         <section class="promotions" id="promotions">
 
             <div class="promotions-titre">
@@ -329,10 +494,10 @@
 
     </main>
 
-
     <!-- =====================================
          FOOTER GHETTODZ
     ====================================== -->
+
     <footer class="footer-ghettodz">
 
         <div class="footer-contenu">
@@ -408,6 +573,7 @@
         </div>
 
     </footer>
+
 
 
     <!-- =====================================

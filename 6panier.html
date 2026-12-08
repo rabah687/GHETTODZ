@@ -10,6 +10,270 @@
     <title>GHETTODZ | Mon panier</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* SELECTEUR DE LANGUE GHETTODZ */
+.selecteur-langue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 44px;
+    padding: 0 12px;
+    background: linear-gradient(145deg, #1b1b1b, #080808);
+    border: 1px solid #b89645;
+    border-radius: 25px;
+    flex-shrink: 0;
+}
+
+.icone-langue {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.selecteur-langue select {
+    width: 55px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #d4af37 !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    text-align: center;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.selecteur-langue select option {
+    background: #111 !important;
+    color: #d4af37 !important;
+}
+
+@media (max-width: 768px) {
+    .selecteur-langue {
+        height: 36px;
+        padding: 0 8px;
+    }
+
+    .icone-langue {
+        font-size: 17px;
+    }
+
+    .selecteur-langue select {
+        height: 30px !important;
+        font-size: 12px !important;
+    }
+}
+
+/* ==========================================
+   GHETTODZ — GLOBE IDENTIQUE À 3FEMME
+========================================== */
+
+.header-principal .selecteur-langue {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    width: 156px !important;
+    min-width: 156px !important;
+    height: 64px !important;
+
+    margin: 0 8px !important;
+    padding: 0 15px !important;
+
+    background: linear-gradient(
+        145deg,
+        #24200d,
+        #111111,
+        #3a2d08
+    ) !important;
+
+    border: 1px solid #d4af00 !important;
+    border-radius: 10px !important;
+
+    box-shadow: inset 0 0 15px rgba(212, 175, 0, .18);
+
+    box-sizing: border-box;
+    flex-shrink: 0;
+    transition: all .3s ease;
+}
+
+.header-principal .selecteur-langue:hover {
+    background: linear-gradient(
+        145deg,
+        #51400b,
+        #17130a,
+        #6b520c
+    ) !important;
+
+    border-color: #ffdf00 !important;
+    box-shadow: inset 0 0 20px rgba(255, 215, 0, .35);
+}
+
+.header-principal .selecteur-langue:active {
+    transform: scale(.97);
+    box-shadow: inset 0 0 24px rgba(255, 215, 0, .5);
+}
+
+.header-principal .selecteur-langue .icone-langue {
+    font-size: 27px !important;
+    line-height: 1;
+}
+
+.header-principal .selecteur-langue select {
+    width: 55px !important;
+    min-width: 55px !important;
+    height: 42px !important;
+
+    padding: 0 !important;
+
+    color: #d4af37 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    text-align: center;
+
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.header-principal .selecteur-langue select option {
+    color: #d4af37 !important;
+    background: #111 !important;
+}
+
+/* VERSION MOBILE */
+@media screen and (max-width: 768px) {
+    .header-principal .selecteur-langue {
+        width: 105px !important;
+        min-width: 105px !important;
+        height: 42px !important;
+        gap: 7px;
+        padding: 0 7px !important;
+        margin: 0 5px !important;
+    }
+
+    .header-principal .selecteur-langue .icone-langue {
+        font-size: 19px !important;
+    }
+
+    .header-principal .selecteur-langue select {
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 32px !important;
+        font-size: 13px !important;
+    }
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   GHETTODZ — EN-TÊTE SPÉCIAL HOMME
+   GLOBE IDENTIQUE À LA PAGE FEMME
+========================================== */
+
+.page-homme .header-principal .selecteur-langue {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-direction: row-reverse !important;
+    gap: 12px !important;
+
+    width: 156px !important;
+    min-width: 156px !important;
+    height: 64px !important;
+
+    margin: 0 8px !important;
+    padding: 0 12px !important;
+
+    background: linear-gradient(
+        145deg, #30270b, #17140b, #493908
+    ) !important;
+
+    border: 1px solid #e0c000 !important;
+    border-radius: 10px !important;
+
+    box-shadow: inset 0 0 15px rgba(212,175,0,.25);
+    box-sizing: border-box;
+    flex-shrink: 0;
+    transition: all .3s ease;
+}
+
+.page-homme .header-principal .selecteur-langue:hover {
+    border-color: #ffe000 !important;
+    box-shadow: inset 0 0 20px rgba(255,215,0,.4);
+}
+
+.page-homme .header-principal .icone-langue {
+    font-size: 27px !important;
+    line-height: 1;
+}
+
+.page-homme .header-principal .selecteur-langue select {
+    width: 55px !important;
+    min-width: 55px !important;
+    height: 42px !important;
+    padding: 0 !important;
+
+    color: #d4af37 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    text-align: center;
+    appearance: none;
+    cursor: pointer;
+}
+
+/* CADRE DU PANIER */
+.page-homme .header-principal .panier {
+    border: 1px solid #d4af37 !important;
+    border-radius: 15px !important;
+    overflow: hidden;
+}
+
+/* MOBILE */
+@media screen and (max-width: 768px) {
+    .page-homme .header-principal .selecteur-langue {
+        width: 105px !important;
+        min-width: 105px !important;
+        height: 42px !important;
+        gap: 6px !important;
+        padding: 0 6px !important;
+        margin: 0 5px !important;
+    }
+
+    .page-homme .header-principal .icone-langue {
+        font-size: 19px !important;
+    }
+
+    .page-homme .header-principal .selecteur-langue select {
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 32px !important;
+        font-size: 13px !important;
+    }
+}
+
+
+    </style>
 </head>
 
 <body>
@@ -34,11 +298,12 @@
                 <h1>GHETTODZ</h1>
                 <p>YOUR STYLE, YOUR IDENTITY</p>
             </div>
-<div class="langue-container">
-    <select id="choix-langue" aria-label="Choisir la langue">
-        <option value="fr">🇫🇷 Français</option>
-        <option value="ar">🇩🇿 العربية</option>
-        <option value="en">🇬🇧 English</option>
+<div class="selecteur-langue">
+    <span class="icone-langue" aria-hidden="true">🌐</span>
+    <select id="choix-langue" aria-label="Changer de langue" title="Changer de langue">
+        <option value="fr">FR</option>
+        <option value="ar">AR</option>
+        <option value="en">EN</option>
     </select>
 </div>
 
