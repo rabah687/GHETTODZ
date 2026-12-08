@@ -6,235 +6,187 @@
     <title>GHETTODZ | Homme</title>
     <link rel="stylesheet" href="css/style.css">
 
-    <style>
-        /* ==========================================
-           GHETTODZ — MENUS ANIMÉS
-           COULEURS, TAILLES ET POINTURES
-        ========================================== */
+     <style>
+        /* BADGES DE RÉDUCTION */
+        .promotion-carte {
+            position: relative !important;
+        }
 
-        .menu-pointure {
-            position: relative;
-            width: 100%;
-            min-width: 0;
+        .promotion-carte .promotion-badge {
+            position: absolute !important;
+            top: 2px !important;
+            right: 12px !important;
+            display: inline-block !important;
+            width: auto !important;
+            min-width: 0 !important;
+            padding: 5px 8px !important;
+            margin: 0 !important;
+            background: linear-gradient(135deg, #d4af37, #a77b16);
+            color: #111;
+            font-weight: bold;
+            font-size: 12px !important;
+            line-height: 1.2 !important;
+            border-radius: 20px !important;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+            z-index: 5 !important;
+        }
+
+        /* ANCIEN PRIX */
+        .promotion-carte .ancien-prix {
+            color: #999;
+            text-decoration: line-through;
             margin: 8px 0;
         }
 
-        .menu-pointure-select-cache {
-            position: absolute !important;
-            width: 1px !important;
-            height: 1px !important;
-            padding: 0 !important;
-            margin: -1px !important;
-            overflow: hidden !important;
-            clip: rect(0, 0, 0, 0) !important;
-            white-space: nowrap !important;
-            border: 0 !important;
-            opacity: 0 !important;
+        /* NOUVEAU PRIX */
+        .promotion-carte .nouveau-prix {
+            color: #d4af37;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 8px 0 18px;
         }
 
-        .menu-pointure-trigger {
-            display: flex !important;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            width: 100% !important;
-            min-width: 0;
-            min-height: 42px;
-            padding: 9px 10px;
-            color: #e4c45e !important;
-            background: linear-gradient(145deg, #222, #101010) !important;
-            border: 1px solid #b89635 !important;
-            border-radius: 9px !important;
-            font-size: 12px !important;
+        /* CHOIX DE LA TAILLE */
+        .promotion-choix {
+            width: 85%;
+            max-width: 280px;
+            margin: 18px auto;
             text-align: left;
+        }
+
+        .promotion-choix label {
+            display: block;
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .promotion-choix select {
+            width: 100%;
+        }
+
+        /* BOUTON AJOUTER */
+        .promotion-ajouter {
+            width: 85%;
+            max-width: 280px;
+            padding: 14px;
+            border: 1px solid #d4af37;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #d4af37, #a77b16);
+            color: #111;
+            font-weight: bold;
             cursor: pointer;
-            box-sizing: border-box;
+            transition: 0.3s;
         }
 
-        .menu-pointure-texte {
-            flex: 1;
-            min-width: 0;
-            overflow-wrap: anywhere;
-            line-height: 1.3;
+        .promotion-ajouter:hover {
+            background: #111;
+            color: #d4af37;
+            box-shadow: 0 0 15px #d4af37;
+            transform: translateY(-3px);
         }
 
-        .menu-pointure-fleche {
-            flex: 0 0 auto;
-            font-size: 17px;
-            transition: transform .3s ease;
+        /* MESSAGE */
+        .promotion-message {
+            min-height: 22px;
+            margin-top: 12px;
+            color: #d4af37;
+            font-size: 14px;
         }
 
-        .menu-pointure.ouvert .menu-pointure-fleche {
-            transform: rotate(180deg);
+        /* SÉLECTEUR DE LANGUE */
+        .langue-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .menu-pointure-options {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 7px;
-            max-height: 0;
-            padding: 0 7px;
-            margin-top: 0;
-            overflow: hidden;
-            opacity: 0;
-            transform: translateY(-7px);
-            pointer-events: none;
-            background: #151515;
-            border: 1px solid transparent;
-            border-radius: 10px;
-            box-sizing: border-box;
-            transition:
-                max-height .35s ease,
-                opacity .25s ease,
-                transform .25s ease,
-                padding .25s ease,
-                margin .25s ease,
-                border-color .25s ease;
-        }
-
-        .menu-pointure.ouvert .menu-pointure-options {
-            max-height: 220px;
-            padding: 9px 7px;
-            margin-top: 8px;
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
-            border-color: #b89635;
-        }
-
-        .menu-pointure-option {
-            min-width: 0;
-            min-height: 35px;
-            padding: 6px 4px;
-            color: #e4c45e !important;
-            background: #242424 !important;
-            border: 1px solid #514321 !important;
-            border-radius: 7px !important;
-            font-size: 12px !important;
-            font-weight: 600;
-            line-height: 1.25;
-            overflow-wrap: anywhere;
-            white-space: normal;
+        #choix-langue {
+            background: #111;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            font-weight: bold;
             cursor: pointer;
-            box-sizing: border-box;
-            transition: background .2s ease, color .2s ease;
+            outline: none;
         }
 
-        .menu-pointure-option:hover,
-        .menu-pointure-option.selectionnee {
-            color: #111 !important;
-            background: #d4af37 !important;
-            border-color: #f1d77a !important;
+        #choix-langue option {
+            background: #111;
+            color: #d4af37;
         }
 
-        /* MENU COULEURS : 2 COLONNES */
-        .menu-couleur .menu-pointure-options {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 6px;
+        #choix-langue:focus {
+            box-shadow: 0 0 10px rgba(212, 175, 55, .4);
         }
 
-        .menu-couleur .menu-pointure-option {
-            min-height: 40px;
-            font-size: 11px !important;
-            overflow-wrap: break-word;
+        /* ALIGNEMENT DU MENU EN ARABE */
+        html[dir="rtl"] .promotion-choix {
+            text-align: right;
         }
 
-        /* RESPONSIVE */
-        @media screen and (max-width: 480px) {
-
-            .menu-couleur .menu-pointure-options {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 5px;
-                padding-left: 5px;
-                padding-right: 5px;
-            }
-
-            .menu-couleur .menu-pointure-option {
-                font-size: 10px !important;
-                padding: 6px 3px;
-            }
-
-            .menu-pointure-trigger {
-                font-size: 11px !important;
-                padding: 8px;
-            }
+        html[dir="rtl"] .promotion-carte .promotion-badge {
+            right: auto !important;
+            left: 12px !important;
         }
-        /* =====================================
-   SÉLECTEUR DE LANGUE GHETTODZ
-===================================== */
-
+        /* SELECTEUR DE LANGUE GHETTODZ */
 .selecteur-langue {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin: 8px;
+    gap: 5px;
+    height: 44px;
+    padding: 0 12px;
+    background: linear-gradient(145deg, #1b1b1b, #080808);
+    border: 1px solid #b89645;
+    border-radius: 25px;
+    flex-shrink: 0;
+}
+
+.icone-langue {
+    font-size: 20px;
+    line-height: 1;
 }
 
 .selecteur-langue select {
-    min-width: 125px;
-    padding: 9px 12px;
-    color: #e4c45e;
-    background: #151515;
-    border: 1px solid #b89635;
-    border-radius: 8px;
-    font-size: 13px;
+    width: 55px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #d4af37 !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    text-align: center;
+    appearance: none;
+    -webkit-appearance: none;
     cursor: pointer;
 }
 
-.selecteur-langue select:focus {
-    outline: 1px solid #d4af37;
+.selecteur-langue select option {
+    background: #111 !important;
+    color: #d4af37 !important;
 }
 
-/* Direction arabe */
-html[dir="rtl"] {
-    direction: rtl;
-}
-
-html[dir="rtl"] .recherche input {
-    text-align: right;
-}
-
-html[dir="rtl"] .menu-pointure-trigger {
-    text-align: right;
-}
-
-html[dir="rtl"] .menu-pointure-fleche {
-    margin-right: 5px;
-    margin-left: 0;
-}
-
-@media screen and (max-width: 480px) {
-    .selecteur-langue select {
-        min-width: 110px;
-        font-size: 11px;
-        padding: 7px;
+@media (max-width: 768px) {
+    .selecteur-langue {
+        height: 36px;
+        padding: 0 8px;
     }
-}
 
+    .icone-langue {
+        font-size: 17px;
+    }
 
-
-
-
-
-/* SLOGAN SOUS GHETTODZ EN BLANC */
-.logo a p {
-    color: #ffffff !important;
-}
-
-
-.logo a,
-.logo a:hover,
-.logo a:focus,
-.logo h1,
-.logo p {
-    text-decoration: none !important;
-    border-bottom: none !important;
-    box-shadow: none !important;
-}
-
-.logo a::after,
-.logo a::before {
-    display: none !important;
+    .selecteur-langue select {
+        height: 30px !important;
+        font-size: 12px !important;
+    }
 }
 /* ==========================================
    GHETTODZ — GLOBE IDENTIQUE À 3FEMME
@@ -437,6 +389,18 @@ html[dir="rtl"] .menu-pointure-fleche {
         height: 32px !important;
         font-size: 13px !important;
     }
+}
+
+/* Slogan GHETTODZ : blanc, sans soulignement */
+.logo a,
+.logo a:hover {
+    text-decoration: none !important;
+}
+
+.logo a p {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    border: none !important;
 }
 
     </style>

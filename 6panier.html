@@ -356,17 +356,19 @@
                     required
                 >
 
-                <!-- TÉLÉPHONE : 10 CHIFFRES -->
-                <input
-                    type="tel"
-                    id="telephone-client"
-                    placeholder="Numéro de téléphone"
-                    inputmode="numeric"
-                    maxlength="10"
-                    pattern="[0-9]{10}"
-                    title="Le numéro doit contenir exactement 10 chiffres"
-                    required
-                >
+                <!-- TÉLÉPHONE : EXACTEMENT 10 CHIFFRES -->
+<input
+    type="tel"
+    id="telephone-client"
+    placeholder="Numéro de téléphone"
+    inputmode="numeric"
+    autocomplete="tel"
+    maxlength="10"
+    minlength="10"
+    pattern="[0-9]{10}"
+    title="Le numéro doit contenir exactement 10 chiffres"
+    required
+>
 
                 <!-- CHOIX DE LA WILAYA -->
                 <select id="wilaya-client" required>
@@ -1836,6 +1838,18 @@
             erreur: "تعذر إرسال البريد الإلكتروني. ملخص طلبك جاهز على واتساب. اضغط على إرسال."
         }
     };
+
+    // =========================================
+// TÉLÉPHONE : UNIQUEMENT 10 CHIFFRES
+// =========================================
+
+const champTelephone = document.getElementById("telephone-client");
+
+if (champTelephone) {
+    champTelephone.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, "").slice(0, 10);
+    });
+}
 
     // =========================================
     // ENVOI DE LA COMMANDE

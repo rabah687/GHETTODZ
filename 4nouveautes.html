@@ -8,7 +8,95 @@
     <title>GHETTODZ | Nouveautés</title>
     <link rel="stylesheet" href="css/style.css">
 
-    <style>
+ <style>
+        /* BADGES DE RÉDUCTION */
+        .promotion-carte {
+            position: relative !important;
+        }
+
+        .promotion-carte .promotion-badge {
+            position: absolute !important;
+            top: 2px !important;
+            right: 12px !important;
+            display: inline-block !important;
+            width: auto !important;
+            min-width: 0 !important;
+            padding: 5px 8px !important;
+            margin: 0 !important;
+            background: linear-gradient(135deg, #d4af37, #a77b16);
+            color: #111;
+            font-weight: bold;
+            font-size: 12px !important;
+            line-height: 1.2 !important;
+            border-radius: 20px !important;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+            z-index: 5 !important;
+        }
+
+        /* ANCIEN PRIX */
+        .promotion-carte .ancien-prix {
+            color: #999;
+            text-decoration: line-through;
+            margin: 8px 0;
+        }
+
+        /* NOUVEAU PRIX */
+        .promotion-carte .nouveau-prix {
+            color: #d4af37;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 8px 0 18px;
+        }
+
+        /* CHOIX DE LA TAILLE */
+        .promotion-choix {
+            width: 85%;
+            max-width: 280px;
+            margin: 18px auto;
+            text-align: left;
+        }
+
+        .promotion-choix label {
+            display: block;
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .promotion-choix select {
+            width: 100%;
+        }
+
+        /* BOUTON AJOUTER */
+        .promotion-ajouter {
+            width: 85%;
+            max-width: 280px;
+            padding: 14px;
+            border: 1px solid #d4af37;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #d4af37, #a77b16);
+            color: #111;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .promotion-ajouter:hover {
+            background: #111;
+            color: #d4af37;
+            box-shadow: 0 0 15px #d4af37;
+            transform: translateY(-3px);
+        }
+
+        /* MESSAGE */
+        .promotion-message {
+            min-height: 22px;
+            margin-top: 12px;
+            color: #d4af37;
+            font-size: 14px;
+        }
+
+        /* SÉLECTEUR DE LANGUE */
         .langue-container {
             display: flex;
             align-items: center;
@@ -34,6 +122,16 @@
 
         #choix-langue:focus {
             box-shadow: 0 0 10px rgba(212, 175, 55, .4);
+        }
+
+        /* ALIGNEMENT DU MENU EN ARABE */
+        html[dir="rtl"] .promotion-choix {
+            text-align: right;
+        }
+
+        html[dir="rtl"] .promotion-carte .promotion-badge {
+            right: auto !important;
+            left: 12px !important;
         }
         /* SELECTEUR DE LANGUE GHETTODZ */
 .selecteur-langue {
@@ -92,7 +190,6 @@
         font-size: 12px !important;
     }
 }
-
 /* ==========================================
    GHETTODZ — GLOBE IDENTIQUE À 3FEMME
 ========================================== */
@@ -295,7 +392,6 @@
         font-size: 13px !important;
     }
 }
-
 
     </style>
 </head>
